@@ -35,4 +35,6 @@ fi
 
 echo "== deploy"
 npx wrangler pages deploy dist --project-name "$PROJECT" --branch main --commit-dirty=true 2>&1 | sed -E 's/(token|Token|TOKEN)[^ ]*/[redacted]/g'
+echo "== IndexNow (Bing/Yandex etc.; new or changed pages only; never fails the deploy)"
+python3 scripts/indexnow.py || true
 echo "Done. Verify: curl -sI ${SITE_URL}/ | head -1"

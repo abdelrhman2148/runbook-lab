@@ -13,3 +13,4 @@ site/public/evidence/
 gsc_token.txt
 __pycache__/
 site/.wrangler/
+site/.indexnow-state.json

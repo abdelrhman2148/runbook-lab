@@ -124,6 +124,13 @@ Skipped: MTA-STS (`keywords.csv` id 27, `blocked-domain`): needs a custom domain
 6. Day 7/14/28: Pages report (Indexed vs "Discovered, currently not indexed"). New small sites often take weeks; "Discovered, not indexed" in week 1 is normal. Do not resubmit daily.
 7. Internal links: each new post links to 2 older posts and the relevant tool; the home page lists the latest 3. Orphans are not indexed.
 
+### 6.1 Indexing status (checked 2026-12-02)
+
+- `robots.txt` allows everything and points to `sitemap-index.xml`; the index lists `sitemap-0.xml` with all 18 pages (home, about, posts index, 7 guides, 4 tools, tools index, Tools & kits, privacy, affiliate disclosure). `/sitemap.xml` now 301-redirects to the index (`public/_redirects`).
+- Google Search Console: the HTML verification tag is live on the home page (token in `site/src/config/site.ts`). I could not see inside Search Console, so whether the property is verified and `sitemap-index.xml` was submitted is **unconfirmed**. **[OWNER, browser]** open Search Console, check Settings > Ownership verification, then Sitemaps: submit `sitemap-index.xml` if missing, then URL Inspection > Request Indexing for the 7 guides and the 4 tool pages.
+- Bing: **[OWNER, browser]** Bing Webmaster Tools > Import from Google Search Console, which needs no extra verification.
+- IndexNow (Bing, Yandex and others; Google does not use it): key file `site/public/<key>.txt` (32 hex characters, public by design), `site/scripts/indexnow.py`, called at the end of `scripts/deploy.sh`. It posts only new or changed pages (page hash kept in git-ignored `site/.indexnow-state.json`; `--all` forces everything) and never fails a deploy. First ping on 2026-12-02: 18 URLs, HTTP 202 (accepted; key validation is asynchronous).
+
 ## 7. Affiliates (placeholders now; real links later)
 
 Everything lives in `site/src/config/affiliates.ts`: `url: ''`, `enabled: false`. While disabled nothing renders, the disclosure page says "none yet", and the prepublish check fails if something is enabled without an `https://` URL. To enable: paste the URL, set `enabled: true`, add the id to a post's `affiliates:` front matter (renders a labelled "Where to run this" box with `rel="sponsored nofollow noopener"`). I deliberately did **not** add inline links in body text.
