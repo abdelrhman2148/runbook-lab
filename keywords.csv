@@ -4,7 +4,7 @@ id,query_idea,angle,tooling_needed,testable_on_box_today,affiliate_fit,priority,
 3,bicep optional parameter null coalesce conditional resource,null-safe Bicep,bicep CLI,yes (compile/lint only),none,done,published-draft,launch post 3,bicep-landing-zone-starter;secure-defaults-free
 4,terraform variable validation block cross-variable reference error,validation rules incl. new cross-var checks,terraform,yes,none,high,queued,show failing + passing plans,terraform-baseline-pack
 5,terraform test mock_provider override_resource without cloud,unit-test modules offline,terraform (>=1.7),yes,none,high,queued,,terraform-baseline-pack
-6,terraform import block generate-config-out workflow,adopt existing resources,terraform + local/random,partly (no real cloud),none,medium,queued,state limits: say clearly what was not tested,terraform-baseline-pack
+6,terraform import block generate-config-out workflow,adopt existing resources,terraform + local/random,partly (no real cloud),none,medium,drafted,covered with removed/state mv in draft post terraform-removed-import-blocks-state-mv-without-destroy (draft:true; not deployed);state limits: say clearly what was not tested,terraform-baseline-pack
 7,terraform lifecycle replace_triggered_by terraform_data,force replace on dependency change,terraform,yes,none,medium,queued,,terraform-baseline-pack
 8,terraform check block vs precondition postcondition,which to use,terraform,yes,none,medium,queued,,terraform-baseline-pack
 9,bicep user-defined types and @discriminator,typed params,bicep CLI,yes (compile/lint only),none,medium,queued,,bicep-landing-zone-starter

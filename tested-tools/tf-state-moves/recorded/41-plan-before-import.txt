@@ -1,0 +1,21 @@
+local_file.keep: Refreshing state... [id=0c251ef2fca485fd117c165c8a20692c0f1c7220]
+local_file.legacy: Refreshing state... [id=0c7348c34c67368d763e3e499ab655cbccfa25c7]
+local_file.old_name: Refreshing state... [id=26fc17cc51a03bccb85c1bf4ccde76e3874632e6]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # random_id.r will be created
+  + resource "random_id" "r" {
+      + b64_std     = (known after apply)
+      + b64_url     = (known after apply)
+      + byte_length = 4
+      + dec         = (known after apply)
+      + hex         = (known after apply)
+      + id          = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.

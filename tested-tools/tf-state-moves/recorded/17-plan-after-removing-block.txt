@@ -1,0 +1,9 @@
+random_id.r: Refreshing state... [id=vSB8pw]
+local_file.old_name: Refreshing state... [id=26fc17cc51a03bccb85c1bf4ccde76e3874632e6]
+local_file.keep: Refreshing state... [id=0c251ef2fca485fd117c165c8a20692c0f1c7220]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+exit code: 0

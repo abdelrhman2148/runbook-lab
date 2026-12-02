@@ -1,0 +1,9 @@
+
+Error: Removed resource still exists
+
+  on main.tf line 11:
+  11: resource "local_file" "legacy" {
+
+This statement declares that local_file.legacy was removed, but it is still
+declared in configuration.
+exit code: 1

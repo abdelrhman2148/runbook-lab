@@ -1,0 +1,79 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.keep will be created
+  + resource "local_file" "keep" {
+      + content              = <<-EOT
+            keep
+        EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./out/keep.txt"
+      + id                   = (known after apply)
+    }
+
+  # local_file.legacy will be created
+  + resource "local_file" "legacy" {
+      + content              = <<-EOT
+            legacy
+        EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./out/legacy.txt"
+      + id                   = (known after apply)
+    }
+
+  # local_file.old_name will be created
+  + resource "local_file" "old_name" {
+      + content              = <<-EOT
+            renamed
+        EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./out/renamed.txt"
+      + id                   = (known after apply)
+    }
+
+  # random_id.r will be created
+  + resource "random_id" "r" {
+      + b64_std     = (known after apply)
+      + b64_url     = (known after apply)
+      + byte_length = 4
+      + dec         = (known after apply)
+      + hex         = (known after apply)
+      + id          = (known after apply)
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+random_id.r: Creating...
+local_file.keep: Creating...
+local_file.legacy: Creating...
+local_file.old_name: Creating...
+random_id.r: Creation complete after 0s [id=vSB8pw]
+local_file.keep: Creation complete after 0s [id=0c251ef2fca485fd117c165c8a20692c0f1c7220]
+local_file.old_name: Creation complete after 0s [id=26fc17cc51a03bccb85c1bf4ccde76e3874632e6]
+local_file.legacy: Creation complete after 0s [id=0c7348c34c67368d763e3e499ab655cbccfa25c7]
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.

@@ -1,0 +1,2 @@
+Removed local_file.keep
+Successfully removed 1 resource instance(s).

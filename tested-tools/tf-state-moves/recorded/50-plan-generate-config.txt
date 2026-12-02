@@ -1,0 +1,23 @@
+random_id.r: Preparing import... [id=vSB8pw]
+random_id.r: Refreshing state... [id=vSB8pw]
+
+Terraform will perform the following actions:
+
+  # random_id.r will be imported
+  # (config will be generated)
+    resource "random_id" "r" {
+        b64_std     = "vSB8pw=="
+        b64_url     = "vSB8pw"
+        byte_length = 4
+        dec         = "3173022887"
+        hex         = "bd207ca7"
+        id          = "vSB8pw"
+    }
+
+Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.
+
+Warning: Config generation is experimental
+
+Generating configuration during import is currently experimental, and the
+generated configuration format may change in future versions.
+exit code: 0

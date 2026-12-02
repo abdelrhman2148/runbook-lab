@@ -1,0 +1,2 @@
+Move "local_file.old_name" to "local_file.new_name"
+Successfully moved 1 object(s).

@@ -1,0 +1,9 @@
+
+Error: Resource instance keys not allowed
+
+  on main.tf line 12, in removed:
+  12:   from = local_file.worker[1]
+
+Resource address must be a resource (e.g. "test_instance.foo"), not a
+resource instance (e.g. "test_instance.foo[1]").
+exit code: 1

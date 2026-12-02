@@ -1,0 +1,10 @@
+local_file.keep: Preparing import... [id=./out/keep.txt]
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+
+Error: Resource Import Not Implemented
+
+This resource does not support import. Please contact the provider developer
+for additional information.
+exit code: 1

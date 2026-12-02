@@ -1,0 +1,4 @@
+main.tf
+out
+terraform.tfstate
+terraform.tfstate.1796234725.backup

@@ -1,0 +1,23 @@
+random_id.r: Preparing import... [id=vSB8pw]
+local_file.old_name: Refreshing state... [id=26fc17cc51a03bccb85c1bf4ccde76e3874632e6]
+local_file.keep: Refreshing state... [id=0c251ef2fca485fd117c165c8a20692c0f1c7220]
+local_file.legacy: Refreshing state... [id=0c7348c34c67368d763e3e499ab655cbccfa25c7]
+random_id.r: Refreshing state... [id=vSB8pw]
+
+Terraform will perform the following actions:
+
+  # random_id.r will be imported
+    resource "random_id" "r" {
+        b64_std     = "vSB8pw=="
+        b64_url     = "vSB8pw"
+        byte_length = 4
+        dec         = "3173022887"
+        hex         = "bd207ca7"
+        id          = "vSB8pw"
+    }
+
+Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.
+random_id.r: Importing... [id=vSB8pw]
+random_id.r: Import complete [id=vSB8pw]
+
+Apply complete! Resources: 1 imported, 0 added, 0 changed, 0 destroyed.
