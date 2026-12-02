@@ -1,0 +1,29 @@
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+
+Error: Invalid value for variable
+
+  on main.tf line 5:
+   5: variable "short" {
+    ├────────────────
+    │ var.user is "averyverylongname"
+
+The error message included a sensitive value, so it will not be displayed.
+
+This was checked by the validation rule at main.tf:9,3-13.
+
+Error: Error message refers to sensitive values
+
+  on main.tf line 11, in variable "short":
+  11:     error_message = "short is ${var.short}, user is ${var.user}"
+    ├────────────────
+    │ var.user is "averyverylongname"
+
+The error expression used to explain this condition refers to sensitive
+values. Terraform will not display the resulting message.
+
+You can correct this by removing references to sensitive values, or by
+carefully using the nonsensitive() function if the expression will not reveal
+the sensitive data.
+exit code: 1

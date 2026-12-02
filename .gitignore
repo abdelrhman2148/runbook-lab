@@ -14,3 +14,4 @@ gsc_token.txt
 __pycache__/
 site/.wrangler/
 site/.indexnow-state.json
+tested-tools/bin185/

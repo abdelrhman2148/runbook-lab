@@ -1,0 +1,16 @@
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+
+Warning: Check block assertion failed
+
+  on main.tf line 13, in check "size_order":
+  13:     condition     = var.max_size >= var.min_size
+    ├────────────────
+    │ var.max_size is 1
+    │ var.min_size is 2
+
+max_size must be greater than or equal to min_size.
+exit code: 0

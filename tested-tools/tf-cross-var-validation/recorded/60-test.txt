@@ -1,0 +1,8 @@
+tests/order.tftest.hcl... in progress
+  run "max_below_min_is_rejected"... pass
+  run "valid_range_passes"... pass
+tests/order.tftest.hcl... tearing down
+tests/order.tftest.hcl... pass
+
+Success! 2 passed, 0 failed.
+exit code: 0

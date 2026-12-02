@@ -1,0 +1,16 @@
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+
+Error: Invalid value for variable
+
+  on main.tf line 5:
+   5: variable "max_size" {
+    ├────────────────
+    │ var.max_size is 1
+    │ var.min_size is 2
+
+max_size must be greater than or equal to min_size.
+
+This was checked by the validation rule at main.tf:8,3-13.
+exit code: 1

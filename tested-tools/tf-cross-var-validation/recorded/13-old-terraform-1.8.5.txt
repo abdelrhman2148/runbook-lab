@@ -1,0 +1,9 @@
+
+Error: Invalid reference in variable validation
+
+  on main.tf line 9, in variable "max_size":
+   9:     condition     = var.max_size >= var.min_size
+
+The condition for variable "max_size" can only refer to the variable itself,
+using var.max_size.
+exit code: 1

@@ -1,0 +1,27 @@
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+
+Error: Invalid value for variable
+
+  on main.tf line 5:
+   5: variable "hi" {
+    ├────────────────
+    │ var.hi is 1
+    │ var.lo is 5
+
+hi must be above lo.
+
+This was checked by the validation rule at main.tf:8,3-13.
+
+Error: Invalid value for variable
+
+  on main.tf line 5:
+   5: variable "hi" {
+    ├────────────────
+    │ var.hi is 1
+
+hi must be above 10.
+
+This was checked by the validation rule at main.tf:13,3-13.
+exit code: 1

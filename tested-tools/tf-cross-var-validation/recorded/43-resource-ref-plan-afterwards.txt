@@ -1,0 +1,17 @@
+terraform_data.x: Refreshing state... [id=eaa071bd-fab8-9fc6-2630-ce477bc77975]
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+
+Error: Invalid value for variable
+
+  on main.tf line 5:
+   5: variable "n" {
+    ├────────────────
+    │ terraform_data.x.output is "hi"
+    │ var.n is "bye"
+
+n must match.
+
+This was checked by the validation rule at main.tf:9,3-13.
+exit code: 1

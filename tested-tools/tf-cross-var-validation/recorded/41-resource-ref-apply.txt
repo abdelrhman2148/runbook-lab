@@ -1,0 +1,30 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # terraform_data.x will be created
+  + resource "terraform_data" "x" {
+      + id     = (known after apply)
+      + input  = "hi"
+      + output = (known after apply)
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+terraform_data.x: Creating...
+terraform_data.x: Creation complete after 0s [id=eaa071bd-fab8-9fc6-2630-ce477bc77975]
+
+Error: Invalid value for variable
+
+  on main.tf line 5:
+   5: variable "n" {
+    ├────────────────
+    │ terraform_data.x.output is "hi"
+    │ var.n is "bye"
+
+n must match.
+
+This was checked by the validation rule at main.tf:9,3-13.
+exit code: 1

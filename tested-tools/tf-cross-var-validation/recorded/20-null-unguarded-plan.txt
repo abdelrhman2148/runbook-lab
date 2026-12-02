@@ -1,0 +1,14 @@
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+
+Error: Operation failed
+
+  on main.tf line 11, in variable "burst_max":
+  11:     condition     = var.burst_max > var.max_size
+    ├────────────────
+    │ var.burst_max is null
+    │ var.max_size is 5
+
+Error during operation: argument must not be null.
+exit code: 1

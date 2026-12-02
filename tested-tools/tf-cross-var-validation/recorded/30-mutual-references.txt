@@ -1,0 +1,6 @@
+
+Error: Cycle:
+  var.a (validation)
+  var.b (validation)
+
+exit code: 1
