@@ -1,6 +1,6 @@
 ---
 title: "Lint GitHub Actions locally with actionlint (and a pre-commit hook)"
-description: "Catch bad runner labels, script injection, missing jobs and shell errors before you push. Real actionlint output, a pre-commit hook and the self-hosted label fix."
+description: "Catch bad runner labels, script injection, missing jobs, undefined step outputs and shell errors before you push. Real actionlint output and a pre-commit hook."
 pubDate: 2026-12-02
 tags: [github-actions, ci, security]
 products: [gha-cicd-pack, secure-defaults-free]
@@ -21,7 +21,7 @@ actionlint is a single Go binary. I used the release tarball from its GitHub rel
 
 ## The broken workflow
 
-Four mistakes are hiding in this file:
+Five mistakes are hiding in this file:
 
 ```yaml
 name: CI
@@ -91,6 +91,8 @@ The exit code was `1`. Each line is `file:line:column`, a message, and the rule 
       echo "$f"
     done
 ```
+
+**The undefined step reference** (`steps.compile.outputs.result`) points at a step that does not exist, so the expression would be empty at run time. Either give the step that produces the value `id: compile`, or remove the reference. In my fixed workflow I removed that step, which is why it is gone from the corrected file in the evidence folder.
 
 After those edits, actionlint printed nothing and exited `0`.
 
