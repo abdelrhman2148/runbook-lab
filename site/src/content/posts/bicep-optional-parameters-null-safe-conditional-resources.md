@@ -13,7 +13,9 @@ tested:
   notTested: "A real deployment or what-if against Azure. Everything here is compile and lint output. I checked the generated ARM expressions, not the behavior of Azure Resource Manager."
 ---
 
-Most Bicep modules grow a pile of optional settings. Callers should be able to leave them out, and the module should pick a default. Bicep has three small features for that: nullable types (`?`), safe dereference (`.?`) and coalesce (`??`). Combined with `if` on a resource, you can cover most "optional" cases without a wall of `union()` and `contains()`.
+Bicep modules tend to grow a pile of optional settings. Callers should be able to leave them out and the module should pick a sensible default. Three small features cover most of it: nullable types (`?`), safe dereference (`.?`) and coalesce (`??`). Add `if` on a resource and you can skip the old `union()` and `contains()` gymnastics.
+
+The part that surprised me came later: the compiler can tell you a deployment will fail, and `bicep lint` still exits 0. More on that below.
 
 ## The module
 
@@ -59,18 +61,13 @@ resource logs 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05
 output logsContainerId string = enableLogsContainer ? logs.id : 'not-created'
 ```
 
-What each piece does:
-
-- `options {...}?` the whole object is optional, and each property inside is optional too (`string?`).
-- `options.?sku` reads the property and gives `null` if the object or the property is missing, instead of failing.
-- `?? 'Standard_LRS'` supplies the default when the left side is `null`.
-- `= if (enableLogsContainer)` creates the resource only when the condition is true.
+Reading it top to bottom: the `?` after the closing brace of `options` makes the whole object optional, and each `string?` inside makes that property optional too. `options.?sku` reads the property and gives you `null` if the object or the property is missing, rather than failing. `?? 'Standard_LRS'` fills in the default when the left side is `null`. And `= if (enableLogsContainer)` creates the container only when the flag is true.
 
 `bicep build main.bicep` exited `0` with no messages.
 
 ## What it compiles to
 
-I looked at the generated ARM JSON to confirm the features map to the functions I expected:
+I didn't want to take the mapping on faith, so I read the generated ARM JSON:
 
 ```text
 "sku":    "[coalesce(tryGet(parameters('options'), 'sku'), 'Standard_LRS')]",
@@ -78,17 +75,17 @@ I looked at the generated ARM JSON to confirm the features map to the functions 
 "tags":   "[coalesce(tryGet(parameters('options'), 'tags'), createObject())]",
 ```
 
-and the conditional container carries:
+The conditional container carries:
 
 ```text
 condition: [parameters('enableLogsContainer')]
 ```
 
-The ternary in the output compiled to `if(parameters('enableLogsContainer'), resourceId(...), 'not-created')`, so the output does not try to read a resource that was never created.
+The ternary in the output compiled to `if(parameters('enableLogsContainer'), resourceId(...), 'not-created')`. That's why the output doesn't blow up trying to read a container that was never created.
 
 ## The mistake: skipping `.?` on an optional object
 
-Here is the same idea written carelessly:
+Here's the same idea written carelessly. I dropped the `.?` and also left a parameter unused:
 
 ```bicep
 param unusedThing string = 'x'
@@ -104,7 +101,7 @@ resource sa '...' = {
 }
 ```
 
-`bicep build` still exited `0`, and both `bicep build` and `bicep lint` printed the same three warnings:
+`bicep build` exited `0`, and so did `bicep lint`. Both printed the same three warnings:
 
 ```text
 Warning no-unused-params: Parameter "unusedThing" is declared but never used.
@@ -112,13 +109,13 @@ Warning BCP321: Expected a value of type "string" but the provided value is of t
 Warning BCP318: The value of type "null | { sku: null | string }" may be null at the start of the deployment, which would cause this access expression (and the overall deployment with it) to fail.
 ```
 
-BCP318 is the one to take seriously: it is the compiler telling you the deployment can fail at runtime.
+BCP318 deserves more attention than its yellow label suggests. It's the compiler saying that a caller who leaves out `options` can end up with a failed deployment. Nobody reading a green pipeline would know.
 
-## Gotcha: warnings do not fail your pipeline
+## Gotcha: warnings don't fail your pipeline
 
-`bicep lint` exited `0` even with those three warnings. If your CI only checks the exit code, it passes. Two ways to tighten it, both tested:
+If CI only checks the exit code, that broken file passes. I tried two ways to tighten it.
 
-1. **Raise a linter rule to `error`** in `bicepconfig.json`:
+The first is to raise a linter rule to `error` in `bicepconfig.json`:
 
 ```json
 {
@@ -132,16 +129,16 @@ BCP318 is the one to take seriously: it is the compiler telling you the deployme
 }
 ```
 
-With this config `bicep lint` printed `Error no-unused-params ...` and exited `1`. The two BCP warnings stayed warnings. This file configures linter rules; I did not test whether it can change the compiler's own BCP diagnostics, so the grep gate below is the safe option for those.
+With that file in place, `bicep lint` printed `Error no-unused-params ...` and exited `1`. The two BCP lines stayed warnings, and that's the catch: this config sets linter rules, and BCP318 comes from the compiler, not the linter. I didn't find a way to promote it with this file, so I didn't claim one.
 
-2. **Fail on specific compiler warnings** with a grep gate in CI, for example:
+The second is a grep gate in CI for the codes you decide are fatal:
 
 ```bash
 bicep build main.bicep --stdout 2>&1 >/dev/null | grep -q "BCP318" && exit 1
 ```
 
-That matched the BCP318 line in my test. Decide which warning codes are fatal for your team and list them explicitly.
+I ran exactly that pipeline against the broken file and it found BCP318, so CI would have exited 1 there. The redirect order matters: `2>&1 >/dev/null` sends the diagnostics into the pipe and throws the compiled JSON away. Pick the warning codes your team considers fatal and list them explicitly, because a blanket "any warning fails" rule is easy to hit with warnings you can't fix.
 
 ## Reproduce it
 
-Both Bicep files, the config, and the script that generated every output on this page are in the evidence folder (`./run.sh`).
+Both Bicep files, the config and the script that generated every output on this page are in the evidence folder. Run `./run.sh`.

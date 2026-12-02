@@ -13,11 +13,11 @@ tested:
   notTested: "Running the workflows on GitHub. actionlint is a static checker: it finds mistakes in the file, it does not prove the workflow succeeds. Windows and macOS installs were not tried."
 ---
 
-A typo in `runs-on` or a `needs:` name only shows up after you push, wait for a runner, and open the Actions tab. `actionlint` finds those mistakes in milliseconds on your machine. This post shows what it catches, using one deliberately broken workflow, and how to block bad commits with a git hook.
+A typo in `runs-on` or a `needs:` name only shows up after you push, wait for a runner and open the Actions tab. `actionlint` finds those mistakes on your own machine in a moment, before the commit. To see how much it really catches, I wrote one workflow with mistakes in it on purpose and ran the tool over it, then wired it into a git hook.
 
 ## Install
 
-actionlint is a single Go binary. I used the release tarball from its GitHub releases page for `linux_amd64`. If you want ShellCheck to check your `run:` scripts as well, install `shellcheck` and keep it on your `PATH`: actionlint calls it automatically when it finds it.
+actionlint is a single Go binary. I took the `linux_amd64` tarball from its GitHub releases page. If you also want your `run:` scripts checked, put `shellcheck` on your `PATH`. actionlint calls it automatically when it finds it, and one of the findings below comes from ShellCheck.
 
 ## The broken workflow
 
@@ -57,7 +57,7 @@ Run it by passing the file:
 actionlint .github/workflows/ci.yml
 ```
 
-Actual output (the long list of valid labels is shortened):
+This is the actual output. I shortened the long list of valid labels:
 
 ```text
 .github/workflows/ci.yml:8:14: label "ubuntu-lates" is unknown. available labels are "windows-latest", ... [runner-label]
@@ -71,9 +71,9 @@ The exit code was `1`. Each line is `file:line:column`, a message, and the rule 
 
 ## Fixing each one
 
-**The typo and the `needs` name** are plain edits: `ubuntu-latest` and `needs: build`.
+The typo and the `needs` name are plain edits: `ubuntu-latest` and `needs: build`.
 
-**The script injection warning** is the one worth understanding. `${{ github.event.pull_request.title }}` is pasted into the shell script *before* the shell runs, so a pull request title containing quotes and a command becomes part of your script. Pass it through an environment variable instead, so the shell treats it as data:
+The script injection warning is the one worth slowing down for. `${{ github.event.pull_request.title }}` gets pasted into the shell script before the shell ever runs, so a pull request title with quotes and a command in it becomes part of your script. Pass it through an environment variable and the shell treats it as data:
 
 ```yaml
 - name: Greet the PR
@@ -82,7 +82,7 @@ The exit code was `1`. Each line is `file:line:column`, a message, and the rule 
   run: echo "Thanks for ${PR_TITLE}"
 ```
 
-**The ShellCheck finding** is the unquoted `$f`. A glob loop does not need the `$(ls ...)` detour either:
+The ShellCheck finding is the unquoted `$f`. A glob loop doesn't need the `$(ls ...)` detour anyway:
 
 ```yaml
 - name: Build
@@ -92,13 +92,13 @@ The exit code was `1`. Each line is `file:line:column`, a message, and the rule 
     done
 ```
 
-**The undefined step reference** (`steps.compile.outputs.result`) points at a step that does not exist, so the expression would be empty at run time. Either give the step that produces the value `id: compile`, or remove the reference. In my fixed workflow I removed that step, which is why it is gone from the corrected file in the evidence folder.
+The undefined step reference (`steps.compile.outputs.result`) points at a step that doesn't exist, so the expression would be empty at run time. Either give the step that produces the value `id: compile`, or drop the reference. In my fixed workflow I removed that step, which is why it's gone from the corrected file in the evidence folder. That file also has a `permissions: contents: read` block I added while I was in there. actionlint didn't ask for it.
 
 After those edits, actionlint printed nothing and exited `0`.
 
 ## Self-hosted runner labels
 
-If you use a custom label, actionlint reports it as unknown:
+If you use a custom label, actionlint calls it unknown:
 
 ```yaml
 runs-on: [self-hosted, gpu-box]
@@ -108,7 +108,7 @@ runs-on: [self-hosted, gpu-box]
 .github/workflows/ci.yml:5:28: label "gpu-box" is unknown. available labels are ...
 ```
 
-Declare it in `.github/actionlint.yaml`:
+You declare it in `.github/actionlint.yaml`:
 
 ```yaml
 self-hosted-runner:
@@ -116,11 +116,11 @@ self-hosted-runner:
     - gpu-box
 ```
 
-One detail to know: in my test the config file was **only picked up inside a git repository**. In a plain folder the same command still complained about `gpu-box`. After `git init` it exited `0`.
+Here's a gotcha that's easy to miss: in my test the config file was only picked up inside a git repository. In a plain folder the same command still complained about `gpu-box`, even with the config sitting in the right place. After `git init` it exited `0`. If your config seems to be ignored, check that first.
 
 ## A pre-commit hook that blocks bad workflows
 
-Save this as `.git/hooks/pre-commit` and make it executable (`chmod +x`):
+Save this as `.git/hooks/pre-commit` and make it executable with `chmod +x`:
 
 ```bash
 #!/usr/bin/env bash
@@ -130,14 +130,14 @@ files=$(git diff --cached --name-only --diff-filter=ACM -- '.github/workflows/*.
 actionlint -no-color $files
 ```
 
-I tested both paths. Committing the broken workflow printed the five findings above and `git commit` exited `1` with nothing committed. Committing the fixed workflow succeeded (`1 file changed, 27 insertions(+)`).
+I tried both paths. Committing the broken workflow printed the five findings above, and `git commit` exited `1` with nothing committed. Committing the fixed one went through (`1 file changed, 27 insertions(+)`).
 
-Hooks in `.git/hooks` are not shared through the repository. For a team, run the same command in CI too, or use a hook manager so everyone gets it.
+Hooks in `.git/hooks` aren't shared through the repository, so a teammate who clones it gets nothing. For a team, run the same command in CI as well, or use a hook manager so everyone gets the hook.
 
-## What this does not replace
+## What this doesn't replace
 
-actionlint reads the file. It does not know whether a secret exists, whether an action version is the one you want, or whether your deploy actually works. Treat it as a fast first filter, not as proof.
+actionlint reads the file. It can't know whether a secret exists, whether an action version is the one you want, or whether your deploy actually works. I treat it as a fast first filter and nothing more.
 
 ## Reproduce it
 
-The workflows, hook and script are in the evidence folder. `./run.sh` regenerates every output shown here.
+The workflows, the hook and the script are in the evidence folder. `./run.sh` regenerates every output shown here.

@@ -6,7 +6,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
 ---
 <Base title="SPF and DMARC record checker (paste a record)" description="Paste an SPF or DMARC TXT record to find mistakes: +all, ptr, too many DNS lookups, p=none, bad pct and rua addresses. Runs in your browser; no DNS queries are sent." ld={ld}>
   <h1>SPF and DMARC record checker</h1>
-  <p>Paste the TXT value of your SPF or DMARC record. This tool reads the text you paste and <strong>makes no DNS queries</strong>, so it can check a record before you publish it. It cannot see what your <code>include:</code> domains contain.</p>
+  <p>Paste the TXT value of your SPF or DMARC record. The tool only reads the text you paste and makes no DNS queries, so you can check a record before you publish it. The flip side is that it can't see what your <code>include:</code> domains contain.</p>
   <form id="f" autocomplete="off">
     <label for="kind">Record type</label>
     <select id="kind"><option value="spf">SPF (TXT at your domain)</option><option value="dmarc">DMARC (TXT at _dmarc.your-domain)</option></select>
@@ -22,10 +22,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
     <button type="button" class="ex" data-k="dmarc" data-v="v=DMARC1; p=reject; rua=mailto:dmarc@example.com">DMARC reject</button>
     <button type="button" class="ex" data-k="dmarc" data-v="v=DMARC1; p=reject; t=y; np=reject; rua=mailto:dmarc@example.com">DMARC t=y testing</button></p>
   <h2>What this checks</h2>
-  <ul>
-    <li><strong>SPF:</strong> the <code>v=spf1</code> prefix, <code>+all</code>/<code>?all</code>, deprecated <code>ptr</code>, unknown or malformed terms, terms after <code>all</code>, <code>redirect</code> with <code>all</code>, the 255-character string limit, and how many of the 10 allowed DNS lookups the record uses directly.</li>
-    <li><strong>DMARC (RFC 9989, May 2026):</strong> <code>v=DMARC1</code>, a valid <code>p</code>, <code>sp</code> and <code>np</code>, the new <code>t=y</code> test mode, <code>adkim</code>/<code>aspf</code>, and that <code>rua</code>/<code>ruf</code> are <code>mailto:</code> addresses. Legacy <code>pct</code>, <code>rf</code> and <code>ri</code> are flagged as removed rather than rejected.</li>
-  </ul>
+  <p>For SPF it looks for the <code>v=spf1</code> prefix, <code>+all</code> and <code>?all</code>, the deprecated <code>ptr</code>, unknown or malformed terms, anything written after <code>all</code>, <code>redirect</code> combined with <code>all</code>, the 255-character string limit, and how many of the 10 allowed DNS lookups the record uses directly.</p>
+  <p>For DMARC, which now follows RFC 9989 (May 2026), it checks <code>v=DMARC1</code>, a valid <code>p</code>, <code>sp</code> and <code>np</code>, the new <code>t=y</code> test mode, <code>adkim</code> and <code>aspf</code>, and that <code>rua</code> and <code>ruf</code> are <code>mailto:</code> addresses. The old <code>pct</code>, <code>rf</code> and <code>ri</code> tags are flagged as removed rather than rejected, because plenty of receivers still honor them.</p>
   <ProductCta ids={['apify-domain-security-audit']} heading="Need the real, recursive check?" context="This page only reads what you paste. To check live domains in bulk, including the full recursive SPF lookup count against the limit of 10, DKIM, MTA-STS, TLS and security headers, I built an Apify Actor." />
   <p class="meta">Sources: RFC 7208 (SPF) and RFC 9989 (DMARC, which obsoletes RFC 7489). Findings are advice, not a guarantee that mail will be delivered.</p>
   <script>

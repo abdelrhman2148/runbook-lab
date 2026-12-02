@@ -13,13 +13,13 @@ tested:
   notTested: "A real cloud provider (azurerm, aws), remote state backends, and state locking. The moved-block mechanics are provider-independent, but check your own plan before applying."
 ---
 
-You renamed a resource, wrapped it in a module, or changed `count` to `for_each`. Terraform now wants to **destroy and recreate** it, because as far as it can tell the old address vanished and a new one appeared. For a file that is harmless. For a database or a VNet it is not.
+Rename a resource, wrap it in a module, or flip `count` to `for_each`, and the next `terraform plan` wants to destroy and recreate it. Terraform can't tell you meant the same object. The old address is gone and a new one showed up, so it plans a delete and a create.
 
-The fix is a `moved` block. Below is the exact before and after, including the destructive plan you get without it.
+With a local file that's a shrug. With a database or a VNet it's an incident. The fix is a `moved` block, and I ran both versions so you can see the plan with and without it.
 
 ## The starting point
 
-Three resources: one config file at the root, and two workers created with `count`.
+One config file at the root and two workers made with `count`:
 
 ```hcl
 resource "local_file" "app_config" {
@@ -34,7 +34,7 @@ resource "local_file" "worker" {
 }
 ```
 
-After `terraform apply` the output ended with:
+`terraform apply` ended with:
 
 ```text
 Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
@@ -42,10 +42,7 @@ Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
 
 ## The refactor
 
-Two changes:
-
-1. `app_config` moves into `modules/app/`, called as `module "app"`.
-2. `worker` changes from `count` to `for_each`, keyed by names (`primary`, `replica`) instead of indexes.
+I made two changes. `app_config` moved into `modules/app/` and gets called as `module "app"`. The workers switched from `count` to `for_each`, keyed by name (`primary`, `replica`) instead of by index.
 
 ```hcl
 module "app" {
@@ -66,7 +63,9 @@ resource "local_file" "worker" {
 }
 ```
 
-## Without moved blocks: Terraform wants to destroy everything
+I deliberately kept the file names and contents identical (that's why the map values are 0 and 1). The only thing that changes is the Terraform address. That matters later, when you're reading the plan and need to know that any difference is about addresses and not about behavior.
+
+## Without moved blocks
 
 I ran `terraform plan` against the existing state with only the refactor above:
 
@@ -84,13 +83,11 @@ I ran `terraform plan` against the existing state with only the refactor above:
 Plan: 3 to add, 0 to change, 3 to destroy.
 ```
 
-(Trimmed to the headline lines. The full output is in the [evidence folder](/evidence/terraform-moved-blocks/).)
+The list is trimmed to the headline lines, and the full output is in the [evidence folder](/evidence/terraform-moved-blocks/). Three things destroyed, three created, and the files on disk are the same ones.
 
-Three resources destroyed, three created. Same files, new addresses.
+## With moved blocks
 
-## With moved blocks: no destroy
-
-Add a file, for example `moved.tf`, that tells Terraform the old addresses and the new ones are the same object:
+Add a file such as `moved.tf` that says the old and new addresses are the same object:
 
 ```hcl
 moved {
@@ -109,7 +106,7 @@ moved {
 }
 ```
 
-Now `terraform plan`:
+Now `terraform plan` says:
 
 ```text
   # local_file.worker[0] has moved to local_file.worker["primary"]
@@ -119,9 +116,9 @@ Now `terraform plan`:
 Plan: 0 to add, 0 to change, 0 to destroy.
 ```
 
-`terraform apply` finished with `Apply complete! Resources: 0 added, 0 changed, 0 destroyed.` A second plan reported `No changes. Your infrastructure matches the configuration.` and exited with code 0 under `-detailed-exitcode`.
+`terraform apply` finished with `Apply complete! Resources: 0 added, 0 changed, 0 destroyed.` A second plan said `No changes. Your infrastructure matches the configuration.` and exited 0 with `-detailed-exitcode`.
 
-The resource IDs in state did not change (for example `1e99b877...` before and after), and `terraform state list` shows the new addresses:
+The resource IDs in state didn't change either. `worker[0]` had ID `1e99b877...` before and `worker["primary"]` has the same one after. `terraform state list` shows the new addresses:
 
 ```text
 local_file.worker["primary"]
@@ -129,17 +126,21 @@ local_file.worker["replica"]
 module.app.local_file.app_config
 ```
 
-## Rules of thumb
+## Things to watch
 
-- **Always read the plan for the words "has moved".** `0 to destroy` is the check that matters.
-- **Match the old key exactly.** `count` uses numbers (`worker[0]`), `for_each` uses strings (`worker["primary"]`). Write one `moved` block per instance.
-- **Change only the address in the same commit.** If the `filename` or `content` changes too, you will see a normal in-place change or replacement on top of the move. Keep refactors and behavior changes separate so the plan stays readable.
-- **Keep the `moved` blocks while anyone might still apply an older state**, for example a module that other teams consume. Terraform's documentation covers when it is safe to remove them; check it for your version.
-- **Prefer `moved` over `terraform state mv`** when the code is shared: the move is reviewed in a pull request and replays in every environment on its next plan, instead of being a manual step someone must remember.
+Read the plan for the words "has moved", and treat `0 to destroy` as the check that matters. If you see a destroy, stop.
+
+Match the old key exactly. `count` instances are numbers (`worker[0]`), `for_each` instances are strings (`worker["primary"]`), and you need one `moved` block per instance. It's tedious with a big count, but a missed one shows up in the plan as a destroy and a create, so you'll catch it.
+
+Don't mix a move with a behavior change. If `filename` or `content` changes in the same commit, the plan shows an in-place change or a replacement on top of the move, and you can no longer tell at a glance whether the move worked. Do the refactor first, change behavior in the next commit.
+
+Keep the `moved` blocks as long as anyone might still apply against older state, for example if other teams consume your module. When it's safe to delete them is covered in Terraform's docs for your version, so check there.
+
+And if the code is shared, I'd pick `moved` over `terraform state mv`. The block gets reviewed in a pull request and replays in every environment on its next plan. A `state mv` is a manual step that somebody has to remember to run in each one.
 
 ## Reproduce it
 
-The script that produced every output on this page is in the evidence folder. It needs only the Terraform binary and downloads the `local` provider on `init`.
+Everything above came from one script in the evidence folder. It needs only the Terraform binary and downloads the `local` provider on `init`.
 
 ```bash
 ./run.sh

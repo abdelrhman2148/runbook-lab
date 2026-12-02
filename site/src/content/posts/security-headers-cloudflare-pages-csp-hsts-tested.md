@@ -13,11 +13,11 @@ tested:
   notTested: "A custom domain (only *.pages.dev was tested, so I do not know whether Cloudflare adds the same default headers there). Browsers other than Chromium. HSTS preload. CSP for sites that load third-party scripts, analytics or fonts. The final headers were verified on a preview deployment of the same build; production was checked with curl after release."
 ---
 
-A static site is the easiest place to get security headers right, because the files and the policy live together. This guide adds five headers to a Cloudflare Pages site with one `_headers` file, shows the real before and after output, and uses a headless browser to check that the policy does not break any page. The site is this one (the site you are reading), so the numbers are real.
+A static site is about the easiest place to get security headers right, because the files and the policy live in the same repo. I added four headers to this site with one `_headers` file on Cloudflare Pages, then loaded every page in headless Chromium to see whether the policy broke anything. The before and after output below is from this site, so nothing is mocked.
 
 ## What you get by default
 
-First look at what Cloudflare Pages already sends. This is the live response for this site **before** I added anything (a `*.pages.dev` hostname, `curl -sI`):
+First, what Pages already sends. This is the live response for this site before I changed anything, from a `*.pages.dev` hostname with `curl -sI`:
 
 ```text
 HTTP/2 200
@@ -29,9 +29,9 @@ x-content-type-options: nosniff
 server: cloudflare
 ```
 
-Two useful headers (`referrer-policy`, `x-content-type-options`) were already there, so I did not add them. Missing: HSTS, CSP, clickjacking protection and Permissions-Policy. I only tested a `pages.dev` hostname, so check your own domain with `curl -sI` before assuming the same defaults.
+I expected a bare response, so `referrer-policy` and `x-content-type-options` already being there was a small surprise. I left them alone. Missing were HSTS, CSP, clickjacking protection and Permissions-Policy. I only tested a `pages.dev` hostname, so check your own domain with `curl -sI` before assuming the same defaults.
 
-You can paste any `curl -sI` output into the [HTTP security headers checker](/tools/security-headers-checker/) on this site. It runs in your browser and sends nothing. For the "before" response it reported:
+If you paste `curl -sI` output into the [HTTP security headers checker](/tools/security-headers-checker/) on this site, it runs in your browser and sends nothing. For the "before" response it said:
 
 ```text
 [warn] Strict-Transport-Security: Missing. ...
@@ -44,7 +44,7 @@ You can paste any `curl -sI` output into the [HTTP security headers checker](/to
 
 ## The `_headers` file
 
-Put a file named `_headers` (no extension) in the folder that is deployed, which for Astro is `public/`. This is what I deployed:
+Put a file named `_headers` (no extension) in the folder that gets deployed. For Astro that's `public/`. This is what I shipped:
 
 ```text
 /*
@@ -54,24 +54,23 @@ Put a file named `_headers` (no extension) in the folder that is deployed, which
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 ```
 
-What each line does:
+HSTS tells browsers to use HTTPS only for this host for 180 days (`15552000` seconds). Browsers ignore it when it arrives over plain HTTP, so it only matters on HTTPS responses. I left out `includeSubDomains` and `preload` on purpose, because both are hard to undo and getting off the preload list can take a long time. Start with something short like `max-age=300`, make sure nothing breaks, then raise it.
 
-- **HSTS** tells browsers to use HTTPS only for this host for 180 days (`15552000` seconds). Browsers ignore it when it arrives over plain HTTP, so it only matters on HTTPS responses. I deliberately left out `includeSubDomains` and `preload`: both are hard to undo, and a preload entry can take months to remove. Start with a short value (for example `max-age=300`), confirm nothing breaks, then raise it.
-- **CSP** limits where content may load from. Here everything must come from the same origin, plugins are off (`object-src 'none'`), and the page may not be framed (`frame-ancestors 'none'`). `form-action 'self'` stops a hijacked form from posting elsewhere.
-- **X-Frame-Options: DENY** is the older clickjacking header. Modern browsers use CSP `frame-ancestors` instead; I keep both for old browsers.
-- **Permissions-Policy** switches off browser features this site never uses.
+The CSP says everything must come from the same origin, plugins are off (`object-src 'none'`), and nobody may frame the page (`frame-ancestors 'none'`). `form-action 'self'` stops a hijacked form from posting somewhere else. `X-Frame-Options: DENY` is the old clickjacking header. Modern browsers use `frame-ancestors`, so I keep both for the old ones. Permissions-Policy turns off browser features this site never uses.
 
-Limits worth knowing: `_headers` only applies to static assets; responses from Pages Functions set their own headers. Cloudflare documents size limits for the file, which I did not reach.
+Two limits to know. `_headers` only applies to static assets, and responses from Pages Functions set their own headers. And Cloudflare documents size limits for the file, which I never got near.
 
 ## The part that usually breaks: inline scripts
 
-A strict `script-src 'self'` blocks inline `<script>` blocks, and a static site generator often emits them. Astro inlines small scripts into the HTML by default, and one of this site's tools used that. Instead of weakening the policy with `'unsafe-inline'`, I told the bundler never to inline scripts (`vite.build.assetsInlineLimit: 0` in `astro.config.mjs`), so every script is a separate file that `'self'` allows.
+A strict `script-src 'self'` blocks inline `<script>` blocks, and static site generators love to emit them. Astro inlines small scripts into the HTML by default, and one of this site's tools had exactly that. I didn't want to weaken the policy with `'unsafe-inline'`, so I told the bundler never to inline scripts (`vite.build.assetsInlineLimit: 0` in `astro.config.mjs`). Every script is now its own file, which `'self'` allows.
 
-I could not avoid `style-src 'unsafe-inline'`: the code highlighter writes `style="..."` attributes on code blocks. That is a real trade-off: inline styles are a much smaller risk than inline scripts, but it is not a perfect policy. The checker above does not flag it, and I do not claim this CSP is hardened for every case.
+The JSON-LD blocks (`<script type="application/ld+json">`) stayed inline and caused no violations. They're data, not code, so the browser doesn't run them.
 
-## Prove it with a browser, not a guess
+I couldn't avoid `style-src 'unsafe-inline'`. The code highlighter writes `style="..."` attributes onto code blocks. Inline styles are a much smaller risk than inline scripts, but it's a real compromise and I won't call this a hardened policy.
 
-The reliable way to find CSP breakage is to load every page and read the console. `csp_check.mjs` (in the evidence folder) reads the sitemap, opens each page in headless Chromium, records messages that mention the Content Security Policy, and then uses each interactive tool to be sure its script still runs:
+## Prove it with a browser
+
+The reliable way to find CSP breakage is to load every page and read the console. `csp_check.mjs` in the evidence folder reads the sitemap, opens each page in headless Chromium, records any message that mentions the Content Security Policy, and then pokes each interactive tool to make sure its script still runs:
 
 ```text
 ok   200 /
@@ -86,7 +85,7 @@ ok   tool works: /tools/subnet-calculator/
 16 pages, 0 violation(s)/failure(s)
 ```
 
-A test that cannot fail proves nothing, so there is also a **negative control**: a page with an inline script and an inline `onerror` handler, served under the same policy. Chromium refused both:
+A test that can't fail proves nothing, so there's also a negative control: a page with an inline script and an inline `onerror` handler, served under the same policy. Chromium refused both:
 
 ```text
 inline script ran: false
@@ -95,7 +94,7 @@ violations seen: 2
  - Executing inline event handler violates the following Content Security Policy directive 'script-src 'self''. ...
 ```
 
-I ran the page check twice: against `wrangler pages dev` locally, and against a preview deployment on Cloudflare (a non-production branch of the same project). Both gave 0 violations.
+I ran the page check twice, once against `wrangler pages dev` locally and once against a preview deployment on Cloudflare (a non-production branch of the same project). Both gave 0 violations.
 
 ## After
 
@@ -110,20 +109,15 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 ```
 
-Because I did not set `referrer-policy` and `x-content-type-options` myself, there are no duplicate headers. If you set a header Cloudflare already adds, check with `curl -sI` how it is combined before shipping.
+The preview also carried `x-robots-tag: noindex`, which production doesn't, so don't be alarmed when you see it there. Because I didn't set `referrer-policy` or `x-content-type-options` myself, nothing is duplicated. If you do set a header that Cloudflare already adds, run `curl -sI` and see how the two are combined before you ship.
 
-## A safe rollout for a site that is not this simple
+## If your site isn't this simple
 
-If your site loads analytics, fonts, embeds or third-party scripts, do not start with an enforcing CSP:
-
-1. Send the policy as `Content-Security-Policy-Report-Only` first. Chromium logs what it *would* block in the console, and you can add `report-uri` or `report-to` to collect violations.
-2. Add each legitimate source to the right directive (`script-src`, `img-src`, `connect-src`...), not to `default-src`.
-3. Switch to enforcing, and keep re-running a browser check after every template change.
-4. Raise the HSTS `max-age` in steps (five minutes, a day, a week, six months).
+With analytics, fonts, embeds or third-party scripts, don't start with an enforcing CSP. Send it first as `Content-Security-Policy-Report-Only`. Chromium logs what it would have blocked, and you can add `report-uri` or `report-to` to collect the violations. Add each legitimate source to the right directive (`script-src`, `img-src`, `connect-src`, and so on) rather than to `default-src`. When you switch to enforcing, keep re-running a browser check after every template change. And raise the HSTS `max-age` in steps: five minutes, a day, a week, six months.
 
 ## Check many domains at once
 
-For one site the steps above are enough. If you manage a list of domains, my Apify Actor (linked below) reads the published security headers together with SPF, DMARC, DKIM, MTA-STS and TLS for a whole list in one run. It only reads public responses, and I have not tested it on lists in the thousands.
+For one site, the steps above are enough. If you manage a list of domains, my Apify Actor (linked below) reads the published security headers along with SPF, DMARC, DKIM, MTA-STS and TLS for the whole list in one run. It only reads public responses, and I haven't tested it on lists in the thousands.
 
 ## Reproduce it
 
