@@ -1,0 +1,8 @@
+resource: Microsoft.Consumption/budgets 2023-11-01
+startDate: 2027-01-01  amount: 200  timeGrain: Monthly
+notifications: 4
+  actual50: Actual GreaterThanOrEqualTo 50%
+  actual80: Actual GreaterThanOrEqualTo 80%
+  actual100: Actual GreaterThanOrEqualTo 100%
+  forecast: Forecasted GreaterThanOrEqualTo 100%
+diagnostics: 0

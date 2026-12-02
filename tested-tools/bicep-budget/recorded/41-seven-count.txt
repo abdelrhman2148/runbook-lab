@@ -1,0 +1,2 @@
+notifications: 7 (Microsoft Learn: up to five)
+diagnostics: 0

@@ -6,6 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TT = ROOT.parent / "tested-tools"
 OUT = ROOT / "public" / "evidence"
 SETS = {
+  "bicep-budget": ("bicep-budget", ["run.sh", "ok/main.bicep", "ok/main.bicepparam", "rg/main.bicep", "broken/*.bicep", "recorded/*"]),
   "terraform-state-moves": ("tf-state-moves", ["run.sh", "step1/main.tf", "delete/main.tf", "rename/main.tf", "removed-default.tf", "removed-keep.tf", "recorded/*"]),
   "terraform-moved-blocks": ("tf-moved", ["run.sh", "step1/main.tf", "refactor/main.tf", "refactor/moved.tf", "refactor/modules/app/main.tf", "recorded/*"]),
   "github-actions-actionlint": ("gha-actionlint", ["run.sh", "hook-pre-commit.sh", "bad/.github/workflows/ci.yml", "good/.github/workflows/ci.yml", "custom/.github/workflows/ci.yml", "custom/.github/actionlint.yaml", "recorded/*"]),

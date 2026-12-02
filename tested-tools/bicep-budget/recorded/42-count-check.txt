@@ -1,0 +1,4 @@
+snapshot-main.snapshot.json OK, 4 notifications
+exit code: 0
+snapshot-seven.snapshot.json FAIL: 7 notifications, limit is 5
+exit code: 1

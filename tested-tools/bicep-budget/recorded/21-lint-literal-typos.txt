@@ -1,0 +1,3 @@
+broken/literal-typos.bicep(15,7) : Warning BCP035: The specified "object" declaration is missing the following required properties: "threshold". If this is a resource type definition inaccuracy, report it using https://aka.ms/bicep-type-issues. [https://aka.ms/bicep/core-diagnostics#BCP035]
+broken/literal-typos.bicep(18,9) : Warning BCP089: The property "thresholdd" is not allowed on objects of type "Notification". Did you mean "threshold"? [https://aka.ms/bicep/core-diagnostics#BCP089]
+exit code: 0

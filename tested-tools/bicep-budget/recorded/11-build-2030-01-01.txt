@@ -1,0 +1,2 @@
+work/future.bicep(52,17) : Warning BCP081: Resource type "Microsoft.Consumption/budgets@2030-01-01" does not have types available. Bicep is unable to validate resource properties prior to deployment, but this will not block the resource from being deployed. [https://aka.ms/bicep/core-diagnostics#BCP081]
+exit code: 0

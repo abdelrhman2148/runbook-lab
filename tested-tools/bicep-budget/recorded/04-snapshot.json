@@ -1,0 +1,64 @@
+{
+  "predictedResources": [
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Consumption/budgets/monthly-cost-cap",
+      "type": "Microsoft.Consumption/budgets",
+      "name": "monthly-cost-cap",
+      "apiVersion": "2023-11-01",
+      "properties": {
+        "category": "Cost",
+        "amount": 200,
+        "timeGrain": "Monthly",
+        "timePeriod": {
+          "startDate": "2027-01-01"
+        },
+        "notifications": {
+          "actual50": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 50,
+            "thresholdType": "Actual",
+            "contactEmails": [
+              "ops@example.com"
+            ],
+            "contactGroups": []
+          },
+          "actual80": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 80,
+            "thresholdType": "Actual",
+            "contactEmails": [
+              "ops@example.com"
+            ],
+            "contactGroups": []
+          },
+          "actual100": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 100,
+            "thresholdType": "Actual",
+            "contactEmails": [
+              "ops@example.com"
+            ],
+            "contactGroups": []
+          },
+          "forecast": {
+            "enabled": true,
+            "operator": "GreaterThanOrEqualTo",
+            "threshold": 100,
+            "thresholdType": "Forecasted",
+            "contactEmails": [
+              "ops@example.com"
+            ],
+            "contactGroups": []
+          }
+        }
+      }
+    }
+  ],
+  "diagnostics": [],
+  "outputs": {
+    "budgetId": "/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Consumption/budgets/monthly-cost-cap"
+  }
+}
