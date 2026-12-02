@@ -1,0 +1,4 @@
+broken/main.bicep(2,7) : Error no-unused-params: Parameter "unusedThing" is declared but never used. [https://aka.ms/bicep/linter-diagnostics#no-unused-params]
+broken/main.bicep(12,11) : Warning BCP321: Expected a value of type "string" but the provided value is of type "null | string". [https://aka.ms/bicep/core-diagnostics#BCP321]
+broken/main.bicep(12,18) : Warning BCP318: The value of type "null | { sku: null | string }" may be null at the start of the deployment, which would cause this access expression (and the overall deployment with it) to fail. [https://aka.ms/bicep/core-diagnostics#BCP318]
+exit code: 1

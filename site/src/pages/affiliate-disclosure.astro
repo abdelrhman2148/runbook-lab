@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { AFFILIATES, anyAffiliateEnabled } from '../config/affiliates';
+const active = Object.values(AFFILIATES).filter((a) => a.enabled && a.url.startsWith('https://'));
+---
+<Base title="Affiliate disclosure" description={`How ${SITE.name} earns money from affiliate links, and the rules I follow so recommendations stay honest.`}>
+  <h1>Affiliate disclosure</h1>
+  {anyAffiliateEnabled()
+    ? <p>Some links on this site are <strong>affiliate links</strong>. If you sign up or buy through them, I may earn a commission at no extra cost to you.</p>
+    : <p>This site is set up to use affiliate links, but at the moment it does not contain any. When I add some, they will be marked and this page will list them.</p>}
+  <h2>Programs I participate in</h2>
+  {active.length ? <ul>{active.map((a) => <li><strong>{a.name}</strong>: {a.blurb}</li>)}</ul> : <p>None active yet. Planned: DigitalOcean (through Commission Junction) and Cloudways.</p>}
+  <h2>My rules</h2>
+  <ul>
+    <li>Affiliate links carry <code>rel="sponsored nofollow"</code> and are labelled in the page.</li>
+    <li>I only recommend a product when a guide actually uses it or when I clearly say I have not tested it.</li>
+    <li>A commission never changes what a command does or what I write about the steps. Where a free option does the job, I say so.</li>
+    <li>Prices and offers change. Check the provider's own page before buying.</li>
+  </ul>
+  <h2>Questions</h2>
+  <p>Email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+</Base>

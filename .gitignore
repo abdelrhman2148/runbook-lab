@@ -1,0 +1,12 @@
+tested-tools/bin/
+tested-tools/venv/
+tested-tools/*/work*/
+tested-tools/*/.terraform/
+*.tfstate*
+tested-tools/tf-moved/step1/.terraform*
+site/node_modules/
+site/dist/
+site/.astro/
+site/public/evidence/
+.privacy-terms
+.deploy.env

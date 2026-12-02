@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Copy tested scripts + recorded outputs from ../tested-tools into public/evidence/<slug>/ and write an index.html.
+Run before `npm run build`. Only whitelisted files are copied (never .terraform, state, binaries)."""
+import shutil, html, pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TT = ROOT.parent / "tested-tools"
+OUT = ROOT / "public" / "evidence"
+SETS = {
+  "terraform-moved-blocks": ("tf-moved", ["run.sh", "step1/main.tf", "refactor/main.tf", "refactor/moved.tf", "refactor/modules/app/main.tf", "recorded/*"]),
+  "github-actions-actionlint": ("gha-actionlint", ["run.sh", "hook-pre-commit.sh", "bad/.github/workflows/ci.yml", "good/.github/workflows/ci.yml", "custom/.github/workflows/ci.yml", "custom/.github/actionlint.yaml", "recorded/*"]),
+  "bicep-optional": ("bicep-optional", ["run.sh", "ok/main.bicep", "broken/main.bicep", "broken/bicepconfig.json", "recorded/*"]),
+}
+shutil.rmtree(OUT, ignore_errors=True)
+for slug, (src, pats) in SETS.items():
+    base = TT / src
+    dest = OUT / slug
+    files = []
+    for pat in pats:
+        for f in sorted(base.glob(pat)):
+            if f.is_file():
+                rel = f.relative_to(base)
+                (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+                # .bicep/.tf/.yml served as text: copy with a .txt suffix so browsers show instead of download
+                target = dest / (str(rel) + ".txt")
+                shutil.copyfile(f, target)
+                files.append(str(rel) + ".txt")
+    items = "\n".join(f'<li><a href="{html.escape(f)}">{html.escape(f[:-4])}</a></li>' for f in files)
+    (dest / "index.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Evidence: {slug}</title><style>body{{font-family:system-ui;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.6}}</style></head><body><h1>Evidence: {slug}</h1><p>Scripts, inputs and the raw recorded output used in the guide. Run <code>run.sh</code> to reproduce.</p><ul>{items}</ul><p><a href="/posts/">Back to guides</a></p></body></html>""")
+print("ok", {k: len(list((OUT/k).rglob('*.txt'))) for k in SETS})

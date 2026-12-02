@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config/site';
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Subnet calculator (Azure, AWS, GCP aware)', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any (browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: SITE.author.name } };
+---
+<Base title="Subnet calculator with Azure, AWS and GCP reserved IPs" description="Free IPv4 subnet calculator that subtracts the addresses Azure, AWS and GCP reserve in every subnet, splits a CIDR block and finds the prefix for N hosts." ld={ld}>
+  <h1>Subnet calculator with cloud reserved IPs</h1>
+  <p>Enter a CIDR block. Cloud providers keep some addresses in every subnet, so a <code>/24</code> is not 254 usable IPs on Azure. Check each provider's current docs before you plan around exact numbers.</p>
+  <form id="f" autocomplete="off">
+    <div class="row">
+      <div style="flex:2;min-width:220px"><label for="cidr">CIDR block</label><input id="cidr" type="text" value="10.0.0.0/16" spellcheck="false" /></div>
+      <div><label for="prov">Provider rules</label>
+        <select id="prov"><option value="azure">Azure (5 reserved)</option><option value="aws">AWS (5 reserved)</option><option value="gcp">Google Cloud (4 reserved)</option><option value="generic">Generic (network + broadcast)</option></select></div>
+    </div>
+  </form>
+  <p id="err" class="err"></p>
+  <div id="info" class="out"></div>
+  <h2>Split into subnets</h2>
+  <div class="row"><div><label for="np">New prefix length</label><input id="np" type="text" value="24" size="4" inputmode="numeric" /></div></div>
+  <div id="split" class="out"></div>
+  <h2>Which prefix do I need for N hosts?</h2>
+  <div class="row"><div><label for="hosts">Hosts</label><input id="hosts" type="text" value="100" size="8" inputmode="numeric" /></div></div>
+  <div id="need" class="out"></div>
+  <h2>Reserved addresses per subnet</h2>
+  <ul>
+    <li><strong>Azure:</strong> first four and the last address (5). The first usable address is <code>.4</code>.</li>
+    <li><strong>AWS VPC:</strong> first four and the last address (5).</li>
+    <li><strong>Google Cloud:</strong> first two and last two addresses of the primary range (4).</li>
+  </ul>
+  <p class="meta">Sources: each provider's networking docs. This tool does IPv4 only and runs fully in your browser.</p>
+  <script>
+    import { cidrInfo, splitCidr, subnetCount, prefixForHosts, type Provider } from '../../lib/cidr.ts';
+    const $ = (id: string) => document.getElementById(id) as HTMLInputElement & HTMLSelectElement;
+    const n = (x: number) => x.toLocaleString('en-US');
+    function render() {
+      const err = $('err'), info = $('info'), split = $('split'), need = $('need');
+      err.textContent = ''; info.innerHTML = ''; split.innerHTML = ''; need.innerHTML = '';
+      const prov = $('prov').value as Provider;
+      try {
+        const i = cidrInfo($('cidr').value, prov);
+        const warn = i.inputWasNotNetworkAddress ? `<p class="notice">That is not a network address, so I used <code>${i.cidr}</code>.</p>` : '';
+        info.innerHTML = warn + `<table><tbody>
+          <tr><th>Network</th><td>${i.cidr}</td></tr><tr><th>Netmask / wildcard</th><td>${i.netmask} / ${i.wildcard}</td></tr>
+          <tr><th>Total addresses</th><td>${n(i.total)}</td></tr><tr><th>Reserved by provider</th><td>${i.reserved}</td></tr>
+          <tr><th>Usable addresses</th><td><strong>${n(i.usable)}</strong></td></tr>
+          <tr><th>First / last usable</th><td>${i.firstUsable} / ${i.lastUsable}</td></tr><tr><th>Broadcast (last address)</th><td>${i.broadcast}</td></tr></tbody></table>`;
+        const prefix = Number(i.cidr.split('/')[1]);
+        const np = Number($('np').value);
+        if (Number.isInteger(np) && np >= prefix && np <= 32) {
+          const total = subnetCount(i.cidr, np);
+          const list = splitCidr(i.cidr, np, 64);
+          const per = cidrInfo(list[0], prov).usable;
+          split.innerHTML = `<p>${n(total)} subnets of /${np}, ${n(per)} usable addresses each${total > 64 ? ' (showing the first 64)' : ''}.</p><pre>${list.join('\n')}</pre>`;
+        } else split.innerHTML = `<p class="err">Enter a prefix between ${prefix} and 32.</p>`;
+      } catch (e) { err.textContent = (e as Error).message; }
+      try {
+        const h = Number($('hosts').value);
+        const p = prefixForHosts(h, prov);
+        need.innerHTML = `<p>For ${n(h)} hosts use at least a <strong>/${p}</strong> (${n(cidrInfo('0.0.0.0/' + p, prov).usable)} usable on this provider).</p>`;
+      } catch (e) { need.innerHTML = `<p class="err">${(e as Error).message}</p>`; }
+    }
+    ['cidr', 'prov', 'np', 'hosts'].forEach((id) => $(id).addEventListener('input', render));
+    document.getElementById('f')!.addEventListener('submit', (e) => e.preventDefault());
+    render();
+  </script>
+</Base>

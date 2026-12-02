@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+const ld = { '@context': 'https://schema.org', '@type': 'Person', name: SITE.author.name, jobTitle: SITE.author.role };
+---
+<Base title="About" description={`About ${SITE.author.name} and how guides on ${SITE.name} are written and tested.`} ld={ld}>
+  <h1>About</h1>
+  <p>I'm {SITE.author.name}, a {SITE.author.role}. {SITE.author.bio}</p>
+  <h2>How guides are made</h2>
+  <ol>
+    <li>I pick a specific question people actually hit (an error message, a refactor, a CI gotcha).</li>
+    <li>I run the commands in a clean Linux environment with pinned tool versions and keep the raw output.</li>
+    <li>The guide only claims what that output shows. Anything I could not run (for example a real cloud deployment) is listed under "Not tested".</li>
+    <li>I update the guide and its "updated" date when a tool changes behavior.</li>
+  </ol>
+  <p>Drafting and test runs are assisted by AI tools. Every command and result in a guide comes from a real run, and I review what is published. If you find a mistake, email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+  <p>Some links are affiliate links; see the <a href="/affiliate-disclosure/">disclosure</a>.</p>
+</Base>

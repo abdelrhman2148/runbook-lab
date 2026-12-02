@@ -1,0 +1,7 @@
+name: CI
+on: push
+jobs:
+  build:
+    runs-on: [self-hosted, gpu-box]
+    steps:
+      - run: echo hi

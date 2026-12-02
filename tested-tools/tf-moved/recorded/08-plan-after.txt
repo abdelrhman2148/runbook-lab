@@ -1,0 +1,9 @@
+module.app.local_file.app_config: Refreshing state... [id=b652360b0632ca0f81fbcbad647a5761d4a68b53]
+local_file.worker["primary"]: Refreshing state... [id=1e99b8776fc9c5bd18db4e18eef4ea4dd63df166]
+local_file.worker["replica"]: Refreshing state... [id=fdf5002fbde05c908400b67932260b7556c0add6]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+exit code: 0

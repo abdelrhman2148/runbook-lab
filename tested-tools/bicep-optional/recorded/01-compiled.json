@@ -1,0 +1,97 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "languageVersion": "2.0",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "11151396875155870277"
+    }
+  },
+  "parameters": {
+    "namePrefix": {
+      "type": "string",
+      "defaultValue": "stdemo",
+      "metadata": {
+        "description": "Storage account name prefix"
+      }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]"
+    },
+    "enableLogsContainer": {
+      "type": "bool",
+      "defaultValue": false,
+      "metadata": {
+        "description": "Optional: only create a diagnostics container when true"
+      }
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "minTlsVersion": {
+          "type": "string",
+          "nullable": true
+        },
+        "sku": {
+          "type": "string",
+          "nullable": true
+        },
+        "tags": {
+          "type": "object",
+          "nullable": true
+        }
+      },
+      "nullable": true,
+      "metadata": {
+        "description": "Optional settings object; the caller may leave out any property"
+      }
+    }
+  },
+  "variables": {
+    "sku": "[coalesce(tryGet(parameters('options'), 'sku'), 'Standard_LRS')]",
+    "minTls": "[coalesce(tryGet(parameters('options'), 'minTlsVersion'), 'TLS1_2')]"
+  },
+  "resources": {
+    "sa": {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[format('{0}{1}', parameters('namePrefix'), uniqueString(resourceGroup().id))]",
+      "location": "[parameters('location')]",
+      "kind": "StorageV2",
+      "sku": {
+        "name": "[variables('sku')]"
+      },
+      "tags": "[coalesce(tryGet(parameters('options'), 'tags'), createObject())]",
+      "properties": {
+        "minimumTlsVersion": "[variables('minTls')]",
+        "allowBlobPublicAccess": false
+      }
+    },
+    "blobSvc": {
+      "type": "Microsoft.Storage/storageAccounts/blobServices",
+      "apiVersion": "2023-05-01",
+      "name": "[format('{0}/{1}', format('{0}{1}', parameters('namePrefix'), uniqueString(resourceGroup().id)), 'default')]",
+      "dependsOn": [
+        "sa"
+      ]
+    },
+    "logs": {
+      "condition": "[parameters('enableLogsContainer')]",
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "name": "[format('{0}/{1}/{2}', format('{0}{1}', parameters('namePrefix'), uniqueString(resourceGroup().id)), 'default', 'logs')]",
+      "dependsOn": [
+        "blobSvc"
+      ]
+    }
+  },
+  "outputs": {
+    "logsContainerId": {
+      "type": "string",
+      "value": "[if(parameters('enableLogsContainer'), resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', format('{0}{1}', parameters('namePrefix'), uniqueString(resourceGroup().id)), 'default', 'logs'), 'not-created')]"
+    }
+  }
+}

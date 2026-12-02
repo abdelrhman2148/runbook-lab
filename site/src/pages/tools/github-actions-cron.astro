@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config/site';
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'GitHub Actions cron checker', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any (browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: SITE.author.name } };
+---
+<Base title="GitHub Actions cron checker: next runs in UTC" description="Paste a GitHub Actions schedule cron expression to validate it, see the next run times in UTC and your local time, and catch common gotchas." ld={ld}>
+  <h1>GitHub Actions cron checker</h1>
+  <p>Paste the value of <code>on.schedule[].cron</code>. GitHub evaluates it in <strong>UTC</strong>.</p>
+  <form id="f" autocomplete="off"><label for="cron">Cron expression (5 fields)</label><input id="cron" type="text" value="30 3 * * 1-5" spellcheck="false" /></form>
+  <p id="err" class="err"></p>
+  <div id="out" class="out"></div>
+  <p>Examples (click to try):
+    <button type="button" class="ex" data-v="*/15 * * * *">every 15 min</button>
+    <button type="button" class="ex" data-v="0 9 * * MON-FRI">weekdays 09:00</button>
+    <button type="button" class="ex" data-v="0 0 1 * *">monthly</button>
+    <button type="button" class="ex" data-v="0 0 13 * 5">13th OR Friday</button></p>
+  <h2>Field order</h2>
+  <pre>┌ minute (0-59)
+│ ┌ hour (0-23)
+│ │ ┌ day of month (1-31)
+│ │ │ ┌ month (1-12 or JAN-DEC)
+│ │ │ │ ┌ day of week (0-6 or SUN-SAT)
+* * * * *</pre>
+  <p class="meta">This tool follows standard cron rules and GitHub's documented limits. It cannot know about GitHub outages or delays. Runs in your browser; nothing is sent anywhere.</p>
+  <script>
+    import { nextRuns, describe, warnings, fmtUtc } from '../../lib/cron.ts';
+    const inp = document.getElementById('cron') as HTMLInputElement;
+    const err = document.getElementById('err')!, out = document.getElementById('out')!;
+    const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
+    function render() {
+      err.textContent = ''; out.innerHTML = '';
+      try {
+        const runs = nextRuns(inp.value, new Date(), 8);
+        const local = (d: Date) => d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+        out.innerHTML = `<p>${esc(describe(inp.value))}</p>` +
+          (runs.length ? `<table><thead><tr><th>#</th><th>UTC</th><th>Your time (${Intl.DateTimeFormat().resolvedOptions().timeZone})</th></tr></thead><tbody>${runs.map((d, i) => `<tr><td>${i + 1}</td><td>${fmtUtc(d)}</td><td>${esc(local(d))}</td></tr>`).join('')}</tbody></table>` : '<p class="err">This expression never matches a real date in the next 8 years.</p>') +
+          warnings(inp.value).map((w) => `<p class="notice">${esc(w)}</p>`).join('');
+      } catch (e) { err.textContent = (e as Error).message; }
+    }
+    inp.addEventListener('input', render);
+    document.getElementById('f')!.addEventListener('submit', (e) => e.preventDefault());
+    document.querySelectorAll<HTMLButtonElement>('.ex').forEach((b) => b.addEventListener('click', () => { inp.value = b.dataset.v!; render(); }));
+    render();
+  </script>
+</Base>

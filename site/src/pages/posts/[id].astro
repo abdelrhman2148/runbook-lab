@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TestedBox from '../../components/TestedBox.astro';
+import { SITE } from '../../config/site';
+import { anyAffiliateEnabled, AFFILIATES } from '../../config/affiliates';
+import { getPosts } from '../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const promo = post.data.affiliates.map((id) => AFFILIATES[id]).filter((a) => a && a.enabled && a.url.startsWith('https://'));
+const d = post.data;
+const url = new URL(`/posts/${post.id}/`, Astro.site).href;
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'TechArticle', headline: d.title, description: d.description,
+    datePublished: d.pubDate.toISOString(), dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+    author: { '@type': 'Person', name: SITE.author.name, url: new URL('/about/', Astro.site).href },
+    publisher: { '@type': 'Person', name: SITE.author.name },
+    mainEntityOfPage: url, keywords: d.tags.join(', '), inLanguage: SITE.language,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: Astro.site!.href },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: new URL('/posts/', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base title={d.title} description={d.description} type="article" ld={ld} published={d.pubDate} modified={d.updatedDate ?? d.pubDate}>
+  <article>
+    <h1>{d.title}</h1>
+    <p class="meta">By {SITE.author.name} · Published {d.pubDate.toISOString().slice(0, 10)}{d.updatedDate && ` · Updated ${d.updatedDate.toISOString().slice(0, 10)}`}</p>
+    {anyAffiliateEnabled() && <p class="notice">Some links on this site are affiliate links. See the <a href="/affiliate-disclosure/">disclosure</a>.</p>}
+    <TestedBox tested={d.tested} />
+    <Content />
+    {promo.length > 0 && (
+      <section class="card"><h3>Where to run this</h3>
+        <p class="meta">Affiliate links: I may earn a commission at no cost to you. <a href="/affiliate-disclosure/">Details</a>.</p>
+        <ul>{promo.map((a) => <li><a href={a.url} rel="sponsored nofollow noopener" target="_blank">{a.name}</a>: {a.blurb}</li>)}</ul>
+      </section>
+    )}
+  </article>
+</Base>

@@ -1,0 +1,25 @@
+name: CI
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  build:
+    runs-on: ubuntu-lates
+    steps:
+      - uses: actions/checkout@v4
+      - name: Greet the PR
+        run: echo "Thanks for ${{ github.event.pull_request.title }}"
+      - name: Build
+        run: |
+          files=$(ls src/*.js)
+          for f in $files; do
+            echo $f
+          done
+      - name: Use output of a step that does not exist
+        run: echo "${{ steps.compile.outputs.result }}"
+  deploy:
+    needs: biuld
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo deploy

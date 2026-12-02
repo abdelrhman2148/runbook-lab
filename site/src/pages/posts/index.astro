@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts();
+---
+<Base title="Guides" description="Tested DevOps guides: Terraform, Bicep, GitHub Actions and more, each with the real command output.">
+  <h1>Guides</h1>
+  {posts.map((p) => (
+    <div class="card"><h3><a href={`/posts/${p.id}/`}>{p.data.title}</a></h3>
+    <p class="meta">{p.data.pubDate.toISOString().slice(0, 10)} · <span class="tags">{p.data.tags.map((t) => <span>{t}</span>)}</span></p>
+    <p>{p.data.description}</p></div>
+  ))}
+</Base>

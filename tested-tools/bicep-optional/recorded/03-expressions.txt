@@ -1,0 +1,7 @@
+38:        "sku": {
+42:        "tags": {
+54:    "sku": "[coalesce(tryGet(parameters('options'), 'sku'), 'Standard_LRS')]",
+55:    "minTls": "[coalesce(tryGet(parameters('options'), 'minTlsVersion'), 'TLS1_2')]"
+64:      "sku": {
+67:      "tags": "[coalesce(tryGet(parameters('options'), 'tags'), createObject())]",
+94:      "value": "[if(parameters('enableLogsContainer'), resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', format('{0}{1}', parameters('namePrefix'), uniqueString(resourceGroup(

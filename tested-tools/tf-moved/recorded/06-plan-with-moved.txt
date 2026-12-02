@@ -1,0 +1,30 @@
+module.app.local_file.app_config: Refreshing state... [id=b652360b0632ca0f81fbcbad647a5761d4a68b53]
+local_file.worker["replica"]: Refreshing state... [id=fdf5002fbde05c908400b67932260b7556c0add6]
+local_file.worker["primary"]: Refreshing state... [id=1e99b8776fc9c5bd18db4e18eef4ea4dd63df166]
+
+Terraform will perform the following actions:
+
+  # local_file.worker[0] has moved to local_file.worker["primary"]
+    resource "local_file" "worker" {
+        id                   = "1e99b8776fc9c5bd18db4e18eef4ea4dd63df166"
+        # (10 unchanged attributes hidden)
+    }
+
+  # local_file.worker[1] has moved to local_file.worker["replica"]
+    resource "local_file" "worker" {
+        id                   = "fdf5002fbde05c908400b67932260b7556c0add6"
+        # (10 unchanged attributes hidden)
+    }
+
+  # local_file.app_config has moved to module.app.local_file.app_config
+    resource "local_file" "app_config" {
+        id                   = "b652360b0632ca0f81fbcbad647a5761d4a68b53"
+        # (10 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

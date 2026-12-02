@@ -1,0 +1,67 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.app_config will be created
+  + resource "local_file" "app_config" {
+      + content              = <<-EOT
+            port=8080
+        EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./out/app.conf"
+      + id                   = (known after apply)
+    }
+
+  # local_file.worker[0] will be created
+  + resource "local_file" "worker" {
+      + content              = <<-EOT
+            worker=0
+        EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./out/worker-0.conf"
+      + id                   = (known after apply)
+    }
+
+  # local_file.worker[1] will be created
+  + resource "local_file" "worker" {
+      + content              = <<-EOT
+            worker=1
+        EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0777"
+      + filename             = "./out/worker-1.conf"
+      + id                   = (known after apply)
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+local_file.worker[0]: Creating...
+local_file.app_config: Creating...
+local_file.worker[1]: Creating...
+local_file.worker[1]: Creation complete after 0s [id=fdf5002fbde05c908400b67932260b7556c0add6]
+local_file.worker[0]: Creation complete after 0s [id=1e99b8776fc9c5bd18db4e18eef4ea4dd63df166]
+local_file.app_config: Creation complete after 0s [id=b652360b0632ca0f81fbcbad647a5761d4a68b53]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.

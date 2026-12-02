@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { anyAffiliateEnabled } from '../config/affiliates';
+---
+<Base title="Privacy policy" description={`What ${SITE.name} does and does not collect when you visit.`}>
+  <h1>Privacy policy</h1>
+  <p class="meta">Last updated: 2026-12-02</p>
+  <h2>What I collect</h2>
+  <ul>
+    <li><strong>Nothing about you directly.</strong> This site has no accounts, no forms, no comments and no cookies of its own.</li>
+    <li><strong>Tools run in your browser.</strong> Text you type into the subnet calculator or the cron checker never leaves your device.</li>
+    {SITE.analyticsScriptUrl
+      ? <li><strong>Analytics:</strong> a privacy-friendly analytics script is loaded from {SITE.analyticsScriptUrl}. Update this paragraph with what it records.</li>
+      : <li><strong>No analytics scripts</strong> are loaded.</li>}
+  </ul>
+  <h2>Hosting logs</h2>
+  <p>The company that hosts this site may keep standard server logs (IP address, requested page, time, browser). I do not control or use those logs for tracking individuals.</p>
+  <h2>Search</h2>
+  <p>I use Google Search Console to see which searches lead to the site. It reports aggregated data about search traffic, not individual visitors.</p>
+  <h2>Third-party links</h2>
+  <p>{anyAffiliateEnabled()
+    ? 'Affiliate links go to partner sites (see the affiliate disclosure). When you click one, that partner and its tracking network may set cookies to credit the referral, under their own privacy policies.'
+    : 'Links to other sites follow those sites\' own privacy policies. If I add affiliate links, partners may set cookies when you click them, and I will say so here.'}</p>
+  <h2>Your rights</h2>
+  <p>Because I do not hold personal data about visitors, there is usually nothing to access or delete. If you emailed me, I keep that email only to answer you. Contact: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+  <h2>Changes</h2>
+  <p>If this changes, I will update this page and the date above.</p>
+</Base>

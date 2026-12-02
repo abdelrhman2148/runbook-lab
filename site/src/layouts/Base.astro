@@ -1,0 +1,44 @@
+---
+import '../styles.css';
+import { SITE } from '../config/site';
+interface Props { title: string; description?: string; type?: 'website' | 'article'; ld?: object | object[]; noindex?: boolean; published?: Date; modified?: Date }
+const { title, description = SITE.description, type = 'website', ld, noindex = false, published, modified } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = Astro.url.pathname === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const lds = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
+---
+<!doctype html>
+<html lang={SITE.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    <meta name="twitter:card" content="summary" />
+    {SITE.googleSiteVerification && <meta name="google-site-verification" content={SITE.googleSiteVerification} />}
+    {lds.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+    {SITE.analyticsScriptUrl && <script defer src={SITE.analyticsScriptUrl}></script>}
+  </head>
+  <body>
+    <header class="site"><div class="wrap">
+      <a class="brand" href="/">{SITE.name}</a>
+      <nav><a href="/posts/">Guides</a><a href="/tools/">Free tools</a><a href="/about/">About</a></nav>
+    </div></header>
+    <main><div class="wrap"><slot /></div></main>
+    <footer class="site"><div class="wrap">
+      <p>© {new Date().getFullYear()} {SITE.author.name}. Commands are tested, but run them in a safe environment first.</p>
+      <p><a href="/affiliate-disclosure/">Affiliate disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/rss.xml">RSS</a> · <a href="/sitemap-index.xml">Sitemap</a></p>
+    </div></footer>
+  </body>
+</html>

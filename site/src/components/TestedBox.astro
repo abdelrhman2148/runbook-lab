@@ -1,0 +1,14 @@
+---
+import { SITE } from '../config/site';
+const { tested } = Astro.props as { tested: { date: Date; environment: string; versions: string[]; evidence: string; notTested: string } };
+const d = tested.date.toISOString().slice(0, 10);
+---
+<aside class="tested" aria-label="How this was tested">
+  <strong>How this was tested</strong> (on {d})
+  <ul>
+    <li><strong>Environment:</strong> {tested.environment}</li>
+    <li><strong>Versions:</strong> {tested.versions.join(' · ')}</li>
+    <li><strong>Not tested:</strong> {tested.notTested}</li>
+    <li><strong>Raw outputs and scripts:</strong> <a href={`/evidence/${tested.evidence}/`}>/evidence/{tested.evidence}/</a></li>
+  </ul>
+</aside>
