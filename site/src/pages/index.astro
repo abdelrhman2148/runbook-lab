@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 import { getPosts } from '../lib/posts';
+import { byId } from '../data/products';
+const free = byId('secure-defaults-free');
 const posts = await getPosts();
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: Astro.site!.href, description: SITE.description },
   { '@context': 'https://schema.org', '@type': 'Person', name: SITE.author.name, jobTitle: SITE.author.role, url: new URL('/about/', Astro.site).href }];
@@ -10,6 +12,10 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.n
   <h1>{SITE.tagline}</h1>
   <p>{SITE.description}</p>
   <p>Every guide ends with a "How this was tested" box: what I ran, on which versions, what I did <em>not</em> test, and the raw output files so you can check them.</p>
+  <div class="card hero-cta">
+    <h3>Free: <a href={free.url} target="_blank" rel="noopener">{free.name}</a></h3>
+    <p>{free.summary} Tested offline; not deployed to a real cloud. My own product, free. <a href="/tools-and-kits/">More tools and kits</a>.</p>
+  </div>
   <h2>Latest guides</h2>
   {posts.map((p) => (
     <div class="card"><h3><a href={`/posts/${p.id}/`}>{p.data.title}</a></h3>
@@ -18,4 +24,5 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.n
   <h2>Free browser tools</h2>
   <div class="card"><h3><a href="/tools/subnet-calculator/">Subnet calculator with Azure, AWS and GCP reserved addresses</a></h3><p>See how many IPs you really get in a subnet after the cloud reserves its share.</p></div>
   <div class="card"><h3><a href="/tools/github-actions-cron/">GitHub Actions cron checker</a></h3><p>Paste a schedule, see the next runs in UTC and your local time, and get warnings.</p></div>
+  <div class="card"><h3><a href="/tools/spf-dmarc-checker/">SPF and DMARC record checker</a></h3><p>Paste a record, get a list of mistakes. No DNS queries are made.</p></div>
 </Base>

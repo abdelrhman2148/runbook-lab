@@ -1,0 +1,101 @@
+// The author's own products. Single source of truth for CTA blocks, the Tools & kits page and the weekly routine.
+// RULES (enforced by scripts/prepublish_check.py and the auto-publish gate in PLAN.md):
+//  - These are the author's OWN products, not affiliate links. Always labelled as such.
+//  - No ratings, testimonials, sales numbers, countdowns or "limited" claims. Prices are copied from the live listing.
+//  - `tested` / `notTested` must stay true. If a kit is re-tested or changed, update them from its TEST-LOG.
+export interface Product {
+  id: string;
+  name: string;
+  url: string;
+  seller: 'gumroad' | 'apify';
+  price: string; // human text, as shown on the listing
+  free?: boolean;
+  summary: string; // one honest sentence
+  contents: string[]; // what is inside (short bullets)
+  tested: string;
+  notTested: string;
+  topics: string[]; // used by the routine to match a post to products
+}
+
+export const PRODUCTS: Product[] = [
+  {
+    id: 'secure-defaults-free',
+    name: 'Free DevOps Secure Defaults',
+    url: 'https://fikriwave7.gumroad.com/l/nacamf',
+    seller: 'gumroad',
+    price: 'Free (pay what you want)',
+    free: true,
+    summary: 'Four small building blocks taken from the paid kits: a hardened Node CI workflow, a workflow linter workflow, secure S3 and Azure Storage Terraform modules, and a hardened Bicep storage module.',
+    contents: ['GitHub Actions: Node CI (SHA-pinned, least privilege), workflow lint (actionlint, yamllint, zizmor), Dependabot', 'Terraform: secure S3 bucket (3 offline tests) and Azure storage account (5 offline tests)', 'Bicep: hardened storage module with a strict bicepconfig.json'],
+    tested: 'actionlint, yamllint and zizmor on the workflows; terraform fmt, validate and terraform test with mocked providers; bicep build with strict lint rules. Output is in the pack\'s TEST-LOG.txt.',
+    notTested: 'Deployment to a real cloud account. Run a plan or what-if in a sandbox first.',
+    topics: ['github-actions', 'terraform', 'bicep', 'security', 'ci', 'azure', 'aws'],
+  },
+  {
+    id: 'gha-cicd-pack',
+    name: 'GitHub Actions Production CI/CD Pack',
+    url: 'https://fikriwave7.gumroad.com/l/hhrrjp',
+    seller: 'gumroad',
+    price: '$19',
+    summary: 'Eight reusable, SHA-pinned workflows (Node, Python, Docker, Terraform, Bicep, security scanning, release, workflow lint) with AWS and Azure OIDC instead of stored cloud keys.',
+    contents: ['8 reusable workflows and example caller workflows', 'Dependabot config and a script to re-pin actions to commit SHAs', 'OIDC setup docs for AWS and Azure and a setup checklist'],
+    tested: 'actionlint (with shellcheck), yamllint --strict and zizmor on all workflows; the bash snippets run against fake inputs (9 checks); the linters were also shown to fail on deliberately broken workflows.',
+    notTested: 'Running the workflows on GitHub-hosted runners against real cloud accounts. Try each one in a throwaway repo or non-production subscription first.',
+    topics: ['github-actions', 'ci', 'cron', 'oidc', 'docker', 'actionlint'],
+  },
+  {
+    id: 'terraform-baseline-pack',
+    name: 'Terraform Cloud Baseline: AWS + Azure',
+    url: 'https://fikriwave7.gumroad.com/l/bfbwdc',
+    seller: 'gumroad',
+    price: '$29',
+    summary: 'Ten secure-by-default Terraform modules for AWS and Azure, two example stacks and two state-bootstrap stacks.',
+    contents: ['AWS: S3, network, GitHub OIDC role, budget, account baseline', 'Azure: network, secure storage, Key Vault, Log Analytics, budget', 'Example stacks and remote-state bootstrap for each cloud'],
+    tested: 'terraform validate and terraform test (offline, mocked providers), TFLint and Checkov across the kit.',
+    notTested: 'A real terraform apply against a cloud account. Run a plan in a sandbox account first.',
+    topics: ['terraform', 'aws', 'azure', 'state', 'modules', 'networking', 'subnet'],
+  },
+  {
+    id: 'bicep-landing-zone-starter',
+    name: 'Azure Landing Zone Starter (Bicep)',
+    url: 'https://fikriwave7.gumroad.com/l/hjpblf',
+    seller: 'gumroad',
+    price: '$29',
+    summary: 'A single-subscription landing zone in plain Bicep: hub-and-spoke network, central logging, hardened Key Vault and storage, policy guardrails and a cost budget.',
+    contents: ['Subscription-scope main.bicep plus seven reusable modules', 'Example dev and prod .bicepparam files', 'bicepconfig.json with key linter rules set to error, and deploy docs'],
+    tested: 'bicep build, strict linting, formatting, parameter-file and compiled-property tests, and Checkov.',
+    notTested: 'A real deployment or az what-if in an Azure subscription. Use a sandbox subscription first.',
+    topics: ['bicep', 'azure', 'networking', 'subnet', 'landing-zone', 'policy'],
+  },
+  {
+    id: 'devops-template-kits-bundle',
+    name: 'DevOps Template Kits Bundle',
+    url: 'https://fikriwave7.gumroad.com/l/howssj',
+    seller: 'gumroad',
+    price: '$59',
+    summary: 'The three paid kits together: the GitHub Actions CI/CD pack, the Terraform baseline and the Azure landing zone starter.',
+    contents: ['GitHub Actions Production CI/CD Pack', 'Terraform Cloud Baseline: AWS + Azure', 'Azure Landing Zone Starter (Bicep)'],
+    tested: 'Each kit with the checks listed above for that kit.',
+    notTested: 'Real cloud deployments and GitHub-hosted runner execution, for all three kits.',
+    topics: ['terraform', 'github-actions', 'bicep', 'azure', 'aws'],
+  },
+  {
+    id: 'apify-domain-security-audit',
+    name: 'Domain Security Audit (Apify Actor)',
+    url: 'https://apify.com/brimful_cyperus/domain-security-audit',
+    seller: 'apify',
+    price: 'Pay per use: $0.005 per domain audited',
+    summary: 'Bulk-checks domains for DNS and DNSSEC, SPF, DKIM, DMARC, MTA-STS, the TLS certificate and HTTP security headers, and returns a score, a grade and a fix list for each one.',
+    contents: ['SPF with a recursive DNS-lookup count against the limit of 10', 'DMARC, DKIM (common selectors plus your own), MTA-STS, TLS-RPT, BIMI', 'TLS certificate expiry and hostname match, HSTS, CSP and other headers', 'JSON, CSV or Excel export; can be scheduled'],
+    tested: 'Unit tests, local runs on mixed inputs (invalid input, non-existent domains, an expired certificate, a hostname mismatch), a 10-domain cloud run and two 192-domain cloud runs.',
+    notTested: 'Runs of thousands of domains at once (public DNS-over-HTTPS resolvers may rate-limit). Invalid inputs and domains that do not exist are not charged.',
+    topics: ['dns', 'email', 'spf', 'dmarc', 'dkim', 'tls', 'security-headers', 'domain-security'],
+  },
+];
+
+export const byId = (id: string): Product => {
+  const p = PRODUCTS.find((x) => x.id === id);
+  if (!p) throw new Error(`Unknown product id "${id}". Valid ids: ${PRODUCTS.map((x) => x.id).join(', ')}`);
+  return p;
+};
+export const productsFor = (ids: string[]): Product[] => ids.map(byId);

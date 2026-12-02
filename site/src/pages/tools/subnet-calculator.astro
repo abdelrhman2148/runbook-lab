@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../config/site';
 const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Subnet calculator (Azure, AWS, GCP aware)', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any (browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: SITE.author.name } };
+import ProductCta from '../../components/ProductCta.astro';
 ---
 <Base title="Subnet calculator with Azure, AWS and GCP reserved IPs" description="Free IPv4 subnet calculator that subtracts the addresses Azure, AWS and GCP reserve in every subnet, splits a CIDR block and finds the prefix for N hosts." ld={ld}>
   <h1>Subnet calculator with cloud reserved IPs</h1>
@@ -27,6 +28,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
     <li><strong>AWS VPC:</strong> first four and the last address (5).</li>
     <li><strong>Google Cloud:</strong> first two and last two addresses of the primary range (4).</li>
   </ul>
+  <ProductCta ids={['bicep-landing-zone-starter', 'terraform-baseline-pack']} heading="Planning a network in Azure or AWS?" context="Both kits include a VNet or VPC with a network security group per subnet and deny-all inbound by default, written as code." />
   <p class="meta">Sources: each provider's networking docs. This tool does IPv4 only and runs fully in your browser.</p>
   <script>
     import { cidrInfo, splitCidr, subnetCount, prefixForHosts, type Provider } from '../../lib/cidr.ts';

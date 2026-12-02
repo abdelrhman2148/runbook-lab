@@ -21,6 +21,17 @@ for md in sorted((R / "src/content/posts").glob("*.md")):
     if not pub.exists() or not list(pub.glob("recorded/*")): errs.append(f"{md.name}: evidence folder '{m.group(1)}' missing or has no recorded outputs (run scripts/sync_evidence.py)")
     if len(t.split()) < 500: errs.append(f"{md.name}: under 500 words, too thin")
     if not re.search(r"notTested:\s*\S", fm): errs.append(f"{md.name}: notTested empty")
+    # Matching CTA: every post lists products from src/data/products.ts, or says why none fits (ctaNone).
+    ids = set(re.findall(r"id:\s*'([^']+)'", (R / "src/data/products.ts").read_text()))
+    pm = re.search(r"^products:\s*\[([^\]]*)\]", fm, re.M)
+    plist = [x.strip() for x in pm.group(1).split(",") if x.strip()] if pm else []
+    if not plist and not re.search(r"^ctaNone:\s*\S", fm, re.M): errs.append(f"{md.name}: no matching CTA (products: [...] or ctaNone: reason)")
+    for x in plist:
+        if x not in ids: errs.append(f"{md.name}: unknown product id {x}")
+pdata = (R / "src/data/products.ts").read_text()
+for url in re.findall(r"url:\s*'([^']+)'", pdata):
+    if not url.startswith("https://"): errs.append(f"products.ts: non-https url {url}")
+if re.search(r"(?i)\b(testimonial|rated|\d+ ?(sales|customers|reviews)|only \d+ left|limited time|hurry)\b", pdata): errs.append("products.ts: contains rating/testimonial/sales-number/urgency wording")
 aff = (R / "src/config/affiliates.ts").read_text()
 for blk in re.finditer(r"(\w+):\s*\{\s*name:[^}]*?url:\s*'([^']*)'[^}]*?enabled:\s*(true|false)", aff, re.S):
     name, url, en = blk.groups()

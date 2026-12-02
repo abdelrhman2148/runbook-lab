@@ -3,6 +3,7 @@ title: "Bicep optional parameters: ?, .? and ?? with conditional resources"
 description: "Make Bicep parameters optional with nullable types, safe dereference (.?) and coalesce (??), add conditional resources, and see why bicep lint can exit 0 with warnings."
 pubDate: 2026-12-02
 tags: [bicep, azure, iac]
+products: [bicep-landing-zone-starter, secure-defaults-free]
 affiliates: []
 tested:
   date: 2026-12-02

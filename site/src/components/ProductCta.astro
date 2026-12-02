@@ -1,0 +1,26 @@
+---
+// Honest "from the author" box. `ids` come from src/data/products.ts. The first id is shown as the main match.
+import { productsFor } from '../data/products';
+interface Props { ids: string[]; heading?: string; context?: string }
+const { ids, heading = 'If this saved you time', context } = Astro.props;
+const items = productsFor(ids);
+const [main, ...rest] = items;
+const rel = 'noopener';
+---
+{items.length > 0 && (
+  <aside class="cta" aria-label="Author's products">
+    <p class="cta-label">{heading} · my own products, not affiliate links</p>
+    {context && <p>{context}</p>}
+    <div class="cta-main">
+      <h3><a href={main.url} rel={rel} target="_blank">{main.name}</a> <span class="price">{main.price}</span></h3>
+      <p>{main.summary}</p>
+      <p class="small"><strong>Tested:</strong> {main.tested} <strong>Not tested:</strong> {main.notTested}</p>
+    </div>
+    {rest.length > 0 && (
+      <ul class="cta-more">
+        {rest.map((p) => <li><a href={p.url} rel={rel} target="_blank">{p.name}</a> <span class="price">{p.price}</span>: {p.free ? 'a free sample of the paid kits' : p.seller === 'apify' ? 'runs on Apify' : 'one-time purchase on Gumroad'}.</li>)}
+      </ul>
+    )}
+    <p class="small"><a href="/tools-and-kits/">All tools and kits</a> · <a href="/affiliate-disclosure/">disclosure</a></p>
+  </aside>
+)}

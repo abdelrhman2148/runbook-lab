@@ -1,25 +1,30 @@
-id,query_idea,angle,tooling_needed,testable_on_box_today,affiliate_fit,priority,status,notes
-1,terraform moved block module count to for_each,refactor without destroy,terraform + local provider,yes,none,done,published-draft,launch post 1
-2,actionlint pre-commit github actions script injection,static-check workflows,actionlint + shellcheck,yes,none,done,published-draft,launch post 2
-3,bicep optional parameter null coalesce conditional resource,null-safe Bicep,bicep CLI,yes (compile/lint only),none,done,published-draft,launch post 3
-4,terraform variable validation block cross-variable reference error,validation rules incl. new cross-var checks,terraform,yes,none,high,queued,show failing + passing plans
-5,terraform test mock_provider override_resource without cloud,unit-test modules offline,terraform (>=1.7),yes,none,high,queued,
-6,terraform import block generate-config-out workflow,adopt existing resources,terraform + local/random,partly (no real cloud),none,medium,queued,state limits: say clearly what was not tested
-7,terraform lifecycle replace_triggered_by terraform_data,force replace on dependency change,terraform,yes,none,medium,queued,
-8,terraform check block vs precondition postcondition,which to use,terraform,yes,none,medium,queued,
-9,bicep user-defined types and @discriminator,typed params,bicep CLI,yes (compile/lint only),none,medium,queued,
-10,bicep bicepparam file using vs json parameters,.bicepparam how-to,bicep CLI,yes (compile only),none,medium,queued,
-11,bicep decompile arm template to bicep limitations,what decompile gets wrong,bicep CLI,yes,none,medium,queued,
-12,bicep linter rules bicepconfig.json fail ci,CI gating,bicep CLI,yes,none,medium,queued,extends launch post 3
-13,github actions workflow_call reusable workflow inputs secrets inherit,static validation with actionlint,actionlint,yes (static only),none,medium,queued,
-14,github actions cron schedule not running delayed 60 days,why schedules stop,actionlint + docs,partly,none,medium,queued,pairs with cron tool
-15,github actions matrix include exclude expression gotchas,static validation,actionlint,yes (static only),none,low,queued,
-16,helm template lint values schema json values.schema.json,schema-validate values,helm,needs helm install (no root needed),none,medium,queued,
-17,kubeconform validate kubernetes manifests CRDs offline,CI manifest validation,kubeconform + kubectl client dry-run,yes after install,none,medium,queued,
-18,kustomize overlays patches common mistakes,build + diff outputs,kustomize,yes after install,none,low,queued,
-19,dockerfile multi stage hadolint common warnings,static lint + image size,hadolint (needs docker for size),lint yes; build needs docker (not installed on box),none,low,blocked-docker,
-20,docker compose healthcheck depends_on condition service_healthy,runtime behaviour,docker,NO (no docker on box),digitalocean (Droplet),high-if-docker,blocked-docker,needs docker or owner's DO account
-21,deploy a static site/app on a DigitalOcean Droplet with Caddy and Terraform,full walkthrough,terraform + DO account,NO (needs owner DO account/credit),digitalocean strong,medium,blocked-account,only after the owner has a DO account; test on a real droplet; delete after
-22,host WordPress on Cloudways vs DO Droplet cost/perf notes,comparison,Cloudways + DO accounts,NO,cloudways+digitalocean,low,blocked-account,only with real measurements; programs reduce commission for comparison/branded traffic
-23,azure cli az bicep what-if output explained,what-if reading,Azure subscription,NO (needs subscription),none,high-if-sub,blocked-account,owner has Azure access at work; personal free account possible
-24,azure subnet delegation and reserved IPs gotchas,pairs with subnet tool,bicep CLI + docs,compile only,none,medium,queued,
+id,query_idea,angle,tooling_needed,testable_on_box_today,affiliate_fit,priority,status,notes,cta_products
+1,terraform moved block module count to for_each,refactor without destroy,terraform + local provider,yes,none,done,published-draft,launch post 1,terraform-baseline-pack;secure-defaults-free
+2,actionlint pre-commit github actions script injection,static-check workflows,actionlint + shellcheck,yes,none,done,published-draft,launch post 2,gha-cicd-pack;secure-defaults-free
+3,bicep optional parameter null coalesce conditional resource,null-safe Bicep,bicep CLI,yes (compile/lint only),none,done,published-draft,launch post 3,bicep-landing-zone-starter;secure-defaults-free
+4,terraform variable validation block cross-variable reference error,validation rules incl. new cross-var checks,terraform,yes,none,high,queued,show failing + passing plans,terraform-baseline-pack
+5,terraform test mock_provider override_resource without cloud,unit-test modules offline,terraform (>=1.7),yes,none,high,queued,,terraform-baseline-pack
+6,terraform import block generate-config-out workflow,adopt existing resources,terraform + local/random,partly (no real cloud),none,medium,queued,state limits: say clearly what was not tested,terraform-baseline-pack
+7,terraform lifecycle replace_triggered_by terraform_data,force replace on dependency change,terraform,yes,none,medium,queued,,terraform-baseline-pack
+8,terraform check block vs precondition postcondition,which to use,terraform,yes,none,medium,queued,,terraform-baseline-pack
+9,bicep user-defined types and @discriminator,typed params,bicep CLI,yes (compile/lint only),none,medium,queued,,bicep-landing-zone-starter
+10,bicep bicepparam file using vs json parameters,.bicepparam how-to,bicep CLI,yes (compile only),none,medium,queued,,bicep-landing-zone-starter
+11,bicep decompile arm template to bicep limitations,what decompile gets wrong,bicep CLI,yes,none,medium,queued,,bicep-landing-zone-starter
+12,bicep linter rules bicepconfig.json fail ci,CI gating,bicep CLI,yes,none,medium,queued,extends launch post 3,bicep-landing-zone-starter;secure-defaults-free
+13,github actions workflow_call reusable workflow inputs secrets inherit,static validation with actionlint,actionlint,yes (static only),none,medium,queued,,gha-cicd-pack
+14,github actions cron schedule not running delayed 60 days,why schedules stop,actionlint + docs,partly,none,medium,queued,pairs with cron tool,gha-cicd-pack
+15,github actions matrix include exclude expression gotchas,static validation,actionlint,yes (static only),none,low,queued,,gha-cicd-pack
+16,helm template lint values schema json values.schema.json,schema-validate values,helm,needs helm install (no root needed),none,medium,queued,,ctaNone (no Helm product)
+17,kubeconform validate kubernetes manifests CRDs offline,CI manifest validation,kubeconform + kubectl client dry-run,yes after install,none,medium,queued,,ctaNone (no Kubernetes product)
+18,kustomize overlays patches common mistakes,build + diff outputs,kustomize,yes after install,none,low,queued,,ctaNone
+19,dockerfile multi stage hadolint common warnings,static lint + image size,hadolint (needs docker for size),lint yes; build needs docker (not installed on box),none,low,blocked-docker,,secure-defaults-free
+20,docker compose healthcheck depends_on condition service_healthy,runtime behaviour,docker,NO (no docker on box),digitalocean (Droplet),high-if-docker,blocked-docker,needs docker or owner's DO account,ctaNone
+21,deploy a static site/app on a DigitalOcean Droplet with Caddy and Terraform,full walkthrough,terraform + DO account,NO (needs owner DO account/credit),digitalocean strong,medium,blocked-account,only after the owner has a DO account; test on a real droplet; delete after,terraform-baseline-pack
+22,host WordPress on Cloudways vs DO Droplet cost/perf notes,comparison,Cloudways + DO accounts,NO,cloudways+digitalocean,low,blocked-account,only with real measurements; programs reduce commission for comparison/branded traffic,ctaNone
+23,azure cli az bicep what-if output explained,what-if reading,Azure subscription,NO (needs subscription),none,high-if-sub,blocked-account,owner has Azure access at work; personal free account possible,bicep-landing-zone-starter
+24,azure subnet delegation and reserved IPs gotchas,pairs with subnet tool,bicep CLI + docs,compile only,none,medium,queued,,bicep-landing-zone-starter;terraform-baseline-pack
+25,spf record too many dns lookups 10 limit permerror how to fix,SPF flattening vs trimming includes; test with dig,dig + checkSpf logic,yes (dig against public DNS; no accounts),none,high,queued,pairs with /tools/spf-dmarc-checker/; tested on box with real dig output,apify-domain-security-audit
+26,dmarc p=none to p=reject rollout steps rua reports,safe rollout order,dig + sample DMARC reports (synthetic),yes (synthetic data; say so),none,high,queued,must state no live mail flow was tested,apify-domain-security-audit
+27,mta-sts policy file testing and tls-rpt record,how to publish and verify,dig + curl against a test domain you own,partly (needs a domain the owner controls),none,medium,blocked-domain,,apify-domain-security-audit
+28,security headers hsts csp check with curl and what each header does,"verify headers, common mistakes",curl against a local test server,yes (local server),none,medium,queued,,apify-domain-security-audit
+29,dnssec ds record mismatch dig +dnssec validate,debug a broken chain of trust,dig against public test zones (e.g. dnssec-failed test domains),yes,none,medium,queued,,apify-domain-security-audit

@@ -3,6 +3,7 @@ title: "Terraform moved blocks: into a module, count to for_each"
 description: "Refactor Terraform without destroying anything: move a resource into a module and switch count to for_each with moved blocks. Plans compared with and without."
 pubDate: 2026-12-02
 tags: [terraform, refactoring, state]
+products: [terraform-baseline-pack, secure-defaults-free, devops-template-kits-bundle]
 affiliates: []
 tested:
   date: 2026-12-02

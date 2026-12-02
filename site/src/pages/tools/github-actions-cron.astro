@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../config/site';
 const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'GitHub Actions cron checker', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any (browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: SITE.author.name } };
+import ProductCta from '../../components/ProductCta.astro';
 ---
 <Base title="GitHub Actions cron checker: next runs in UTC" description="Paste a GitHub Actions schedule cron expression to validate it, see the next run times in UTC and your local time, and catch common gotchas." ld={ld}>
   <h1>GitHub Actions cron checker</h1>
@@ -21,6 +22,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 
 │ │ │ ┌ month (1-12 or JAN-DEC)
 │ │ │ │ ┌ day of week (0-6 or SUN-SAT)
 * * * * *</pre>
+  <ProductCta ids={['gha-cicd-pack', 'secure-defaults-free']} heading="Scheduling more than cron?" context="If you are building CI and scheduled workflows from scratch, these are the workflows I use as a starting point." />
   <p class="meta">This tool follows standard cron rules and GitHub's documented limits. It cannot know about GitHub outages or delays. Runs in your browser; nothing is sent anywhere.</p>
   <script>
     import { nextRuns, describe, warnings, fmtUtc } from '../../lib/cron.ts';

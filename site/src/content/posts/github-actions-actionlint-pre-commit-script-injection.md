@@ -3,6 +3,7 @@ title: "Lint GitHub Actions locally with actionlint (and a pre-commit hook)"
 description: "Catch bad runner labels, script injection, missing jobs and shell errors before you push. Real actionlint output, a pre-commit hook and the self-hosted label fix."
 pubDate: 2026-12-02
 tags: [github-actions, ci, security]
+products: [gha-cicd-pack, secure-defaults-free]
 affiliates: []
 tested:
   date: 2026-12-02

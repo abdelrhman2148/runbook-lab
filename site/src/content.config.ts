@@ -11,6 +11,10 @@ const posts = defineCollection({
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).min(1),
     draft: z.boolean().default(false),
+    // ids from src/data/products.ts: the author's own products matched to the topic (first = main match).
+    products: z.array(z.string()).default([]),
+    // Set (with a reason) ONLY when no product honestly fits this post.
+    ctaNone: z.string().optional(),
     // ids from src/config/affiliates.ts. A box is rendered only for ones the owner has enabled.
     affiliates: z.array(z.string()).default([]),
     // Every post must say exactly what was run, where, and what was NOT tested.

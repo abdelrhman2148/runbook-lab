@@ -9,7 +9,7 @@ Owner steps are marked **[OWNER]**.
 |---|---|
 | Astro 7 static site (sitemap, RSS, robots, canonical, OpenGraph, JSON-LD) | `site/` |
 | 3 launch posts, each with a "How this was tested" box and raw outputs | `site/src/content/posts/` + `tested-tools/` |
-| 2 browser tools (no server, no tracking), 25 unit tests | `site/src/pages/tools/`, `site/src/lib/`, `site/tests/` |
+| 3 browser tools (no server, no tracking), 39 unit tests | `site/src/pages/tools/`, `site/src/lib/`, `site/tests/` |
 | About, Affiliate disclosure, Privacy, 404 | `site/src/pages/` |
 | Affiliate placeholders (empty, disabled) | `site/src/config/affiliates.ts` |
 | Keyword backlog (24 topics, testable-or-blocked flag) | `keywords.csv` |
@@ -72,11 +72,32 @@ The routine writes this checklist with a result per line into the commit message
 - [ ] **No duplicate topic:** no existing post targets the same query (grep titles, tags, `keywords.csv`).
 - [ ] **No invented experience:** no anecdotes, benchmarks, production claims or personal opinions the owner has not supplied.
 - [ ] **No affiliate claims unless he actually uses the product:** `affiliates:` stays empty for a post unless (a) the program is approved and enabled in `affiliates.ts`, **and** (b) the post's tests really ran on that product with the owner's own account (a `used_by_owner: true` note in the post's test folder, written only after the owner confirms). Never write "I use/recommend X" for anything untested. No coupon/discount/"free" framing.
+- [ ] **Matching CTA from `site/src/data/products.ts`:** the post's front matter has `products: [...]` (first id = the best topical match, plus the free pack when it fits; max 3), or `ctaNone: "<reason>"` when nothing honestly fits. Match table below. The CTA is rendered automatically after the post body. Never paste product text into the post body, never link a product that does not match the topic, and keep the "my own products" label.
+- [ ] **CTA honesty:** no ratings, testimonials, sales numbers, "limited time" or countdowns; the `tested`/`notTested` lines in `products.ts` stay true; prices in `products.ts` match the live listing; no claim that anything was applied to a real cloud or run on a real runner unless it was.
 - [ ] **Within caps:** ≤ 2 posts this week, ≤ 8 this month, no post sharing 80%+ of its text with another post.
 - [ ] **Safety:** no personal data about the owner beyond name/role/contact email set in `site.ts`; no country, employer, home paths, tokens or internal URLs (the check enforces this).
 - [ ] **Post-deploy:** live URL returns 200, canonical points to itself, URL is in `sitemap-0.xml`, RSS contains it.
 
 If three consecutive runs fail the gate, or a Search Console manual action appears, the routine pauses and reports.
+
+
+### 5.2 Own-product CTAs (traffic to the owner's live products)
+
+Products live in `site/src/data/products.ts` (one entry per product: url, price, summary, tested, notTested, topics). Every post and tool page renders `<ProductCta ids=[...]>` from front matter `products:`. The page `/tools-and-kits/` lists everything. All CTAs are labelled "my own products, not affiliate links"; `affiliates.ts` stays disabled.
+
+| Post / tool topic | `products:` (first = main) |
+|---|---|
+| Terraform (state, modules, refactoring, testing) | `terraform-baseline-pack`, `secure-defaults-free`, `devops-template-kits-bundle` when two or more kit areas apply |
+| GitHub Actions (workflows, CI, cron, OIDC, linting) | `gha-cicd-pack`, `secure-defaults-free` |
+| Bicep / Azure (landing zone, networking, policy) | `bicep-landing-zone-starter`, `secure-defaults-free` |
+| AWS or Azure network / subnet planning | `bicep-landing-zone-starter`, `terraform-baseline-pack` |
+| DNS, SPF, DKIM, DMARC, MTA-STS, TLS, security headers, domain security | `apify-domain-security-audit` (Apify Actor, pay per use) |
+| Anything else DevOps-general | `secure-defaults-free` if it genuinely fits, otherwise `ctaNone` with a reason |
+
+`keywords.csv` has a `cta_products` column pre-filled for every queued topic. `prepublish_check.py` fails a post with no `products` and no `ctaNone`, or with an unknown product id, or if `products.ts` contains rating/testimonial/sales-number/urgency wording.
+When a product changes (new version, new price, new test log), update `products.ts` first, rebuild and deploy; every CTA updates at once. When a new product goes live, add an entry and extend the table above.
+
+Current tools with CTAs: subnet calculator (landing-zone + Terraform kits), cron checker (CI/CD pack + free pack), SPF/DMARC checker (Apify Actor). The three launch posts each carry their matching kit plus the free pack.
 
 ## 6. Search Console and indexing steps
 
