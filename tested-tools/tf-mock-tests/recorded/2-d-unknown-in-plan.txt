@@ -1,0 +1,22 @@
+tests/t.tftest.hcl... in progress
+  run "assert_on_computed_value_in_plan"... fail
+
+Error: Unknown condition value
+
+  on tests/t.tftest.hcl line 23, in run "assert_on_computed_value_in_plan":
+  23:     condition     = azurerm_storage_account.this.id != ""
+    ├────────────────
+    │ azurerm_storage_account.this.id is a string
+
+Condition expression could not be evaluated at this time. This means you have
+executed a `run` block with `command = plan` and one of the values your
+condition depended on is not known until after the plan has been applied.
+Either remove this value from your condition, or execute an `apply` command
+from this `run` block. Alternatively, if there is an override for this value,
+you can make it available during the plan phase by setting `override_during =
+plan` in the `override_` block.
+tests/t.tftest.hcl... tearing down
+tests/t.tftest.hcl... fail
+
+Failure! 0 passed, 1 failed.
+exit code: 1

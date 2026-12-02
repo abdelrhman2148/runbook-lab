@@ -1,0 +1,21 @@
+tests/t.tftest.hcl... in progress
+  run "default_should_be_lrs_but_grs_passed"... fail
+
+Error: Test assertion failed
+
+  on tests/t.tftest.hcl line 21, in run "default_should_be_lrs_but_grs_passed":
+  21:     condition     = azurerm_storage_account.this.account_replication_type == "LRS"
+    ├────────────────
+    │ Diff:
+    │ --- actual
+    │ +++ expected
+    │ - "GRS"
+    │ + "LRS"
+
+
+expected LRS but the module was given GRS
+tests/t.tftest.hcl... tearing down
+tests/t.tftest.hcl... fail
+
+Failure! 0 passed, 1 failed.
+exit code: 1

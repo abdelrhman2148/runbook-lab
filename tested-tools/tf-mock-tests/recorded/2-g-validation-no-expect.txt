@@ -1,0 +1,18 @@
+tests/t.tftest.hcl... in progress
+  run "bad_replication_without_expect_failures"... fail
+
+Error: Invalid value for variable
+
+  on tests/t.tftest.hcl line 17, in run "bad_replication_without_expect_failures":
+  17:     replication = "RAGRS"
+    ├────────────────
+    │ var.replication is "RAGRS"
+
+replication must be LRS, ZRS or GRS.
+
+This was checked by the validation rule at main.tf:16,3-13.
+tests/t.tftest.hcl... tearing down
+tests/t.tftest.hcl... fail
+
+Failure! 0 passed, 1 failed.
+exit code: 1

@@ -1,0 +1,14 @@
+tests/t.tftest.hcl... in progress
+  run "bad_tls_value"... fail
+
+Error: expected min_tls_version to be one of ["TLS1_0" "TLS1_1" "TLS1_2"], got TLS1_5
+
+  with azurerm_storage_account.this,
+  on main.tf line 33, in resource "azurerm_storage_account" "this":
+  33:   min_tls_version               = "TLS1_5"
+
+tests/t.tftest.hcl... tearing down
+tests/t.tftest.hcl... fail
+
+Failure! 0 passed, 1 failed.
+exit code: 1

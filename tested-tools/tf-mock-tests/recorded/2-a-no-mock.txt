@@ -1,0 +1,22 @@
+tests/t.tftest.hcl... in progress
+  run "no_mock"... fail
+
+Error: Invalid provider configuration
+
+Provider "registry.terraform.io/hashicorp/azurerm" requires explicit
+configuration. Add a provider block to the root module and configure the
+provider's required arguments as described in the provider documentation.
+
+
+Error: Missing required argument
+
+  with provider["registry.terraform.io/hashicorp/azurerm"],
+  on <empty> line 0:
+  (source code not available)
+
+The argument "features" is required, but no definition was found.
+tests/t.tftest.hcl... tearing down
+tests/t.tftest.hcl... fail
+
+Failure! 0 passed, 1 failed.
+exit code: 1

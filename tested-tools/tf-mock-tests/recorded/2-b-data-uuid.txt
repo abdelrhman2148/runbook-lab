@@ -1,0 +1,14 @@
+tests/t.tftest.hcl... in progress
+  run "mock_without_mock_data"... fail
+
+Error: expected "tenant_id" to be a valid UUID, got tjzsvxwk
+
+  with azurerm_key_vault.this,
+  on main.tf line 46, in resource "azurerm_key_vault" "this":
+  46:   tenant_id           = data.azurerm_client_config.current.tenant_id
+
+tests/t.tftest.hcl... tearing down
+tests/t.tftest.hcl... fail
+
+Failure! 0 passed, 1 failed.
+exit code: 1

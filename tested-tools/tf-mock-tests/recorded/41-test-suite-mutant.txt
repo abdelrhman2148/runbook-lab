@@ -1,0 +1,44 @@
+tests/defaults.tftest.hcl... in progress
+  run "secure_defaults"... fail
+
+Error: Test assertion failed
+
+  on tests/defaults.tftest.hcl line 25, in run "secure_defaults":
+  25:     condition     = azurerm_storage_account.this.min_tls_version == "TLS1_2"
+    ├────────────────
+    │ Diff:
+    │ --- actual
+    │ +++ expected
+    │ - "TLS1_0"
+    │ + "TLS1_2"
+
+
+min_tls_version should be TLS1_2
+
+Error: Test assertion failed
+
+  on tests/defaults.tftest.hcl line 30, in run "secure_defaults":
+  30:     condition     = azurerm_storage_account.this.public_network_access_enabled == false
+    ├────────────────
+    │ Diff:
+    │ --- actual
+    │ +++ expected
+    │ - true
+    │ + false
+
+
+public network access should be off
+  run "name_taken_from_the_id"... pass
+  run "id_is_known_after_apply"... pass
+  run "rejects_unknown_replication"... pass
+  run "override_visible_during_plan"... pass
+tests/defaults.tftest.hcl... tearing down
+tests/defaults.tftest.hcl... fail
+tests/replication.tftest.hcl... in progress
+  run "zrs_is_passed_through"... pass
+  run "grs_is_passed_through"... pass
+tests/replication.tftest.hcl... tearing down
+tests/replication.tftest.hcl... pass
+
+Failure! 6 passed, 1 failed.
+exit code: 1

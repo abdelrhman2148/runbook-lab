@@ -1,0 +1,2 @@
+provider "registry.terraform.io/hashicorp/azurerm" {
+  version     = "4.81.0"

@@ -1,0 +1,16 @@
+tests/defaults.tftest.hcl... in progress
+  run "secure_defaults"... pass
+  run "name_taken_from_the_id"... pass
+  run "id_is_known_after_apply"... pass
+  run "rejects_unknown_replication"... pass
+  run "override_visible_during_plan"... pass
+tests/defaults.tftest.hcl... tearing down
+tests/defaults.tftest.hcl... pass
+tests/replication.tftest.hcl... in progress
+  run "zrs_is_passed_through"... pass
+  run "grs_is_passed_through"... pass
+tests/replication.tftest.hcl... tearing down
+tests/replication.tftest.hcl... pass
+
+Success! 7 passed, 0 failed.
+exit code: 0

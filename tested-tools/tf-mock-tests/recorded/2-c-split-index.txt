@@ -1,0 +1,16 @@
+tests/t.tftest.hcl... in progress
+  run "id_is_a_random_string"... fail
+
+Error: Invalid index
+
+  on main.tf line 51, in output "storage_account_name_from_id":
+  51:   value = split("/", azurerm_storage_account.this.id)[8]
+    ├────────────────
+    │ azurerm_storage_account.this.id is "69jorw72"
+
+The given key does not identify an element in this collection value.
+tests/t.tftest.hcl... tearing down
+tests/t.tftest.hcl... fail
+
+Failure! 0 passed, 1 failed.
+exit code: 1

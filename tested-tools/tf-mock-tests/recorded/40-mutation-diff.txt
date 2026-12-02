@@ -1,0 +1,6 @@
+33,34c33,34
+<   min_tls_version               = "TLS1_2"
+<   public_network_access_enabled = false
+---
+>   min_tls_version               = "TLS1_0"
+>   public_network_access_enabled = true

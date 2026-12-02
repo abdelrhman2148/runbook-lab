@@ -1,0 +1,29 @@
+tests/t.tftest.hcl... in progress
+  run "expect_failures_on_a_resource"... fail
+
+Error: name ("stDEMO-Bad_Name") can only consist of lowercase letters and numbers, and must be between 3 and 24 characters long
+
+  with azurerm_storage_account.this,
+  on main.tf line 28, in resource "azurerm_storage_account" "this":
+  28:   name                          = "st${var.name}"
+
+
+Error: "name" may only contain alphanumeric characters and dashes and must be between 3-24 chars
+
+  with azurerm_key_vault.this,
+  on main.tf line 43, in resource "azurerm_key_vault" "this":
+  43:   name                = "kv-${var.name}"
+
+
+Error: Missing expected failure
+
+  on tests/t.tftest.hcl line 16, in run "expect_failures_on_a_resource":
+  16:   expect_failures = [azurerm_storage_account.this]
+
+The checkable object, azurerm_storage_account.this, was expected to report an
+error but did not.
+tests/t.tftest.hcl... tearing down
+tests/t.tftest.hcl... fail
+
+Failure! 0 passed, 1 failed.
+exit code: 1

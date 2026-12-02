@@ -1,0 +1,283 @@
+tests/defaults.tftest.hcl... in progress
+  run "secure_defaults"... pass
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # azurerm_key_vault.this will be created
+  + resource "azurerm_key_vault" "this" {
+      + access_policy              = (known after apply)
+      + enable_rbac_authorization  = (known after apply)
+      + id                         = (known after apply)
+      + location                   = "westeurope"
+      + name                       = "kv-demo"
+      + rbac_authorization_enabled = (known after apply)
+      + resource_group_name        = "rg-demo"
+      + sku_name                   = "standard"
+      + tenant_id                  = "11111111-1111-1111-1111-111111111111"
+      + vault_uri                  = (known after apply)
+    }
+
+  # azurerm_resource_group.this will be created
+  + resource "azurerm_resource_group" "this" {
+      + id       = (known after apply)
+      + location = "westeurope"
+      + name     = "rg-demo"
+    }
+
+  # azurerm_storage_account.this will be created
+  + resource "azurerm_storage_account" "this" {
+      + access_tier                        = (known after apply)
+      + account_replication_type           = "LRS"
+      + account_tier                       = "Standard"
+      + id                                 = (known after apply)
+      + large_file_share_enabled           = (known after apply)
+      + location                           = "westeurope"
+      + min_tls_version                    = "TLS1_2"
+      + name                               = "stdemo"
+      + primary_access_key                 = (sensitive value)
+      + primary_blob_connection_string     = (sensitive value)
+      + primary_blob_endpoint              = (known after apply)
+      + primary_blob_host                  = (known after apply)
+      + primary_blob_internet_endpoint     = (known after apply)
+      + primary_blob_internet_host         = (known after apply)
+      + primary_blob_microsoft_endpoint    = (known after apply)
+      + primary_blob_microsoft_host        = (known after apply)
+      + primary_connection_string          = (sensitive value)
+      + primary_dfs_endpoint               = (known after apply)
+      + primary_dfs_host                   = (known after apply)
+      + primary_dfs_internet_endpoint      = (known after apply)
+      + primary_dfs_internet_host          = (known after apply)
+      + primary_dfs_microsoft_endpoint     = (known after apply)
+      + primary_dfs_microsoft_host         = (known after apply)
+      + primary_file_endpoint              = (known after apply)
+      + primary_file_host                  = (known after apply)
+      + primary_file_internet_endpoint     = (known after apply)
+      + primary_file_internet_host         = (known after apply)
+      + primary_file_microsoft_endpoint    = (known after apply)
+      + primary_file_microsoft_host        = (known after apply)
+      + primary_location                   = (known after apply)
+      + primary_queue_endpoint             = (known after apply)
+      + primary_queue_host                 = (known after apply)
+      + primary_queue_microsoft_endpoint   = (known after apply)
+      + primary_queue_microsoft_host       = (known after apply)
+      + primary_table_endpoint             = (known after apply)
+      + primary_table_host                 = (known after apply)
+      + primary_table_microsoft_endpoint   = (known after apply)
+      + primary_table_microsoft_host       = (known after apply)
+      + primary_web_endpoint               = (known after apply)
+      + primary_web_host                   = (known after apply)
+      + primary_web_internet_endpoint      = (known after apply)
+      + primary_web_internet_host          = (known after apply)
+      + primary_web_microsoft_endpoint     = (known after apply)
+      + primary_web_microsoft_host         = (known after apply)
+      + public_network_access_enabled      = false
+      + resource_group_name                = "rg-demo"
+      + secondary_access_key               = (sensitive value)
+      + secondary_blob_connection_string   = (sensitive value)
+      + secondary_blob_endpoint            = (known after apply)
+      + secondary_blob_host                = (known after apply)
+      + secondary_blob_internet_endpoint   = (known after apply)
+      + secondary_blob_internet_host       = (known after apply)
+      + secondary_blob_microsoft_endpoint  = (known after apply)
+      + secondary_blob_microsoft_host      = (known after apply)
+      + secondary_connection_string        = (sensitive value)
+      + secondary_dfs_endpoint             = (known after apply)
+      + secondary_dfs_host                 = (known after apply)
+      + secondary_dfs_internet_endpoint    = (known after apply)
+      + secondary_dfs_internet_host        = (known after apply)
+      + secondary_dfs_microsoft_endpoint   = (known after apply)
+      + secondary_dfs_microsoft_host       = (known after apply)
+      + secondary_file_endpoint            = (known after apply)
+      + secondary_file_host                = (known after apply)
+      + secondary_file_internet_endpoint   = (known after apply)
+      + secondary_file_internet_host       = (known after apply)
+      + secondary_file_microsoft_endpoint  = (known after apply)
+      + secondary_file_microsoft_host      = (known after apply)
+      + secondary_location                 = (known after apply)
+      + secondary_queue_endpoint           = (known after apply)
+      + secondary_queue_host               = (known after apply)
+      + secondary_queue_microsoft_endpoint = (known after apply)
+      + secondary_queue_microsoft_host     = (known after apply)
+      + secondary_table_endpoint           = (known after apply)
+      + secondary_table_host               = (known after apply)
+      + secondary_table_microsoft_endpoint = (known after apply)
+      + secondary_table_microsoft_host     = (known after apply)
+      + secondary_web_endpoint             = (known after apply)
+      + secondary_web_host                 = (known after apply)
+      + secondary_web_internet_endpoint    = (known after apply)
+      + secondary_web_internet_host        = (known after apply)
+      + secondary_web_microsoft_endpoint   = (known after apply)
+      + secondary_web_microsoft_host       = (known after apply)
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + storage_account_name_from_id = (known after apply)
+  + storage_id                   = (known after apply)
+  + storage_name                 = "stdemo"
+
+  run "name_taken_from_the_id"... pass
+
+# data.azurerm_client_config.current:
+data "azurerm_client_config" "current" {
+    client_id       = "xd53jjom"
+    id              = "f39j6bnp"
+    object_id       = "5rfggb7c"
+    subscription_id = "ea0uzb2m"
+    tenant_id       = "11111111-1111-1111-1111-111111111111"
+}
+
+# azurerm_key_vault.this:
+resource "azurerm_key_vault" "this" {
+    access_policy              = []
+    enable_rbac_authorization  = false
+    id                         = "ii2ap9kf"
+    location                   = "westeurope"
+    name                       = "kv-demo"
+    rbac_authorization_enabled = false
+    resource_group_name        = "rg-demo"
+    sku_name                   = "standard"
+    tenant_id                  = "11111111-1111-1111-1111-111111111111"
+    vault_uri                  = "zfl2hwy5"
+}
+
+# azurerm_resource_group.this:
+resource "azurerm_resource_group" "this" {
+    id       = "oh0e97ut"
+    location = "westeurope"
+    name     = "rg-demo"
+}
+
+# azurerm_storage_account.this:
+resource "azurerm_storage_account" "this" {
+    access_tier                        = "8to9pvy0"
+    account_replication_type           = "LRS"
+    account_tier                       = "Standard"
+    id                                 = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-demo/providers/Microsoft.Storage/storageAccounts/stdemo"
+    large_file_share_enabled           = false
+    location                           = "westeurope"
+    min_tls_version                    = "TLS1_2"
+    name                               = "stdemo"
+    primary_access_key                 = (sensitive value)
+    primary_blob_connection_string     = (sensitive value)
+    primary_blob_endpoint              = "4aud3xkv"
+    primary_blob_host                  = "qq90ycs0"
+    primary_blob_internet_endpoint     = "gpw97j20"
+    primary_blob_internet_host         = "65b6dcz8"
+    primary_blob_microsoft_endpoint    = "xy8dcfom"
+    primary_blob_microsoft_host        = "ou4gxa0f"
+    primary_connection_string          = (sensitive value)
+    primary_dfs_endpoint               = "5iz78dk6"
+    primary_dfs_host                   = "1p4j1vuf"
+    primary_dfs_internet_endpoint      = "jvo3ls28"
+    primary_dfs_internet_host          = "ops370fw"
+    primary_dfs_microsoft_endpoint     = "e8epiuxf"
+    primary_dfs_microsoft_host         = "ga6sh0k0"
+    primary_file_endpoint              = "ev6vvqs3"
+    primary_file_host                  = "q8un7ys2"
+    primary_file_internet_endpoint     = "ts1qf78n"
+    primary_file_internet_host         = "ddmcw8oi"
+    primary_file_microsoft_endpoint    = "zr68tk0m"
+    primary_file_microsoft_host        = "garmqhws"
+    primary_location                   = "kb4abqfy"
+    primary_queue_endpoint             = "f8371ec0"
+    primary_queue_host                 = "a188spfu"
+    primary_queue_microsoft_endpoint   = "zrtc5cni"
+    primary_queue_microsoft_host       = "fl08ob1w"
+    primary_table_endpoint             = "tci87plc"
+    primary_table_host                 = "omzu960w"
+    primary_table_microsoft_endpoint   = "9lfxpris"
+    primary_table_microsoft_host       = "eeges4tj"
+    primary_web_endpoint               = "68cd2z5y"
+    primary_web_host                   = "wm04ij1z"
+    primary_web_internet_endpoint      = "1ujks7k5"
+    primary_web_internet_host          = "cmw2wioe"
+    primary_web_microsoft_endpoint     = "aruof0wi"
+    primary_web_microsoft_host         = "9ffjuxd9"
+    public_network_access_enabled      = false
+    resource_group_name                = "rg-demo"
+    secondary_access_key               = (sensitive value)
+    secondary_blob_connection_string   = (sensitive value)
+    secondary_blob_endpoint            = "ctjy5ym5"
+    secondary_blob_host                = "dca9e7c6"
+    secondary_blob_internet_endpoint   = "7cqhaqs5"
+    secondary_blob_internet_host       = "bkwn7hjj"
+    secondary_blob_microsoft_endpoint  = "pd2t78wk"
+    secondary_blob_microsoft_host      = "hemd2cvt"
+    secondary_connection_string        = (sensitive value)
+    secondary_dfs_endpoint             = "bdz8f43p"
+    secondary_dfs_host                 = "dg6duxeq"
+    secondary_dfs_internet_endpoint    = "51t4i03l"
+    secondary_dfs_internet_host        = "qoech2tz"
+    secondary_dfs_microsoft_endpoint   = "zxcpoedf"
+    secondary_dfs_microsoft_host       = "8xhkgj0h"
+    secondary_file_endpoint            = "kfz03pr0"
+    secondary_file_host                = "1c19aqw3"
+    secondary_file_internet_endpoint   = "eey523z7"
+    secondary_file_internet_host       = "l81f4paf"
+    secondary_file_microsoft_endpoint  = "pdc3cfzp"
+    secondary_file_microsoft_host      = "a0ht4w28"
+    secondary_location                 = "ud5834fv"
+    secondary_queue_endpoint           = "urq1qvc5"
+    secondary_queue_host               = "i3xid8nu"
+    secondary_queue_microsoft_endpoint = "7jzoll0g"
+    secondary_queue_microsoft_host     = "3btwkjyj"
+    secondary_table_endpoint           = "eydzdlo7"
+    secondary_table_host               = "vm5ur9wj"
+    secondary_table_microsoft_endpoint = "69g50mcs"
+    secondary_table_microsoft_host     = "o4mhjnbj"
+    secondary_web_endpoint             = "8hqmg2pl"
+    secondary_web_host                 = "x7xmjdip"
+    secondary_web_internet_endpoint    = "drdazq72"
+    secondary_web_internet_host        = "vcd84z93"
+    secondary_web_microsoft_endpoint   = "kju0trba"
+    secondary_web_microsoft_host       = "0mfeq3b7"
+}
+
+
+Outputs:
+
+storage_account_name_from_id = "stdemo"
+storage_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-demo/providers/Microsoft.Storage/storageAccounts/stdemo"
+storage_name = "stdemo"
+
+  run "id_is_known_after_apply"... pass
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+
+  run "rejects_unknown_replication"... pass
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+
+
+Error: Invalid value for variable
+
+  on tests/defaults.tftest.hcl line 65, in run "rejects_unknown_replication":
+  65:     replication = "RAGRS"
+    ├────────────────
+    │ var.replication is "RAGRS"
+
+replication must be LRS, ZRS or GRS.
+
+This was checked by the validation rule at main.tf:16,3-13.
+  run "override_visible_during_plan"... pass
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+
+tests/defaults.tftest.hcl... tearing down
+tests/defaults.tftest.hcl... pass
+
+Success! 5 passed, 0 failed.
+exit code: 0
