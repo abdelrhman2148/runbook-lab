@@ -10,3 +10,4 @@ site/.astro/
 site/public/evidence/
 .privacy-terms
 .deploy.env
+gsc_token.txt

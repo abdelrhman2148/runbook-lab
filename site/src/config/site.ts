@@ -12,7 +12,7 @@ export const SITE = {
   contactEmail: 'abdelrhmanfikri182017@gmail.com',
   language: 'en',
   // Set to a Search Console HTML-tag verification token once the site is live (leave '' until then).
-  googleSiteVerification: '',
+  googleSiteVerification: 'gudnChs3H0I7Yho8pHocD0Eolg8m6OKLjdl-jqH28wk',
   // Analytics: none by default (privacy page says so). Add a privacy-friendly script only if you also update /privacy/.
   analyticsScriptUrl: '',
 };
