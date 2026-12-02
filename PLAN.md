@@ -97,7 +97,22 @@ Products live in `site/src/data/products.ts` (one entry per product: url, price,
 `keywords.csv` has a `cta_products` column pre-filled for every queued topic. `prepublish_check.py` fails a post with no `products` and no `ctaNone`, or with an unknown product id, or if `products.ts` contains rating/testimonial/sales-number/urgency wording.
 When a product changes (new version, new price, new test log), update `products.ts` first, rebuild and deploy; every CTA updates at once. When a new product goes live, add an entry and extend the table above.
 
-Current tools with CTAs: subnet calculator (landing-zone + Terraform kits), cron checker (CI/CD pack + free pack), SPF/DMARC checker (Apify Actor). The three launch posts each carry their matching kit plus the free pack.
+Current tools with CTAs: subnet calculator (landing-zone + Terraform kits), cron checker (CI/CD pack + free pack), SPF/DMARC checker (Apify Actor), security headers checker (Apify Actor). The three launch posts each carry their matching kit plus the free pack. The four DNS/email-security guides (below) carry the Apify Actor plus the free pack.
+
+### 5.3 DNS and email-security guides (published 2026-12-02 at the owner's request)
+
+| Post | Evidence | Notes |
+|---|---|---|
+| `spf-too-many-dns-lookups-permerror-fix` | `tested-tools/spf-limit/` | Fixture zone + pyspf; live snapshot is point-in-time |
+| `dmarc-p-none-to-reject-rollout-aggregate-reports` | `tested-tools/dmarc-rollout/` | Synthetic aggregate reports (labelled); covers RFC 9989 (`t=y`, `np`, `pct` removed) and legacy `pct` |
+| `security-headers-cloudflare-pages-csp-hsts-tested` | `tested-tools/security-headers/` | This site now ships `public/_headers` (HSTS, CSP, XFO, Permissions-Policy); `vite.build.assetsInlineLimit: 0` keeps scripts external so CSP `script-src 'self'` works. **Re-run `tested-tools/security-headers/csp_check.mjs` after any template change that adds inline scripts or third-party resources.** |
+| `dnssec-servfail-broken-chain-of-trust-doh-checks` | `tested-tools/dnssec-probe/` | DoH AD/CD test against a third-party broken test domain (may disappear); `dig` commands shown but not run |
+
+Skipped: MTA-STS (`keywords.csv` id 27, `blocked-domain`): needs a custom domain the owner controls to publish and verify a real policy.
+
+**Cap exception:** these four were published in one day because the owner asked for them explicitly. That exceeds the "max 2 posts per week" rule in 5.1, so the weekly routine should publish nothing new until at least 2026-12-09 and then return to the normal caps.
+
+**DMARC standard changed:** RFC 9989 (May 2026) obsoletes RFC 7489 and removes `pct`, `rf`, `ri`. The SPF/DMARC checker and any DMARC wording follow RFC 9989 and note legacy behaviour.
 
 ## 6. Search Console and indexing steps
 

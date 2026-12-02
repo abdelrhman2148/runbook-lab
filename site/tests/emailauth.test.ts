@@ -68,9 +68,18 @@ test('dmarc: errors', () => {
   assert.ok(has(checkDmarc('v=DMARC1; p=reject; rua=dmarc@example.com'), 'error', /mailto/));
   assert.ok(has(checkDmarc('v=DMARC1; p=reject; aspf=x'), 'error', /r \(relaxed\)/));
 });
-test('dmarc: partial pct warns only when enforcing', () => {
+test('dmarc: partial pct warns only when enforcing, and is noted as removed', () => {
   assert.ok(has(checkDmarc('v=DMARC1; p=quarantine; pct=25'), 'warn', /25%/));
   assert.ok(!has(checkDmarc('v=DMARC1; p=none; pct=25'), 'warn', /25%/));
+  assert.ok(has(checkDmarc('v=DMARC1; p=quarantine; pct=100'), 'info', /removed from DMARC by RFC 9989/));
+});
+test('dmarc: t, np and psd tags', () => {
+  assert.ok(has(checkDmarc('v=DMARC1; p=reject; t=y'), 'warn', /one policy level below p=reject/));
+  assert.ok(has(checkDmarc('v=DMARC1; p=none; t=y'), 'info', /no effect/));
+  assert.ok(has(checkDmarc('v=DMARC1; p=reject; t=maybe'), 'error', /y or n/));
+  assert.ok(!checkDmarc('v=DMARC1; p=reject; np=reject; t=n; rua=mailto:a@example.com').findings.some((x) => x.severity === 'error' || x.severity === 'warn'));
+  assert.ok(has(checkDmarc('v=DMARC1; p=reject; np=block'), 'error', /not valid/));
+  assert.ok(has(checkDmarc('v=DMARC1; p=reject; psd=q'), 'error', /y, n or u/));
 });
 test('dmarc: size-limit-safe uri with !size', () => {
   assert.ok(!has(checkDmarc('v=DMARC1; p=reject; rua=mailto:a@example.com!10m'), 'error', /mailto/));

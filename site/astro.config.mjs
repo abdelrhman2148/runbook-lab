@@ -12,4 +12,6 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [sitemap()],
+  // Never inline scripts into HTML, so the Content-Security-Policy can use script-src 'self' without hashes.
+  vite: { build: { assetsInlineLimit: 0 } },
 });

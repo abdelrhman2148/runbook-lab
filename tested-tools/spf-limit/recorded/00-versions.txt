@@ -1,0 +1,4 @@
+Python 3.13.5
+pyspf 2.0.14
+dnspython     2.9.2
+run date (UTC): 2026-12-02

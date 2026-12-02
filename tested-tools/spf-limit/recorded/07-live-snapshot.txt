@@ -1,0 +1,20 @@
+### github.com
+include:spf.protection.outlook.com  [lookup 1]
+include:_netblocks.google.com  [lookup 2]
+include:_netblocks2.google.com  [lookup 3]
+include:mail.zendesk.com  [lookup 4]
+include:_spf.salesforce.com  [lookup 5]
+  exists:%{i}._spf.mta.salesforce.com  [lookup 6]
+include:servers.mcsv.net  [lookup 7]
+include:mktomail.com  [lookup 8]
+include:sendgrid.net  [lookup 9]
+  include:ab.sendgrid.net  [lookup 10]
+TOTAL: 10 DNS-lookup terms, 0 void lookups -> within limits
+### atlassian.com
+include:_spf.google.com  [lookup 1]
+include:cust-spf.exacttarget.com  [lookup 2]
+include:spf-001d9801.pphosted.com  [lookup 3]
+include:amazonses.com  [lookup 4]
+include:spf1.atlassian.com  [lookup 5]
+include:spf3.atlassian.com  [lookup 6]
+TOTAL: 6 DNS-lookup terms, 0 void lookups -> within limits

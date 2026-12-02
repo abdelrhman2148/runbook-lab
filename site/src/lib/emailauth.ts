@@ -1,5 +1,5 @@
 // Offline SPF and DMARC record checker (paste the TXT value). No DNS queries are made.
-// SPF per RFC 7208, DMARC per RFC 7489. Unit-tested in tests/emailauth.test.ts.
+// SPF per RFC 7208. DMARC per RFC 9989 (May 2026, obsoletes RFC 7489); legacy tags from RFC 7489 are noted, not rejected. Unit-tested in tests/emailauth.test.ts.
 
 export type Severity = 'error' | 'warn' | 'info';
 export interface Finding { severity: Severity; message: string }
@@ -83,8 +83,12 @@ export function checkDmarc(raw: string): DmarcResult {
     if (k in tags) f.push({ severity: 'warn', message: `Tag "${k}" is repeated.` });
     tags[k] = v;
   }
-  const known = new Set(['p', 'sp', 'pct', 'rua', 'ruf', 'adkim', 'aspf', 'fo', 'rf', 'ri', 'np', 'psd', 't']);
-  for (const k of Object.keys(tags)) if (!known.has(k)) f.push({ severity: 'info', message: `Unknown tag "${k}" is ignored by receivers.` });
+  const known = new Set(['p', 'sp', 'rua', 'ruf', 'adkim', 'aspf', 'fo', 'np', 'psd', 't']);
+  const legacy = new Set(['pct', 'rf', 'ri']);
+  for (const k of Object.keys(tags)) {
+    if (legacy.has(k)) f.push({ severity: 'info', message: `"${k}" was removed from DMARC by RFC 9989 (May 2026). Older receivers following RFC 7489 may still honor it; newer ones ignore it.` });
+    else if (!known.has(k)) f.push({ severity: 'info', message: `Unknown tag "${k}" is ignored by receivers.` });
+  }
   const policy = tags.p?.toLowerCase();
   if (!policy) f.push({ severity: 'error', message: 'The "p=" policy tag is required (none, quarantine or reject).' });
   else if (!['none', 'quarantine', 'reject'].includes(policy)) f.push({ severity: 'error', message: `p=${tags.p} is not valid. Use none, quarantine or reject.` });
@@ -93,9 +97,16 @@ export function checkDmarc(raw: string): DmarcResult {
   if (tags.sp && !['none', 'quarantine', 'reject'].includes(tags.sp.toLowerCase())) f.push({ severity: 'error', message: `sp=${tags.sp} is not valid.` });
   if (tags.pct !== undefined) {
     const n = Number(tags.pct);
-    if (!/^\d+$/.test(tags.pct) || n < 0 || n > 100) f.push({ severity: 'error', message: `pct=${tags.pct} must be a whole number from 0 to 100.` });
-    else if (n < 100 && policy && policy !== 'none') f.push({ severity: 'warn', message: `pct=${n}: the policy applies to only ${n}% of failing mail. Raise it to 100 when ready.` });
+    if (!/^\d+$/.test(tags.pct) || n < 0 || n > 100) f.push({ severity: 'error', message: `pct=${tags.pct} must be a whole number from 0 to 100 (and pct is removed in RFC 9989).` });
+    else if (n < 100 && policy && policy !== 'none') f.push({ severity: 'warn', message: `pct=${n}: only receivers that still follow RFC 7489 apply the policy to ${n}% of failing mail; newer ones ignore pct and apply it to all. Plan for both, or use t=y for testing.` });
   }
+  if (tags.t !== undefined) {
+    if (!['y', 'n'].includes(tags.t.toLowerCase())) f.push({ severity: 'error', message: `t=${tags.t} must be y or n.` });
+    else if (tags.t.toLowerCase() === 'y' && policy === 'none') f.push({ severity: 'info', message: 't=y has no effect when p=none.' });
+    else if (tags.t.toLowerCase() === 'y') f.push({ severity: 'warn', message: `t=y (test mode, RFC 9989): receivers apply one policy level below p=${policy} (failing mail is treated as ${policy === 'reject' ? 'quarantine' : 'none'}). Remove it when you are ready for full enforcement. Older receivers ignore t.` });
+  }
+  if (tags.np !== undefined && !['none', 'quarantine', 'reject'].includes(tags.np.toLowerCase())) f.push({ severity: 'error', message: `np=${tags.np} is not valid.` });
+  if (tags.psd !== undefined && !['y', 'n', 'u'].includes(tags.psd.toLowerCase())) f.push({ severity: 'error', message: `psd=${tags.psd} must be y, n or u.` });
   for (const k of ['adkim', 'aspf']) if (tags[k] && !['r', 's'].includes(tags[k].toLowerCase())) f.push({ severity: 'error', message: `${k}=${tags[k]} must be r (relaxed) or s (strict).` });
   for (const k of ['rua', 'ruf']) {
     if (!tags[k]) continue;

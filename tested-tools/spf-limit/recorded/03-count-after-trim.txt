@@ -1,0 +1,11 @@
+include:_spf.bigsuite.test  [lookup 1]
+  include:_n1.bigsuite.test  [lookup 2]
+  include:_n2.bigsuite.test  [lookup 3]
+  include:_n3.bigsuite.test  [lookup 4]
+include:spf.mailer-a.test  [lookup 5]
+include:spf.crm-b.test  [lookup 6]
+  include:eu.crm-b.test  [lookup 7]
+  include:us.crm-b.test  [lookup 8]
+include:spf.support-c.test  [lookup 9]
+  a:relay.support-c.test  [lookup 10]
+TOTAL: 10 DNS-lookup terms, 0 void lookups -> within limits

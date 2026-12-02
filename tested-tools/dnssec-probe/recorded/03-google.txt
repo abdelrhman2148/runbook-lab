@@ -1,0 +1,14 @@
+dnssec-failed.org  [google]
+  validating : SERVFAIL  AD=False  answers=[]
+  CD=1       : NOERROR  AD=False  answers=['96.99.227.255']
+  DS at parent: 1 record(s)  e.g. 42069 13 2 62726F6B656E20636861696E206F662074727...
+  resolver note: DNSSEC validation failure. Check http://dnsviz.net/d/dnssec-failed.org/dnssec/ and http://dnssec-debugger.verisignlabs.com/dnssec-failed.org for errors
+  verdict    : DNSSEC-BROKEN - SERVFAIL with validation on, but the records resolve when validation is skipped (CD=1). The zone is signed but the chain of trust does not validate: look at the DS record at the parent and the DNSKEY/RRSIG at the zone.
+
+cloudflare.com  [google]
+  validating : NOERROR  AD=True  answers=['104.16.132.229', '104.16.133.229']
+  CD=1       : NOERROR  AD=False  answers=['104.16.132.229', '104.16.133.229']
+  DS at parent: 1 record(s)  e.g. 2371 13 2 32996839A6D808AFE3EB4A795A0E6A7A39A76F...
+  resolver note: Response from 162.159.4.8.
+  verdict    : DNSSEC-VALID - The resolver validated the whole chain of trust (AD flag set).
+

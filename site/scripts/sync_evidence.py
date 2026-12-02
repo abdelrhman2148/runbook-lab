@@ -9,6 +9,10 @@ SETS = {
   "terraform-moved-blocks": ("tf-moved", ["run.sh", "step1/main.tf", "refactor/main.tf", "refactor/moved.tf", "refactor/modules/app/main.tf", "recorded/*"]),
   "github-actions-actionlint": ("gha-actionlint", ["run.sh", "hook-pre-commit.sh", "bad/.github/workflows/ci.yml", "good/.github/workflows/ci.yml", "custom/.github/workflows/ci.yml", "custom/.github/actionlint.yaml", "recorded/*"]),
   "bicep-optional": ("bicep-optional", ["run.sh", "ok/main.bicep", "broken/main.bicep", "broken/bicepconfig.json", "recorded/*"]),
+  "dmarc-rollout": ("dmarc-rollout", ["run.sh", "make_synthetic_reports.py", "parse_reports.py", "check_stages.mjs", "reports/*.xml", "recorded/*"]),
+  "security-headers": ("security-headers", ["run.sh", "csp_check.mjs", "negative_control.mjs", "headers_report.mjs", "recorded/*"]),
+  "dnssec-probe": ("dnssec-probe", ["run.sh", "probe.py", "test_classify.py", "recorded/*"]),
+  "spf-limit": ("spf-limit", ["run.sh", "spfcount.py", "pyspf_eval.py", "zone-*.json", "recorded/*"]),
 }
 shutil.rmtree(OUT, ignore_errors=True)
 for slug, (src, pats) in SETS.items():

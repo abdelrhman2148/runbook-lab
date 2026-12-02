@@ -53,6 +53,8 @@ for f in R.parent.rglob("*"):
     if not f.is_file() or any(part in skip_dirs or part.startswith("work") for part in f.relative_to(R.parent).parts): continue
     if f.name in (".privacy-terms", ".deploy.env", "package-lock.json") or f.suffix in (".png", ".ico", ".woff2"): continue
     if "public/evidence" in f.as_posix(): continue  # generated copy of tested-tools
+    # Files git ignores can never be committed or deployed, so they are out of scope for this scan.
+    if subprocess.run(["git", "-C", str(R.parent), "check-ignore", "-q", str(f)]).returncode == 0: continue
     try: txt = f.read_text(errors="ignore")
     except Exception: continue
     low = txt.lower()

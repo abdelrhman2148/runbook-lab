@@ -1,0 +1,41 @@
+{
+ "company.test|TXT": [
+  "v=spf1 include:_spf.bigsuite.test include:spf.mailer-a.test include:spf.crm-b.test include:spf.support-c.test ip4:192.0.2.10 -all"
+ ],
+ "company.test|A": [
+  "192.0.2.10"
+ ],
+ "company.test|MX": [
+  "mx1.company.test"
+ ],
+ "_spf.bigsuite.test|TXT": [
+  "v=spf1 include:_n1.bigsuite.test include:_n2.bigsuite.test include:_n3.bigsuite.test ~all"
+ ],
+ "_n1.bigsuite.test|TXT": [
+  "v=spf1 ip4:198.51.100.0/25 ~all"
+ ],
+ "_n2.bigsuite.test|TXT": [
+  "v=spf1 ip4:198.51.100.128/25 ~all"
+ ],
+ "_n3.bigsuite.test|TXT": [
+  "v=spf1 ip4:203.0.113.0/26 ~all"
+ ],
+ "spf.mailer-a.test|TXT": [
+  "v=spf1 ip4:203.0.113.64/26 ~all"
+ ],
+ "spf.crm-b.test|TXT": [
+  "v=spf1 include:eu.crm-b.test include:us.crm-b.test ~all"
+ ],
+ "eu.crm-b.test|TXT": [
+  "v=spf1 ip4:203.0.113.128/26 ~all"
+ ],
+ "us.crm-b.test|TXT": [
+  "v=spf1 ip4:203.0.113.192/26 ~all"
+ ],
+ "spf.support-c.test|TXT": [
+  "v=spf1 a:relay.support-c.test ip4:192.0.2.128/26 ~all"
+ ],
+ "relay.support-c.test|A": [
+  "192.0.2.140"
+ ]
+}

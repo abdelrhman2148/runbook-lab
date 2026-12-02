@@ -1,0 +1,18 @@
+# curl -sI https://headers-test.runbook-lab.pages.dev/   (2026-12-02T15:16:40Z); report-to and nel lines removed for brevity
+HTTP/2 200 
+date: Wed, 02 Dec 2026 15:16:41 GMT
+content-type: text/html; charset=utf-8
+access-control-allow-origin: *
+cache-control: public, max-age=0, must-revalidate
+etag: "4477f51f951d213655832debf6bbec83"
+strict-transport-security: max-age=15552000
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-robots-tag: noindex
+server: cloudflare
+cf-ray: a63b4b4c8abca0ca-IAD
+alt-svc: h3=":443"; ma=86400
+

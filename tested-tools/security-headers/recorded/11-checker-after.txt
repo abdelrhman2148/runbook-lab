@@ -1,0 +1,6 @@
+[ok] Strict-Transport-Security: max-age=15552000 (180 days).
+[ok] Content-Security-Policy: Present, with no obvious weakness in script-src.
+[ok] X-Frame-Options: Covered by CSP frame-ancestors.
+[ok] X-Content-Type-Options: nosniff.
+[ok] Referrer-Policy: strict-origin-when-cross-origin.
+[ok] Permissions-Policy: Present.

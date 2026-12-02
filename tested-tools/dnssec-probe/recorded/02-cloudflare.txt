@@ -1,0 +1,38 @@
+dnssec-failed.org  [cloudflare]
+  validating : SERVFAIL  AD=False  answers=[]
+  CD=1       : NOERROR  AD=False  answers=['96.99.227.255']
+  DS at parent: 1 record(s)  e.g. 42069 13 2 62726f6b656e20636861696e206f662074727...
+  resolver note: EDE(9): DNSKEY Missing no SEP matching the DS found for dnssec-failed.org.
+  verdict    : DNSSEC-BROKEN - SERVFAIL with validation on, but the records resolve when validation is skipped (CD=1). The zone is signed but the chain of trust does not validate: look at the DS record at the parent and the DNSKEY/RRSIG at the zone.
+
+www.dnssec-failed.org  [cloudflare]
+  validating : SERVFAIL  AD=False  answers=[]
+  CD=1       : NOERROR  AD=False  answers=['68.87.109.242', '69.252.193.191']
+  DS at parent: 1 record(s)  e.g. 42069 13 2 62726f6b656e20636861696e206f662074727...
+  resolver note: EDE(9): DNSKEY Missing no SEP matching the DS found for dnssec-failed.org.
+  verdict    : DNSSEC-BROKEN - SERVFAIL with validation on, but the records resolve when validation is skipped (CD=1). The zone is signed but the chain of trust does not validate: look at the DS record at the parent and the DNSKEY/RRSIG at the zone.
+
+cloudflare.com  [cloudflare]
+  validating : NOERROR  AD=True  answers=['104.16.132.229', '104.16.133.229']
+  CD=1       : NOERROR  AD=False  answers=['104.16.132.229', '104.16.133.229']
+  DS at parent: 1 record(s)  e.g. 2371 13 2 32996839a6d808afe3eb4a795a0e6a7a39a76f...
+  verdict    : DNSSEC-VALID - The resolver validated the whole chain of trust (AD flag set).
+
+example.com  [cloudflare]
+  validating : NOERROR  AD=True  answers=['172.66.147.243', '104.20.23.154']
+  CD=1       : NOERROR  AD=False  answers=['104.20.23.154', '172.66.147.243']
+  DS at parent: 1 record(s)  e.g. 2371 13 2 c988ec423e3880eb8dd8a46fe06ca230ee23f3...
+  verdict    : DNSSEC-VALID - The resolver validated the whole chain of trust (AD flag set).
+
+github.com  [cloudflare]
+  validating : NOERROR  AD=False  answers=['140.82.113.3']
+  CD=1       : NOERROR  AD=False  answers=['140.82.114.3']
+  DS at parent: 0 record(s)
+  verdict    : UNSIGNED - Resolves, no AD flag and no DS record at the parent: the zone is not DNSSEC-signed. That is normal for many domains.
+
+nxtest-9f3k2.iana.org  [cloudflare]
+  validating : NXDOMAIN  AD=True  answers=[]
+  CD=1       : NXDOMAIN  AD=False  answers=[]
+  DS at parent: 0 record(s)
+  verdict    : NXDOMAIN - The name does not exist (this answer is itself DNSSEC-validated when AD=true).
+

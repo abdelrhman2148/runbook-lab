@@ -1,0 +1,7 @@
+198.51.100.5     -> pass       sender SPF authorized
+203.0.113.70     -> pass       sender SPF authorized
+203.0.113.140    -> pass       sender SPF authorized
+192.0.2.150      -> pass       sender SPF authorized
+192.0.2.200      -> permerror  SPF Permanent Error: Too many DNS lookups
+192.0.2.10       -> permerror  SPF Permanent Error: Too many DNS lookups
+8.8.8.8          -> permerror  SPF Permanent Error: Too many DNS lookups

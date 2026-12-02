@@ -1,0 +1,18 @@
+## 1 monitor
+v=DMARC1; p=none; rua=mailto:dmarc@company.test
+  [warn] p=none only monitors: failing mail is still delivered. Fine while you read reports, then move to quarantine and reject.
+## 2 quarantine, testing (RFC 9989 t=y)
+v=DMARC1; p=quarantine; t=y; rua=mailto:dmarc@company.test
+  [info] p=quarantine asks receivers to act on failing mail.
+  [warn] t=y (test mode, RFC 9989): receivers apply one policy level below p=quarantine (failing mail is treated as none). Remove it when you are ready for full enforcement. Older receivers ignore t.
+## 2b quarantine, legacy ramp (RFC 7489 pct)
+v=DMARC1; p=quarantine; pct=25; rua=mailto:dmarc@company.test
+  [info] "pct" was removed from DMARC by RFC 9989 (May 2026). Older receivers following RFC 7489 may still honor it; newer ones ignore it.
+  [info] p=quarantine asks receivers to act on failing mail.
+  [warn] pct=25: only receivers that still follow RFC 7489 apply the policy to 25% of failing mail; newer ones ignore pct and apply it to all. Plan for both, or use t=y for testing.
+## 3 quarantine, full
+v=DMARC1; p=quarantine; rua=mailto:dmarc@company.test
+  [info] p=quarantine asks receivers to act on failing mail.
+## 4 reject + np
+v=DMARC1; p=reject; np=reject; rua=mailto:dmarc@company.test
+  [info] p=reject asks receivers to act on failing mail.

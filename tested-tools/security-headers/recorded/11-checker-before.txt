@@ -1,0 +1,6 @@
+[warn] Strict-Transport-Security: Missing. Browsers can still be downgraded to HTTP on the first visit. Add it on HTTPS responses only, starting with a short max-age.
+[warn] Content-Security-Policy: Missing. A CSP limits where scripts, frames and forms can load from, which reduces the damage of an XSS bug.
+[warn] X-Frame-Options: No clickjacking protection: neither X-Frame-Options nor CSP frame-ancestors. Others can embed your pages in a frame.
+[info] Permissions-Policy: Missing. Optional: use it to switch off browser features you do not need, for example camera=(), microphone=(), geolocation=().
+[ok] X-Content-Type-Options: nosniff.
+[ok] Referrer-Policy: strict-origin-when-cross-origin.

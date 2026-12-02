@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCta from '../../components/ProductCta.astro';
+import { SITE } from '../../config/site';
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'HTTP security headers checker', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any (browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: SITE.author.name } };
+const sample = `HTTP/2 200
+content-type: text/html
+server: nginx/1.18.0
+strict-transport-security: max-age=300
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline'
+x-content-type-options: nosniff`;
+---
+<Base title="HTTP security headers checker (paste response headers)" description="Paste the output of curl -sI to review HSTS, CSP, clickjacking, nosniff, Referrer-Policy and cookie flags. Runs in your browser; it makes no requests to your site." ld={ld}>
+  <h1>HTTP security headers checker</h1>
+  <p>Run <code>curl -sI https://your-site.example</code>, paste the output below, and get a plain-language review. This tool reads the text you paste and <strong>sends nothing anywhere</strong>, so you can also check staging servers behind a VPN.</p>
+  <form id="f" autocomplete="off">
+    <label for="hdr">Response headers</label>
+    <textarea id="hdr" rows="10" spellcheck="false">{sample}</textarea>
+  </form>
+  <div id="out" class="out"></div>
+  <h2>What this checks</h2>
+  <ul>
+    <li><strong>Strict-Transport-Security</strong>: present, <code>max-age</code> length, a <code>preload</code> without <code>includeSubDomains</code>.</li>
+    <li><strong>Content-Security-Policy</strong>: <code>unsafe-inline</code> / <code>unsafe-eval</code> / wildcards in <code>script-src</code>, missing <code>object-src</code>, <code>base-uri</code>, <code>frame-ancestors</code>, and Report-Only policies.</li>
+    <li><strong>Clickjacking</strong>: <code>X-Frame-Options</code> or CSP <code>frame-ancestors</code>.</li>
+    <li><strong>X-Content-Type-Options</strong>, <strong>Referrer-Policy</strong>, <strong>Permissions-Policy</strong>.</li>
+    <li><strong>Leaks and cookies</strong>: version numbers in <code>Server</code> / <code>X-Powered-By</code>, <code>Set-Cookie</code> without <code>Secure</code>, <code>HttpOnly</code> or <code>SameSite</code>.</li>
+  </ul>
+  <p>How to roll these out safely is in the guide <a href="/posts/security-headers-cloudflare-pages-csp-hsts-tested/">Security headers on Cloudflare Pages</a>.</p>
+  <ProductCta ids={['apify-domain-security-audit']} heading="Checking many sites?" context="This page reviews one pasted response. To audit security headers, SPF, DMARC, DKIM, MTA-STS and TLS across a whole list of domains, I built an Apify Actor." />
+  <p class="meta">Findings are advice for a single response; different paths and status codes can return different headers. Not a full security audit.</p>
+  <script>
+    import { checkHeaders } from '../../lib/headers.ts';
+    const hdr = document.getElementById('hdr') as HTMLTextAreaElement, out = document.getElementById('out')!;
+    const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
+    const label = { error: 'Problem', warn: 'Warning', info: 'Note', ok: 'OK' } as const;
+    const order = { error: 0, warn: 1, info: 2, ok: 3 } as const;
+    function render() {
+      if (!hdr.value.trim()) { out.innerHTML = ''; return; }
+      const items = [...checkHeaders(hdr.value)].sort((a, b) => order[a.severity] - order[b.severity]);
+      out.innerHTML = '<ul>' + items.map((f) => `<li class="${f.severity === 'error' ? 'err' : ''}"><strong>${label[f.severity]} (${esc(f.header)}):</strong> ${esc(f.message)}</li>`).join('') + '</ul>';
+    }
+    hdr.addEventListener('input', render);
+    document.getElementById('f')!.addEventListener('submit', (e) => e.preventDefault());
+    render();
+  </script>
+</Base>

@@ -1,0 +1,4 @@
+inline script ran: false
+violations seen: 2
+ - Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a 
+ - Executing inline event handler violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyw

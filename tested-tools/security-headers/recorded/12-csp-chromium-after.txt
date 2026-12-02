@@ -1,0 +1,22 @@
+ok   200 /
+ok   200 /about/
+ok   200 /affiliate-disclosure/
+ok   200 /posts/
+ok   200 /posts/bicep-optional-parameters-null-safe-conditional-resources/
+ok   200 /posts/dmarc-p-none-to-reject-rollout-aggregate-reports/
+ok   200 /posts/github-actions-actionlint-pre-commit-script-injection/
+ok   200 /posts/spf-too-many-dns-lookups-permerror-fix/
+ok   200 /posts/terraform-moved-block-module-count-to-for-each/
+ok   200 /privacy/
+ok   200 /tools-and-kits/
+ok   200 /tools/
+ok   200 /tools/github-actions-cron/
+ok   200 /tools/security-headers-checker/
+ok   200 /tools/spf-dmarc-checker/
+ok   200 /tools/subnet-calculator/
+ok   tool works: /tools/spf-dmarc-checker/
+ok   tool works: /tools/security-headers-checker/
+ok   tool works: /tools/github-actions-cron/
+ok   tool works: /tools/subnet-calculator/
+
+16 pages, 0 violation(s)/failure(s)
