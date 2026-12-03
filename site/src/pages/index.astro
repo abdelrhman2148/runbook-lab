@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 import { getPosts } from '../lib/posts';
 import { byId } from '../data/products';
+import KitList from '../components/KitList.astro';
 const free = byId('secure-defaults-free');
 const posts = await getPosts();
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: Astro.site!.href, description: SITE.description },
@@ -13,9 +14,13 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.n
   <p>{SITE.description}</p>
   <p>Every guide ends with a "How this was tested" box: what I ran, on which versions, what I did <em>not</em> test, and the raw output files so you can check them.</p>
   <div class="card hero-cta">
-    <h3>Free: <a href={free.url} target="_blank" rel="noopener">{free.name}</a></h3>
-    <p>{free.summary} Tested offline; not deployed to a real cloud. My own product, free. <a href="/tools-and-kits/">More tools and kits</a>.</p>
+    <h3>Free: <a href={free.url} target="_blank" rel="noopener">{free.name}</a> <span class="meta">{free.price}</span></h3>
+    <p>{free.summary} Tested offline; not deployed to a real cloud. My own product. <a href={free.url} target="_blank" rel="noopener">Get the free pack on Polar</a>.</p>
   </div>
+  <h2 id="kits">Get the templates</h2>
+  <p>Paid DevOps kits I sell on Polar, plus the free pack above. Each page says what I tested and what I did not.</p>
+  <KitList compact={true} excludeFree={true} />
+  <p class="small"><a href="/kits/">Full kit details</a> · <a href="/tools-and-kits/">All tools and kits</a></p>
   <h2>Latest guides</h2>
   {posts.map((p) => (
     <div class="card"><h3><a href={`/posts/${p.id}/`}>{p.data.title}</a></h3>

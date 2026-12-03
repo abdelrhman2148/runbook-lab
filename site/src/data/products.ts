@@ -7,7 +7,7 @@ export interface Product {
   id: string;
   name: string;
   url: string;
-  seller: 'gumroad' | 'apify';
+  seller: 'polar' | 'apify';
   price: string; // human text, as shown on the listing
   free?: boolean;
   summary: string; // one honest sentence
@@ -21,11 +21,11 @@ export const PRODUCTS: Product[] = [
   {
     id: 'secure-defaults-free',
     name: 'Free DevOps Secure Defaults',
-    url: 'https://fikriwave7.gumroad.com/l/nacamf',
-    seller: 'gumroad',
-    price: 'Free (pay what you want)',
+    url: 'https://buy.polar.sh/polar_cl_v9cd84IMkMjmRdBcn9r6KbVZfihNI0vhrcMof0phqFG',
+    seller: 'polar',
+    price: 'Free (name a fair price)',
     free: true,
-    summary: 'Four small building blocks taken from the paid kits: a hardened Node CI workflow, a workflow linter workflow, secure S3 and Azure Storage Terraform modules, and a hardened Bicep storage module.',
+    summary: 'Four tested building blocks: a Node.js CI workflow with a workflow linter, hardened S3 and Azure Storage Terraform modules, and a hardened Bicep storage account.',
     contents: ['GitHub Actions: Node CI (SHA-pinned, least privilege), workflow lint (actionlint, yamllint, zizmor), Dependabot', 'Terraform: secure S3 bucket (3 offline tests) and Azure storage account (5 offline tests)', 'Bicep: hardened storage module with a strict bicepconfig.json'],
     tested: 'actionlint, yamllint and zizmor on the workflows; terraform fmt, validate and terraform test with mocked providers; bicep build with strict lint rules. Output is in the pack\'s TEST-LOG.txt.',
     notTested: 'Deployment to a real cloud account. Run a plan or what-if in a sandbox first.',
@@ -34,10 +34,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'gha-cicd-pack',
     name: 'GitHub Actions Production CI/CD Pack',
-    url: 'https://fikriwave7.gumroad.com/l/hhrrjp',
-    seller: 'gumroad',
+    url: 'https://buy.polar.sh/polar_cl_HYfvjgGcRYKw0Mz9vTli2rKgHoXTzSWGUn6KF23O4fR',
+    seller: 'polar',
     price: '$19',
-    summary: 'Eight reusable, SHA-pinned workflows (Node, Python, Docker, Terraform, Bicep, security scanning, release, workflow lint) with AWS and Azure OIDC instead of stored cloud keys.',
+    summary: 'Reusable, linted GitHub Actions workflows for Node, Python, Docker, Terraform, Bicep and security scanning, with AWS and Azure OIDC and no cloud keys.',
     contents: ['8 reusable workflows and example caller workflows', 'Dependabot config and a script to re-pin actions to commit SHAs', 'OIDC setup docs for AWS and Azure and a setup checklist'],
     tested: 'actionlint (with shellcheck), yamllint --strict and zizmor on all workflows; the bash snippets run against fake inputs (9 checks); the linters were also shown to fail on deliberately broken workflows.',
     notTested: 'Running the workflows on GitHub-hosted runners against real cloud accounts. Try each one in a throwaway repo or non-production subscription first.',
@@ -46,10 +46,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'terraform-baseline-pack',
     name: 'Terraform Cloud Baseline: AWS + Azure',
-    url: 'https://fikriwave7.gumroad.com/l/bfbwdc',
-    seller: 'gumroad',
+    url: 'https://buy.polar.sh/polar_cl_zTR2f0kRZ37GuoAdOBzLlgBrnXsARmXqoJYP63cSjrX',
+    seller: 'polar',
     price: '$29',
-    summary: 'Ten secure-by-default Terraform modules for AWS and Azure, two example stacks and two state-bootstrap stacks.',
+    summary: 'Ten secure-by-default Terraform modules for AWS and Azure, two example stacks and two state-bootstrap stacks, with offline tests, TFLint and Checkov clean.',
     contents: ['AWS: S3, network, GitHub OIDC role, budget, account baseline', 'Azure: network, secure storage, Key Vault, Log Analytics, budget', 'Example stacks and remote-state bootstrap for each cloud'],
     tested: 'terraform validate and terraform test (offline, mocked providers), TFLint and Checkov across the kit.',
     notTested: 'A real terraform apply against a cloud account. Run a plan in a sandbox account first.',
@@ -58,10 +58,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'bicep-landing-zone-starter',
     name: 'Azure Landing Zone Starter (Bicep)',
-    url: 'https://fikriwave7.gumroad.com/l/hjpblf',
-    seller: 'gumroad',
+    url: 'https://buy.polar.sh/polar_cl_8nra2rQWDDyJTdpyYsyehjSrjfedoC3oi8ack0znrIj',
+    seller: 'polar',
     price: '$29',
-    summary: 'A single-subscription landing zone in plain Bicep: hub-and-spoke network, central logging, hardened Key Vault and storage, policy guardrails and a cost budget.',
+    summary: 'A single-subscription Azure landing zone in plain Bicep: hub and spoke network, central logs, hardened Key Vault and storage, policy guardrails and a cost budget.',
     contents: ['Subscription-scope main.bicep plus seven reusable modules', 'Example dev and prod .bicepparam files', 'bicepconfig.json with key linter rules set to error, and deploy docs'],
     tested: 'bicep build, strict linting, formatting, parameter-file and compiled-property tests, and Checkov.',
     notTested: 'A real deployment or az what-if in an Azure subscription. Use a sandbox subscription first.',
@@ -70,10 +70,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'devops-template-kits-bundle',
     name: 'DevOps Template Kits Bundle',
-    url: 'https://fikriwave7.gumroad.com/l/howssj',
-    seller: 'gumroad',
+    url: 'https://buy.polar.sh/polar_cl_SVXXT1mL941r3SKiFE0gzIHFWIN5M9dyVreUM2tmUkr',
+    seller: 'polar',
     price: '$59',
-    summary: 'The three paid kits together: the GitHub Actions CI/CD pack, the Terraform baseline and the Azure landing zone starter.',
+    summary: 'The three tested DevOps kits in one download: 8 CI/CD workflows, 10 AWS + Azure Terraform modules with example stacks, and an Azure landing zone in Bicep.',
     contents: ['GitHub Actions Production CI/CD Pack', 'Terraform Cloud Baseline: AWS + Azure', 'Azure Landing Zone Starter (Bicep)'],
     tested: 'Each kit with the checks listed above for that kit.',
     notTested: 'Real cloud deployments and GitHub-hosted runner execution, for all three kits.',
@@ -99,3 +99,9 @@ export const byId = (id: string): Product => {
   return p;
 };
 export const productsFor = (ids: string[]): Product[] => ids.map(byId);
+export const polarKits = (): Product[] => PRODUCTS.filter((p) => p.seller === 'polar');
+export const checkoutHint = (p: Product): string => {
+  if (p.free) return 'a free sample of the paid kits';
+  if (p.seller === 'apify') return 'runs on Apify';
+  return 'one-time purchase on Polar';
+};

@@ -1,6 +1,6 @@
 ---
 // Honest "from the author" box. `ids` come from src/data/products.ts. The first id is shown as the main match.
-import { productsFor } from '../data/products';
+import { productsFor, checkoutHint } from '../data/products';
 interface Props { ids: string[]; heading?: string; context?: string }
 const { ids, heading = 'If this saved you time', context } = Astro.props;
 const items = productsFor(ids);
@@ -18,9 +18,9 @@ const rel = 'noopener';
     </div>
     {rest.length > 0 && (
       <ul class="cta-more">
-        {rest.map((p) => <li><a href={p.url} rel={rel} target="_blank">{p.name}</a> <span class="price">{p.price}</span>: {p.free ? 'a free sample of the paid kits' : p.seller === 'apify' ? 'runs on Apify' : 'one-time purchase on Gumroad'}.</li>)}
+        {rest.map((p) => <li><a href={p.url} rel={rel} target="_blank">{p.name}</a> <span class="price">{p.price}</span>: {checkoutHint(p)}.</li>)}
       </ul>
     )}
-    <p class="small"><a href="/tools-and-kits/">All tools and kits</a> · <a href="/affiliate-disclosure/">disclosure</a></p>
+    <p class="small"><a href="/kits/">Get the templates</a> · <a href="/tools-and-kits/">All tools and kits</a> · <a href="/affiliate-disclosure/">disclosure</a></p>
   </aside>
 )}

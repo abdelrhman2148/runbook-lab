@@ -1,0 +1,15 @@
+---
+import { polarKits } from '../data/products';
+interface Props { compact?: boolean; excludeFree?: boolean }
+const { compact = false, excludeFree = false } = Astro.props;
+const kits = polarKits().filter((p) => !(excludeFree && p.free));
+---
+{kits.map((p) => (
+  <div class:list={['card', p.free && 'hero-cta']}>
+    <h3><a href={p.url} target="_blank" rel="noopener">{p.name}</a> <span class="meta">{p.price}</span></h3>
+    <p>{p.summary}</p>
+    {!compact && <ul>{p.contents.map((c) => <li>{c}</li>)}</ul>}
+    {!compact && <p class="small"><strong>Tested:</strong> {p.tested}<br /><strong>Not tested:</strong> {p.notTested}</p>}
+    <p><a href={p.url} target="_blank" rel="noopener">{p.free ? 'Get the free pack on Polar' : `Get this kit on Polar (${p.price})`}</a></p>
+  </div>
+))}
