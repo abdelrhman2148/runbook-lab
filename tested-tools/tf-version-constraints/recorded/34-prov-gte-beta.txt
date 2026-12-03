@@ -1,0 +1,20 @@
+constraint: ">= 2.0.0-beta1, < 2.0.0"
+mirror has: 1.9.0 2.0.0 2.0.0-beta1 2.0.5 2.1.0 3.0.0
+--- terraform init -plugin-dir=<mirror>
+Initializing provider plugins...
+- Finding example.com/lab/dummy versions matching ">= 2.0.0-beta1, < 2.0.0"...
+
+Error: Failed to query available provider packages
+
+Could not retrieve the list of available versions for provider
+example.com/lab/dummy: no available releases match the given constraints >=
+2.0.0-beta1, < 2.0.0
+
+To see which modules are currently depending on example.com/lab/dummy and
+what versions are specified, run the following command:
+    terraform providers
+exit code: 1
+--- .terraform.lock.hcl version line
+(no lock file)
+tool says: selected: (none matches)
+tool warning: A prerelease in a range (">= 2.0.0-beta1", "~> 2.0.0-beta1") does not let any prerelease in, not even the one you wrote. Only an exact "= 2.0.0-beta1" selects a prerelease.

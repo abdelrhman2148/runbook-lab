@@ -1,12 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="Free DevOps tools" description="Small free DevOps tools that run in your browser: subnet calculator with cloud reserved IPs, GitHub Actions cron checker, SPF and DMARC record checker, HTTP security headers checker.">
+<Base title="Free DevOps tools" description="Small free DevOps tools that run in your browser: subnet calculator with cloud reserved IPs, GitHub Actions cron checker, SPF and DMARC record checker, HTTP security headers checker, Terraform version constraint checker.">
   <h1>Free DevOps tools</h1>
   <p>Everything here runs in your browser. Nothing you type is sent anywhere.</p>
   <div class="card"><h3><a href="/tools/subnet-calculator/">Subnet calculator (Azure, AWS, GCP aware)</a></h3><p>CIDR details, how many IPs you actually get after the cloud reserves its addresses, splitting a VNet or VPC into subnets, and the right prefix for N hosts.</p></div>
   <div class="card"><h3><a href="/tools/github-actions-cron/">GitHub Actions cron checker</a></h3><p>Validate a <code>schedule</code> cron expression, see the next runs in UTC and your local time, and catch the usual gotchas.</p></div>
   <div class="card"><h3><a href="/tools/spf-dmarc-checker/">SPF and DMARC record checker</a></h3><p>Paste a record and see mistakes such as <code>+all</code>, <code>ptr</code>, too many DNS lookups or <code>p=none</code>. Makes no DNS queries.</p></div>
   <div class="card"><h3><a href="/tools/security-headers-checker/">HTTP security headers checker</a></h3><p>Paste <code>curl -sI</code> output and review HSTS, CSP, clickjacking, nosniff, Referrer-Policy and cookie flags. Sends nothing anywhere.</p></div>
+  <div class="card"><h3><a href="/tools/terraform-version-constraint-checker/">Terraform version constraint checker</a></h3><p>See which versions <code>~&gt; 1.7</code> or <code>&gt;= 2.0.0-beta1</code> allow, for <code>required_version</code> and for providers, which use different rules.</p></div>
   <p>Looking for ready-made templates? See <a href="/kits/">Get the templates</a>.</p>
 </Base>

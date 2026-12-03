@@ -1,0 +1,21 @@
+constraint: ">= 2.0,"
+mirror has: 1.9.0 2.0.0 2.0.0-beta1 2.0.5 2.1.0 3.0.0
+--- terraform init -plugin-dir=<mirror>
+
+Error: Terraform encountered problems during initialisation, including problems
+with the configuration, described below.
+
+The Terraform configuration must be valid before initialization so that
+Terraform can determine which modules and providers need to be installed.
+
+
+Error: Invalid version constraint
+
+  on main.tf line 5, in terraform:
+   5:       version = ">= 2.0,"
+
+This string is not a valid version constraint.
+exit code: 1
+--- .terraform.lock.hcl version line
+(no lock file)
+tool says: error: Terraform rejects this: "(empty part after a comma)" is not a valid constraint (Invalid version constraint).

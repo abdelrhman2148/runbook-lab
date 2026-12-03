@@ -1,0 +1,9 @@
+constraint: "~> 0"
+terraform: Terraform v1.17.2
+--- terraform init -backend=false
+Initializing provider plugins...
+
+Terraform has been successfully initialized!
+exit code: 0
+tool says: 1.17.2: allowed, 1.8.5: allowed
+tool warning: A one-number "~>" (like "~> 1") has no upper bound in required_version, so it also accepts Terraform 2.x. In a provider constraint the same string means < 2.0.0. Write "~> 1.0" (or ">= 1.0, < 2.0") if you want to stop at 2.0.

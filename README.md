@@ -16,7 +16,7 @@ cd site && npm install && npm run build && python3 -m http.server 4321 -d dist  
 # or: npm run dev
 ```
 
-Useful commands (in `site/`): `npm test` (50 unit tests for the four tools), `python3 scripts/sync_evidence.py`
+Useful commands (in `site/`): `npm test` (60 unit tests for the five tools), `python3 scripts/sync_evidence.py`
 (copies tested scripts+outputs into public/evidence), `python3 scripts/prepublish_check.py [--prod]` (publish gate).
 
 Re-run a post's tests: `cd tested-tools && ./setup.sh && (cd tf-moved && ./run.sh)` (same for `gha-actionlint`, `bicep-optional`).

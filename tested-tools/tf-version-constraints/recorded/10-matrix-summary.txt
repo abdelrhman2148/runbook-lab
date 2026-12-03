@@ -1,0 +1,5 @@
+constraints: 841, versions: 20, pairs checked: 33640
+agree: 33600, disagree: 0, skipped (empty provider constraint: the tool reads an empty box as "no version argument"): 40
+oracle results core: {"yes":3315,"no":8205,"ERR":360,"ERR-PRE":4940}
+oracle results provider: {"yes":1612,"no":6908,"ERR":8260}
+exit code: 0

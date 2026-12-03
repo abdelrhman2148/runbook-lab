@@ -19,3 +19,4 @@ tested-tools/bin185/
 # Local working notes, not site content
 log/
 site/dist-preview/
+tested-tools/tf-version-constraints/oracle/oracle

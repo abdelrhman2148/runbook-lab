@@ -1,0 +1,14 @@
+constraint: ">= 1.9.0-beta1"
+terraform: Terraform v1.17.2
+--- terraform init -backend=false
+
+Error: Invalid required_version constraint
+
+  on main.tf line 2, in terraform:
+   2:   required_version = ">= 1.9.0-beta1"
+
+Prerelease version constraints are not supported: >= 1.9.0-beta1. Remove the
+prerelease information from the constraint. Prerelease versions of terraform
+will match constraints using their version core only.
+exit code: 1
+tool says: error: Terraform rejects prerelease parts in required_version (">= 1.9.0-beta1"): "Prerelease version constraints are not supported".

@@ -1,0 +1,9 @@
+constraint: ">= v1.8"
+terraform: Terraform v1.17.2
+--- terraform init -backend=false
+Initializing provider plugins...
+
+Terraform has been successfully initialized!
+exit code: 0
+tool says: 1.17.2: allowed, 1.8.5: allowed
+tool warning: The "v" prefix works in required_version but Terraform rejects it in provider versions.

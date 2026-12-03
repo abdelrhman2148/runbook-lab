@@ -1,0 +1,15 @@
+constraint: "~> 0.15"
+terraform: Terraform v1.17.2
+--- terraform init -backend=false
+
+Error: Unsupported Terraform Core version
+
+  on main.tf line 2, in terraform:
+   2:   required_version = "~> 0.15"
+
+This configuration does not support Terraform version 1.17.2. To proceed,
+either choose another supported Terraform version or update this version
+constraint. Version constraints are normally set for good reason, so updating
+the constraint may lead to other errors or unexpected behavior.
+exit code: 1
+tool says: 1.17.2: rejected, 1.8.5: rejected

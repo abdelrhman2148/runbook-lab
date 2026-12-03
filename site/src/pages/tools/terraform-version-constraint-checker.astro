@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCta from '../../components/ProductCta.astro';
+import TestedBox from '../../components/TestedBox.astro';
+import { SITE } from '../../config/site';
+const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Terraform version constraint checker', applicationCategory: 'DeveloperApplication', operatingSystem: 'Any (browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Person', name: SITE.author.name } };
+const tested = {
+  date: new Date('2026-12-07'),
+  environment: 'Linux x86_64 box, no cloud account, no registry access during the Terraform runs (a local filesystem mirror with a fake provider)',
+  versions: ['Terraform 1.17.2', 'Terraform 1.8.5', 'hashicorp/go-version v1.9.0', 'apparentlymart/go-versions v1.0.2', 'Go 1.27.3', 'Node 24.22.1', 'headless Chromium via Playwright 1.65.2 (page smoke test)'],
+  evidence: 'tf-version-constraints',
+  notTested: 'Module version constraints (the version argument of a registry module block), the public Terraform Registry and HCP Terraform, OpenTofu, build metadata (+...), constraints merged from several modules, and Terraform versions other than 1.17.2 and 1.8.5. The page itself was checked by unit tests and a build, not in a range of browsers.',
+};
+---
+<Base title="Terraform version constraint checker (required_version and providers)" description="Check which Terraform or provider versions a constraint like ~> 1.7 allows. Uses Terraform's two different rule sets: required_version and required_providers disagree on ~> 1, v prefixes and prereleases." ld={ld}>
+  <h1>Terraform version constraint checker</h1>
+  <p>Terraform reads <code>required_version</code> and a provider's <code>version</code> with two different parsers, and they don't always agree. Pick where the constraint lives, paste it, and list the versions you care about.</p>
+  <form id="f" autocomplete="off">
+    <fieldset>
+      <legend>Where is the constraint?</legend>
+      <label><input type="radio" name="mode" value="provider" checked /> <code>required_providers</code> → <code>version</code></label>
+      <label><input type="radio" name="mode" value="core" /> <code>terraform</code> → <code>required_version</code></label>
+    </fieldset>
+    <label for="c">Constraint</label>
+    <input id="c" type="text" value="~> 1" spellcheck="false" />
+    <label for="v">Versions to test (comma or space separated)</label>
+    <input id="v" type="text" value="0.15.5, 1.9.0, 1.17.2, 2.0.0-beta1, 2.0.0, 2.1.0, 3.0.0" spellcheck="false" />
+  </form>
+  <p id="err" class="err"></p>
+  <div id="out" class="out"></div>
+  <p>Examples (click to try):
+    <button type="button" class="ex" data-m="core" data-c="~> 1">required_version ~&gt; 1</button>
+    <button type="button" class="ex" data-m="provider" data-c="~> 1">provider ~&gt; 1</button>
+    <button type="button" class="ex" data-m="provider" data-c=">= 2.0.0-beta1, < 3.0.0">prerelease in a range</button>
+    <button type="button" class="ex" data-m="provider" data-c="= 2.0">= 2.0</button>
+    <button type="button" class="ex" data-m="provider" data-c=">= v2.0">v prefix</button></p>
+
+  <h2>Where the two rule sets differ</h2>
+  <p>Terraform checks <code>required_version</code> with HashiCorp's <code>go-version</code> library. For provider versions it first runs the same <code>go-version</code> parser and then parses the string again with <code>go-versions</code>, and that second parse decides which versions are allowed. A comment in Terraform's source (<code>internal/configs/config.go</code>) admits that "the two parsers don't exactly agree in practice". Real Terraform runs on 3 December 2026 showed these differences:</p>
+  <ul>
+    <li><strong><code>~&gt; 1</code> has no upper bound in <code>required_version</code>.</strong> With a single number, <code>go-version</code> only checks "at least 1.0.0". As a test, Terraform 1.17.2 accepted <code>required_version = "~&gt; 0"</code> and initialised without an error. As a provider constraint, <code>~&gt; 1</code> means at least 1.0.0 and below 2.0.0: against a mirror holding 1.9.0, 2.x and 3.0.0, <code>terraform init</code> picked 1.9.0. If you want to stop before 2.0, write <code>~&gt; 1.0</code>.</li>
+    <li><strong>Prereleases in a provider range never match.</strong> <code>&gt;= 2.0.0-beta1, &lt; 2.0.0</code> failed with "no available releases match the given constraints", even though 2.0.0-beta1 was in the mirror. A prerelease is only selected when an exact constraint names it (<code>"2.0.0-beta1"</code>). In <code>required_version</code>, any prerelease part is an error ("Prerelease version constraints are not supported").</li>
+    <li><strong><code>= 2.0</code> means exactly 2.0.0 for a provider</strong>, not "any 2.0.x". Terraform picked 2.0.0 although 2.0.5 was available.</li>
+    <li><strong>A <code>v</code> prefix</strong> (<code>&gt;= v1.8</code>) works in <code>required_version</code> but fails for a provider with "a "v" prefix should not be used".</li>
+    <li><strong>A trailing comma</strong> (<code>"&gt;= 2.0,"</code>) is an error in both places. An explicit <code>version = ""</code> is also an error; leaving the <code>version</code> argument out allows any release, and Terraform installed the newest (3.0.0).</li>
+  </ul>
+  <p>Terraform compares its own version without the prerelease part: a 1.18.0 alpha counts as 1.18.0 for <code>required_version</code> (this is in Terraform's source and its error text; there was no prerelease binary in this test). If you're restructuring modules after a major upgrade, the <a href="/posts/terraform-moved-block-module-count-to-for-each/">moved blocks guide</a> covers refactoring without destroying resources.</p>
+
+  <TestedBox tested={tested} />
+  <p class="meta">How the tool was checked: its logic was compared with the two Go libraries Terraform uses on 33,640 constraint and version pairs, and all of them agreed (40 pairs skipped: an empty provider constraint, which the tool reads as "no version argument"). The five differences above come from runs of the real Terraform binary. Build metadata (<code>+...</code>) and module version constraints are not covered. Everything runs in your browser and nothing you type is sent anywhere.</p>
+  <ProductCta ids={['terraform-baseline-pack', 'secure-defaults-free']} heading="Starting a Terraform repo?" context="If you are setting up version pins, CI checks and module layout from scratch, these are my own starting templates." />
+  <script>
+    import { check } from '../../lib/tfconstraints.ts';
+    const c = document.getElementById('c') as HTMLInputElement, v = document.getElementById('v') as HTMLInputElement;
+    const err = document.getElementById('err')!, out = document.getElementById('out')!;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+    const mode = () => ((document.querySelector('input[name=mode]:checked') as HTMLInputElement).value as 'core' | 'provider');
+    function render() {
+      err.textContent = ''; out.innerHTML = '';
+      try {
+        const r = check(mode(), c.value, v.value.split(/[\s,]+/).filter(Boolean));
+        const parts = r.parts.length ? '<ul>' + r.parts.map((p) => `<li><code>${esc(p.text)}</code>: ${esc(p.meaning)}</li>`).join('') + '</ul>' : '';
+        const rows = r.results.map((x) => `<tr><td>${esc(x.version)}</td><td>${x.allowed ? 'allowed' : '<span class="err">not allowed</span>'}</td><td>${esc(x.note ?? '')}</td></tr>`).join('');
+        out.innerHTML = parts + (rows ? `<table><thead><tr><th>Version</th><th>Result</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table>` : '') +
+          (r.mode === 'provider' && r.results.length ? `<p><strong>terraform init would pick:</strong> ${esc(r.selected ?? 'nothing (init fails: no available releases match)')}</p>` : '') +
+          r.warnings.map((w) => `<p class="notice">${esc(w)}</p>`).join('');
+      } catch (e) { err.textContent = (e as Error).message; }
+    }
+    [c, v].forEach((el) => el.addEventListener('input', render));
+    document.querySelectorAll('input[name=mode]').forEach((el) => el.addEventListener('change', render));
+    document.getElementById('f')!.addEventListener('submit', (e) => e.preventDefault());
+    document.querySelectorAll<HTMLButtonElement>('.ex').forEach((b) => b.addEventListener('click', () => {
+      (document.querySelector(`input[name=mode][value=${b.dataset.m}]`) as HTMLInputElement).checked = true;
+      c.value = b.dataset.c!; render();
+    }));
+    render();
+  </script>
+</Base>

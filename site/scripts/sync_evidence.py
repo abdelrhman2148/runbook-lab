@@ -6,6 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TT = ROOT.parent / "tested-tools"
 OUT = ROOT / "public" / "evidence"
 SETS = {
+  "tf-version-constraints": ("tf-version-constraints", ["run.sh", "compare.mjs", "tool-say.mjs", "browser_check.mjs", "oracle/main.go", "oracle/go.mod", "oracle/go.sum", "recorded/*"]),
   "tf-cross-var-validation": ("tf-cross-var-validation", ["run.sh", "a-basic/main.tf", "b-null/main.tf", "b-null-guarded/main.tf", "c-cycle/main.tf", "d-local/main.tf", "e-sensitive/main.tf", "f-two-failing/main.tf", "g-resource-ref/main.tf", "h-precondition/main.tf", "i-check/main.tf", "k-test/main.tf", "k-test/tests/*.tftest.hcl", "recorded/*"]),
   "tf-mock-tests": ("tf-mock-tests", ["run.sh", "module/main.tf", "module/tests/*.tftest.hcl", "demo/*/t.tftest.hcl", "recorded/*"]),
   "bicep-budget": ("bicep-budget", ["run.sh", "ok/main.bicep", "ok/main.bicepparam", "rg/main.bicep", "broken/*.bicep", "recorded/*"]),

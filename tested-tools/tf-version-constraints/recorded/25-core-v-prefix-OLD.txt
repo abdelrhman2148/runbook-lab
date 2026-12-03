@@ -1,0 +1,8 @@
+constraint: ">= v1.8"
+terraform: Terraform v1.8.5
+--- terraform init -backend=false
+
+Initializing provider plugins...
+
+Terraform has been successfully initialized!
+exit code: 0

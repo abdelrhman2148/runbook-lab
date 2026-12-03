@@ -1,0 +1,33 @@
+constraint: "= 2.0"
+mirror has: 1.9.0 2.0.0 2.0.0-beta1 2.0.5 2.1.0 3.0.0
+--- terraform init -plugin-dir=<mirror>
+Initializing provider plugins...
+- Finding example.com/lab/dummy versions matching "2.0.0"...
+- Installing example.com/lab/dummy v2.0.0...
+- Installed example.com/lab/dummy v2.0.0 (unauthenticated)
+
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+
+Warning: Incomplete lock file information for providers
+
+Due to your customized provider installation methods, Terraform was forced to
+calculate lock file checksums locally for the following providers:
+  - example.com/lab/dummy
+
+The current .terraform.lock.hcl file only includes checksums for linux_amd64,
+so Terraform running on another platform will fail to install these
+providers.
+
+To calculate additional checksums for another platform, run:
+  terraform providers lock -platform=linux_amd64
+(where linux_amd64 is the platform to generate)
+Terraform has been successfully initialized!
+exit code: 0
+--- .terraform.lock.hcl version line
+  version     = "2.0.0"
+tool says: selected: 2.0.0
+tool warning: "= 2.0" means exactly 2.0.0 for providers, not "any 2.0.x". Use "~> 2.0.0" for that.

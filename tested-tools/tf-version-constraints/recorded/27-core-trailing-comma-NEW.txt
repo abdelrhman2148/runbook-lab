@@ -1,0 +1,19 @@
+constraint: ">= 1.0,"
+terraform: Terraform v1.17.2
+--- terraform init -backend=false
+
+Error: Terraform encountered problems during initialisation, including problems
+with the configuration, described below.
+
+The Terraform configuration must be valid before initialization so that
+Terraform can determine which modules and providers need to be installed.
+
+
+Error: Invalid version constraint
+
+  on main.tf line 2, in terraform:
+   2:   required_version = ">= 1.0,"
+
+This string does not use correct version constraint syntax.
+exit code: 1
+tool says: error: Terraform rejects this: "(empty part after a comma)" is not a valid constraint (Invalid version constraint).

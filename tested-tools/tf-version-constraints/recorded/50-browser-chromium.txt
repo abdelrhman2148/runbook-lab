@@ -1,0 +1,24 @@
+HTTP 200
+--- default (provider, ~> 1)
+out: ~> 1: >= 1.0.0 and < 2.0.0 | Version	Result	Note | 0.15.5	not allowed	 | 1.9.0	allowed	 | 1.17.2	allowed	 | 2.0.0-beta1	not allowed	prerelease: only selected when named exactly with "=" | 2.0.0	not allowed	 | 2.1.0	not allowed	 | 3.0.0	not allowed	 | terraform init would pick: 1.17.2 | "~> 1" means >= 1.0.0, < 2.0.0 here, but in required_version it has no upper bound.
+err: 
+--- example: required_version ~> 1
+out: ~> 1: >= 1.0.0 with NO upper bound (go-version treats a one-number "~>" like ">=") | Version	Result	Note | 0.15.5	not allowed	 | 1.9.0	allowed	 | 1.17.2	allowed	 | 2.0.0-beta1	allowed	Terraform compares only 2.0.0 (prerelease part ignored) | 2.0.0	allowed	 | 2.1.0	allowed	 | 3.0.0	allowed	 | A one-number "~>" (like "~> 1") has no upper bound in required_version, so it also accepts Terraform 2.x. In a provider constraint the same string means < 2.0.0. Write "~> 1.0" (or ">= 1.0, < 2.0") if you want to stop at 2.0.
+err: 
+--- example: provider ~> 1
+out: ~> 1: >= 1.0.0 and < 2.0.0 | Version	Result	Note | 0.15.5	not allowed	 | 1.9.0	allowed	 | 1.17.2	allowed	 | 2.0.0-beta1	not allowed	prerelease: only selected when named exactly with "=" | 2.0.0	not allowed	 | 2.1.0	not allowed	 | 3.0.0	not allowed	 | terraform init would pick: 1.17.2 | "~> 1" means >= 1.0.0, < 2.0.0 here, but in required_version it has no upper bound.
+err: 
+--- example: prerelease in a range
+out: >= 2.0.0-beta1: >= 2.0.0-beta1 | < 3.0.0: < 3.0.0 | Version	Result	Note | 0.15.5	not allowed	 | 1.9.0	not allowed	 | 1.17.2	not allowed	 | 2.0.0-beta1	not allowed	prerelease: only selected when named exactly with "=" | 2.0.0	allowed	 | 2.1.0	allowed	 | 3.0.0	not allowed	 | terraform init would pick: 2.1.0 | A prerelease in a range (">= 2.0.0-beta1", "~> 2.0.0-beta1") does not let any prerelease in, not even the one you wrote. Only an exact "= 2.0.0-beta1" selects a prerelease.
+err: 
+--- example: = 2.0
+out: = 2.0: exactly 2.0.0 | Version	Result	Note | 0.15.5	not allowed	 | 1.9.0	not allowed	 | 1.17.2	not allowed	 | 2.0.0-beta1	not allowed	 | 2.0.0	allowed	 | 2.1.0	not allowed	 | 3.0.0	not allowed	 | terraform init would pick: 2.0.0 | "= 2.0" means exactly 2.0.0 for providers, not "any 2.0.x". Use "~> 2.0.0" for that.
+err: 
+--- example: v prefix
+out: 
+err: Terraform rejects this: a "v" prefix should not be used in provider versions.
+--- typed: >= 1.0, (provider)
+out: 
+err: Terraform rejects this: "(empty part after a comma)" is not a valid constraint (Invalid version constraint).
+console errors: none
+exit code: 0
