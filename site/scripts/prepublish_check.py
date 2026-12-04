@@ -19,6 +19,12 @@ for md in sorted((R / "src/content/posts").glob("*.md")):
     ev = R.parent / "tested-tools"  # evidence is synced from tested-tools; check synced copy
     pub = R / "public/evidence" / m.group(1)
     if not pub.exists() or not list(pub.glob("recorded/*")): errs.append(f"{md.name}: evidence folder '{m.group(1)}' missing or has no recorded outputs (run scripts/sync_evidence.py)")
+    # Media: every /media/ file a post references must exist; markdown images need alt text; videos need a poster.
+    for ref in set(re.findall(r"(/media/[A-Za-z0-9_./-]+)", t)):
+        if not (R / "public" / ref.lstrip("/")).exists(): errs.append(f"{md.name}: media file {ref} does not exist in public/")
+    if re.search(r"!\[\]\(", t): errs.append(f"{md.name}: image with empty alt text")
+    for v in re.findall(r"<video\b[^>]*>", t):
+        if "poster=" not in v: errs.append(f"{md.name}: <video> without poster=")
     if len(t.split()) < 500: errs.append(f"{md.name}: under 500 words, too thin")
     if not re.search(r"notTested:\s*\S", fm): errs.append(f"{md.name}: notTested empty")
     # Matching CTA: every post lists products from src/data/products.ts, or says why none fits (ctaNone).

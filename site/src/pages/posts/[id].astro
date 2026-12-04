@@ -21,7 +21,7 @@ const ld = [
     datePublished: d.pubDate.toISOString(), dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
     author: { '@type': 'Person', name: SITE.author.name, url: new URL('/about/', Astro.site).href },
     publisher: { '@type': 'Person', name: SITE.author.name },
-    mainEntityOfPage: url, keywords: d.tags.join(', '), inLanguage: SITE.language,
+    mainEntityOfPage: url, ...(d.hero ? { image: new URL(d.hero.src, Astro.site).href } : {}), keywords: d.tags.join(', '), inLanguage: SITE.language,
   },
   {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -33,11 +33,12 @@ const ld = [
   },
 ];
 ---
-<Base title={d.title} description={d.description} type="article" ld={ld} published={d.pubDate} modified={d.updatedDate ?? d.pubDate}>
+<Base title={d.title} description={d.description} type="article" ld={ld} published={d.pubDate} modified={d.updatedDate ?? d.pubDate} image={d.hero}>
   <article>
     <h1>{d.title}</h1>
     <p class="meta">By {SITE.author.name} · Published {d.pubDate.toISOString().slice(0, 10)}{d.updatedDate && ` · Updated ${d.updatedDate.toISOString().slice(0, 10)}`}</p>
     {anyAffiliateEnabled() && <p class="notice">Some links on this site are affiliate links. See the <a href="/affiliate-disclosure/">disclosure</a>.</p>}
+    {d.hero?.inPage && <figure class="hero"><img src={d.hero.src} alt={d.hero.alt} width={d.hero.width} height={d.hero.height} fetchpriority="high" /></figure>}
     <TestedBox tested={d.tested} />
     <Content />
     <ProductCta ids={d.products} context={`These match this guide's topic.`} />
