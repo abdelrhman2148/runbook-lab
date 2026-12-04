@@ -42,3 +42,15 @@ button{background:var(--accent);color:#fff;border:0;cursor:pointer}
 .cta-more{margin:.6rem 0;padding-left:1.1rem;font-size:.93rem}
 .hero-cta{margin:1.2rem 0}
 textarea{width:100%;font-family:ui-monospace,monospace;font-size:.85rem;display:block}
+
+.signup h2{font-size:1.15rem;margin:.2rem 0 .4rem}
+.signup .ml-embedded{margin:.8rem 0}
+.signup-compact{margin:1.5rem 0}
+
+.signup h2{font-size:1.15rem;margin:.2rem 0 .4rem}
+.signup-compact{margin:1.5rem 0}
+.signup-form input[type=email]{width:100%;max-width:26rem;display:block}
+.signup-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.signup-consent{display:flex;gap:.6rem;align-items:flex-start;margin:.8rem 0}
+.signup-consent input{margin-top:.3rem;flex:none}
+.signup-consent label{display:block;margin:0;font-weight:400;font-size:.93rem}

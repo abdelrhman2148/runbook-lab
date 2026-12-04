@@ -4,6 +4,7 @@ import { SITE } from '../config/site';
 import { getPosts } from '../lib/posts';
 import { byId } from '../data/products';
 import KitList from '../components/KitList.astro';
+import SignupForm from '../components/SignupForm.astro';
 const free = byId('secure-defaults-free');
 const posts = await getPosts();
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: Astro.site!.href, description: SITE.description },
@@ -17,6 +18,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.n
     <h3>Free: <a href={free.url} target="_blank" rel="noopener">{free.name}</a> <span class="meta">{free.price}</span></h3>
     <p>{free.summary} Tested offline; not deployed to a real cloud. My own product. <a href={free.url} target="_blank" rel="noopener">Get the free pack on Polar</a>.</p>
   </div>
+  <SignupForm />
   <h2 id="kits">Get the templates</h2>
   <p>Paid DevOps kits I sell on Polar, plus the free pack above. Each page says what I tested and what I did not.</p>
   <KitList compact={true} excludeFree={true} />

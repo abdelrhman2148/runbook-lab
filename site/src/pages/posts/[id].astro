@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import TestedBox from '../../components/TestedBox.astro';
 import ProductCta from '../../components/ProductCta.astro';
+import SignupForm from '../../components/SignupForm.astro';
 import { SITE } from '../../config/site';
 import { anyAffiliateEnabled, AFFILIATES } from '../../config/affiliates';
 import { getPosts } from '../../lib/posts';
@@ -41,6 +42,7 @@ const ld = [
     <TestedBox tested={d.tested} />
     <Content />
     <ProductCta ids={d.products} context={`These match this guide's topic.`} />
+    <SignupForm compact={true} />
     {promo.length > 0 && (
       <section class="card"><h3>Where to run this</h3>
         <p class="meta">Affiliate links: I may earn a commission at no cost to you. <a href="/affiliate-disclosure/">Details</a>.</p>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import KitList from '../components/KitList.astro';
+import SignupForm from '../components/SignupForm.astro';
 import { polarKits } from '../data/products';
 import { SITE } from '../config/site';
 const kits = polarKits();
@@ -12,6 +13,8 @@ const ld = {
 <Base title="Get the templates" description="DevOps template kits I sell: a free secure-defaults pack, GitHub Actions CI/CD workflows, Terraform AWS and Azure modules, an Azure landing zone in Bicep, and a bundle of the three paid kits." ld={ld}>
   <h1>Get the templates</h1>
   <p class="notice">These are <strong>my own products</strong>, not affiliate links. Checkout is on Polar. Each kit says what I tested and what I did not. There are no reviews or sales figures here because I have none to show.</p>
+
+  <SignupForm />
 
   <KitList />
 

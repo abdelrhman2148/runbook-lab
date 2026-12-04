@@ -5,15 +5,18 @@ import { anyAffiliateEnabled } from '../config/affiliates';
 ---
 <Base title="Privacy policy" description={`What ${SITE.name} does and does not collect when you visit.`}>
   <h1>Privacy policy</h1>
-  <p class="meta">Last updated: 2026-12-03</p>
+  <p class="meta">Last updated: 2026-12-04</p>
   <h2>What I collect</h2>
   <ul>
-    <li><strong>Nothing about you directly.</strong> This site has no accounts, no forms, no comments and no cookies of its own.</li>
+    <li><strong>No accounts or comments on this site.</strong> The in-browser tools do not send the text you type anywhere.</li>
+    <li><strong>Email signup.</strong> If you use the form for the free DevOps pack, I collect the email address you enter and the fact that you ticked the consent box. The form on this site sends the address to a small function that passes it to Brevo, which runs the mailing list and sends the emails for me. I use the address to send the confirmation email, the pack link and the short follow-up emails you signed up for. Every email has an unsubscribe link. Signing up is optional; you can still download the pack on Polar without joining the list. Brevo may record whether you opened or clicked an email.</li>
     <li><strong>Tools run in your browser.</strong> Text you type into the subnet calculator or the cron checker never leaves your device.</li>
     {SITE.analyticsScriptUrl
       ? <li><strong>Analytics:</strong> a privacy-friendly analytics script is loaded from {SITE.analyticsScriptUrl}. Update this paragraph with what it records.</li>
       : <li><strong>No analytics scripts</strong> are loaded.</li>}
   </ul>
+  <h2>The email list</h2>
+  <p>Brevo is the processor for the list. Their <a href="https://www.brevo.com/legal/privacypolicy/" target="_blank" rel="noopener">privacy policy</a> applies to how they store the data. I do not sell the list. Signups use a confirmation email (double opt-in), so an address is not added to the list until you click the link in it. To be removed, use the unsubscribe link in any email, or write to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> and I will delete your address.</p>
   <h2>Hosting logs</h2>
   <p>The company that hosts this site may keep standard server logs (IP address, requested page, time, browser). I do not control or use those logs for tracking individuals.</p>
   <h2>Search</h2>
@@ -23,9 +26,9 @@ import { anyAffiliateEnabled } from '../config/affiliates';
     ? 'Affiliate links go to partner sites (see the affiliate disclosure). When you click one, that partner and its tracking network may set cookies to credit the referral, under their own privacy policies.'
     : 'Links to other sites follow those sites\' own privacy policies. If I add affiliate links, partners may set cookies when you click them, and I will say so here.'}</p>
   <h2>Links to my products</h2>
-  <p>Links to Polar and Apify leave this site. Those companies handle your purchase or sign-up under their own privacy policies and may set cookies; I receive only what they report to me as the seller or Actor owner.</p>
+  <p>Links to Polar, Gumroad and Apify leave this site. Those companies handle your purchase or sign-up under their own privacy policies and may set cookies; I receive only what they report to me as the seller or Actor owner.</p>
   <h2>Your rights</h2>
-  <p>Because I do not hold personal data about visitors, there is usually nothing to access or delete. If you emailed me, I keep that email only to answer you. Contact: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+  <p>If you signed up to the email list, you can unsubscribe at any time or email me to ask for a copy or deletion of the address I hold. If you only visited the site and did not sign up or email me, I do not hold personal data about that visit. If you emailed me, I keep that email only to answer you. Contact: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
   <h2>Changes</h2>
   <p>If this changes, I will update this page and the date above.</p>
 </Base>

@@ -1,0 +1,27 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const heading = compact
+  ? 'Get the free DevOps pack by email'
+  : 'Get the free DevOps secure-defaults pack by email';
+const fid = compact ? 'signup-c' : 'signup';
+---
+<aside class:list={['cta', 'signup', compact && 'signup-compact']} id={compact ? 'email-signup-compact' : 'email-signup'} aria-label="Email signup for the free pack">
+  <p class="cta-label">Free pack by email</p>
+  <h2>{heading}</h2>
+  <p>
+    Leave your email and I will send the download link for the free pack, plus a couple of short follow-ups about the work in it.
+    You can also <a href="https://buy.polar.sh/polar_cl_v9cd84IMkMjmRdBcn9r6KbVZfihNI0vhrcMof0phqFG" target="_blank" rel="noopener">grab the pack on Polar</a> without joining the list.
+  </p>
+  <form method="post" action="/api/subscribe" class="signup-form">
+    <label for={`${fid}-email`}>Email address</label>
+    <input type="email" id={`${fid}-email`} name="email" required autocomplete="email" maxlength="254" placeholder="you@example.com" />
+    <p class="signup-hp" aria-hidden="true"><label for={`${fid}-site`}>Leave this field empty</label><input type="text" id={`${fid}-site`} name="website" tabindex="-1" autocomplete="off" /></p>
+    <p class="signup-consent">
+      <input type="checkbox" id={`${fid}-consent`} name="consent" value="yes" required />
+      <label for={`${fid}-consent`}>I agree to receive emails from Runbook Lab about the free pack, later guides, and the author's own kits. I can unsubscribe at any time. See the <a href="/privacy/">privacy policy</a>.</label>
+    </p>
+    <p><button type="submit">Send me the free pack</button></p>
+  </form>
+  <p class="small">After you submit, I email you a link to confirm your address. Nothing else is sent until you click it.</p>
+</aside>
