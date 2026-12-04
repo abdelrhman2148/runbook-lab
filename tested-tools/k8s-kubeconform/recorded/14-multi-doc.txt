@@ -1,0 +1,4 @@
+$ kubeconform -strict -summary multi.yaml
+multi.yaml - ConfigMap web is invalid: problem validating schema. Check JSON formatting: jsonschema validation failed with 'https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/configmap-v1.json#' - at '/data/mode': got number, want null or string
+Summary: 2 resources found in 1 file - Valid: 1, Invalid: 1, Errors: 0, Skipped: 0
+[exit 1]

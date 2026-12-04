@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">What kubeconform does with each manifest</title>
+  <desc id="d">A manifest's kind and apiVersion are looked up in the schema locations. If a schema is found, the resource is validated: unknown fields only fail with the strict flag. If no schema is found, kubeconform errors with exit code 1, unless ignore-missing-schemas is set, in which case the resource is skipped and the exit code stays 0.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect x="1" y="1" width="898" height="468" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <g font-size="16" fill="#0f172a" text-anchor="middle">
+    <rect x="300" y="24" width="300" height="52" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="450" y="46">Manifest document</text><text x="450" y="66" font-size="14" fill="#475569">reads kind + apiVersion</text>
+
+    <rect x="260" y="112" width="380" height="60" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="450" y="136">Look for a JSON schema</text><text x="450" y="157" font-size="14" fill="#475569">each -schema-location, in order (default: yannh repo)</text>
+
+    <polygon points="450,198 540,238 450,278 360,238" fill="#e0f2fe" stroke="#0369a1"/>
+    <text x="450" y="243">Schema found?</text>
+
+    <!-- found branch -->
+    <rect x="60" y="214" width="220" height="50" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="170" y="236">Validate fields</text><text x="170" y="254" font-size="14" fill="#475569">types, required keys</text>
+    <rect x="60" y="316" width="220" height="62" rx="8" fill="#fef3c7" stroke="#b45309"/>
+    <text x="170" y="340">Unknown field?</text><text x="170" y="360" font-size="14" fill="#78350f">ignored, unless -strict</text>
+    <rect x="30" y="406" width="130" height="40" rx="8" fill="#dcfce7" stroke="#15803d"/>
+    <text x="95" y="431">Valid, exit 0</text>
+    <rect x="180" y="406" width="140" height="40" rx="8" fill="#fee2e2" stroke="#b91c1c"/>
+    <text x="250" y="431">Invalid, exit 1</text>
+
+    <!-- not found branch -->
+    <polygon points="720,198 830,238 720,278 610,238" fill="#e0f2fe" stroke="#0369a1"/>
+    <text x="720" y="234" font-size="15">-ignore-</text><text x="720" y="252" font-size="15">missing-schemas?</text>
+    <rect x="610" y="332" width="210" height="64" rx="8" fill="#fee2e2" stroke="#b91c1c"/>
+    <text x="715" y="356">Error, exit 1</text><text x="715" y="378" font-size="14" fill="#7f1d1d">could not find schema for X</text>
+    <rect x="610" y="410" width="262" height="44" rx="8" fill="#fef3c7" stroke="#b45309"/>
+    <text x="740" y="437" font-size="15">Skipped, exit 0: silent pass</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M450 76V112"/><path d="M450 172V198"/>
+    <path d="M360 238H280"/><path d="M170 264V316"/><path d="M130 378V406" /><path d="M215 378V406"/>
+    <path d="M540 238H610"/><path d="M715 278V332"/>
+  </g>
+  <g font-size="14" fill="#334155">
+    <text x="318" y="228">yes</text><text x="560" y="228">no</text>
+    <text x="728" y="306">no</text><text x="838" y="228">yes</text>
+  </g>
+  <path d="M830 238H856V410" stroke="#475569" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+</svg>

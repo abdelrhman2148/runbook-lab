@@ -1,0 +1,20 @@
+$ kubeconform -strict -output json multi.yaml
+{
+  "resources": [
+    {
+      "filename": "multi.yaml",
+      "kind": "ConfigMap",
+      "name": "web",
+      "version": "v1",
+      "status": "statusInvalid",
+      "msg": "problem validating schema. Check JSON formatting: jsonschema validation failed with 'https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/configmap-v1.json#' - at '/data/mode': got number, want null or string",
+      "validationErrors": [
+        {
+          "path": "/data/mode",
+          "msg": "got number, want null or string"
+        }
+      ]
+    }
+  ]
+}
+[exit 1]

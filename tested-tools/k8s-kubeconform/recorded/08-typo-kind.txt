@@ -1,0 +1,4 @@
+$ kubeconform -summary typo-kind.yaml
+typo-kind.yaml - Deploymnet web failed validation: could not find schema for Deploymnet
+Summary: 1 resource found in 1 file - Valid: 0, Invalid: 0, Errors: 1, Skipped: 0
+[exit 1]

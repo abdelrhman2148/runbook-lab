@@ -1,0 +1,3 @@
+$ kubeconform -summary -kubernetes-version 1.24.0 removed-api.yaml
+Summary: 1 resource found in 1 file - Valid: 1, Invalid: 0, Errors: 0, Skipped: 0
+[exit 0]

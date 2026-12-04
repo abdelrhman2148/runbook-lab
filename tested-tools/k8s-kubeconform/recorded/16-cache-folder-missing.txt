@@ -1,0 +1,3 @@
+$ kubeconform -strict -cache ../work/cache -summary ok-deployment.yaml
+failed opening cache folder ../work/cache: stat ../work/cache: no such file or directory
+[exit 1]
