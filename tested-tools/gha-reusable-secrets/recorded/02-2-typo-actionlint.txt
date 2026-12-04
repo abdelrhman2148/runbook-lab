@@ -1,0 +1,10 @@
+$ actionlint -no-color
+.github/workflows/release.yml:10:11: secret "DEPLOY_TOKEN" is required by "./.github/workflows/deploy.yml" reusable workflow [workflow-call]
+   |
+10 |     uses: ./.github/workflows/deploy.yml
+   |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.github/workflows/release.yml:14:7: secret "DEPLOY_TOKN" is not defined in "./.github/workflows/deploy.yml" reusable workflow. defined secret is "DEPLOY_TOKEN" [workflow-call]
+   |
+14 |       DEPLOY_TOKN: ${{ secrets.DEPLOY_TOKEN }}
+   |       ^~~~~~~~~~~~
+[exit 1]

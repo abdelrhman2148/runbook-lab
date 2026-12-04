@@ -1,0 +1,14 @@
+name: deploy (reusable)
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: ./scripts/deploy.sh

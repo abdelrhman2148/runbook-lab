@@ -1,0 +1,15 @@
+$ zizmor --offline --no-progress --quiet .
+help[self-repository]: use GitHub's dedicated self-repository syntax
+  --> ./.github/workflows/release.yml:13:11
+   |
+12 |   deploy:
+   |   ------ this job
+13 |     uses: ./.github/workflows/deploy.yml
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use '$/...' instead of './...'
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#self-repository
+
+2 findings (1 suppressed, 1 unsafe fixes): 0 informational, 1 low, 0 medium, 0 high
+[exit 12]

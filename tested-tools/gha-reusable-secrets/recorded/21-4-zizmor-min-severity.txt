@@ -1,0 +1,3 @@
+$ zizmor --offline --no-progress --quiet --min-severity=medium .
+No findings to report. Good job! (1 ignored, 1 suppressed)
+[exit 0]

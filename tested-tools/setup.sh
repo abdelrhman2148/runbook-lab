@@ -18,3 +18,5 @@ KC=0.8.0
 curl -sSfLo /tmp/kc.tgz "https://github.com/yannh/kubeconform/releases/download/v${KC}/kubeconform-linux-amd64.tar.gz"
 echo "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883  /tmp/kc.tgz" | sha256sum -c - && tar xzf /tmp/kc.tgz -C bin kubeconform && chmod +x bin/kubeconform
 ./bin/kubeconform -v
+# zizmor 1.33.1 for gha-reusable-secrets (PyPI wheel, free)
+./venv/bin/pip -q install zizmor==1.33.1 && ln -sf "$PWD/venv/bin/zizmor" bin/zizmor && ./bin/zizmor --version

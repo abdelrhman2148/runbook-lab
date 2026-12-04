@@ -1,0 +1,13 @@
+name: release
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/deploy.yml
+    environment: production
+    secrets:
+      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}

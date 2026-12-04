@@ -1,0 +1,35 @@
+$ zizmor --offline --no-progress --quiet .
+warning[overprovisioned-secrets]: excessively provisioned secrets
+  --> ./.github/workflows/deploy.yml:13:24
+   |
+13 |           ALL_SECRETS: ${{ toJSON(secrets) }}
+   |                        ^^^^^^^^^^^^^^^^^^^^^^ injects the entire secrets context into the runner
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#overprovisioned-secrets
+
+warning[secrets-inherit]: secrets unconditionally inherited by called workflow
+  --> ./.github/workflows/release.yml:10:11
+   |
+10 |     uses: ./.github/workflows/deploy.yml
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this reusable workflow
+11 |     secrets: inherit
+   |     ---------------- inherits all parent secrets
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#secrets-inherit
+
+help[self-repository]: use GitHub's dedicated self-repository syntax
+  --> ./.github/workflows/release.yml:10:11
+   |
+ 9 |   deploy:
+   |   ------ this job
+10 |     uses: ./.github/workflows/deploy.yml
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use '$/...' instead of './...'
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#self-repository
+
+4 findings (1 suppressed, 1 unsafe fixes): 0 informational, 1 low, 2 medium, 0 high
+[exit 13]

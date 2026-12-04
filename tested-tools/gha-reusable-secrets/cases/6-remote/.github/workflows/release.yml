@@ -1,0 +1,12 @@
+name: release
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  deploy:
+    uses: example-org/shared-workflows/.github/workflows/deploy.yml@0123456789abcdef0123456789abcdef01234567
+    with:
+      environment: production
