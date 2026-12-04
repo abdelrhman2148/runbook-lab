@@ -7,7 +7,7 @@ export interface Product {
   id: string;
   name: string;
   url: string;
-  seller: 'polar' | 'apify';
+  seller: 'polar' | 'apify' | 'gumroad';
   price: string; // human text, as shown on the listing
   free?: boolean;
   summary: string; // one honest sentence
@@ -80,7 +80,32 @@ export const PRODUCTS: Product[] = [
     topics: ['terraform', 'github-actions', 'bicep', 'azure', 'aws'],
   },
   {
+    id: 'aks-upgrade-readiness-pack',
+    name: 'AKS Upgrade Readiness Pack (3 Agent Skills)',
+    url: 'https://fikriwave7.gumroad.com/l/aks-upgrade-readiness-pack',
+    seller: 'gumroad',
+    price: '$16',
+    summary: 'Three offline agent skills for AKS and Kubernetes upgrades: removed APIs, workload identity wiring and node-drain blockers, with one run order.',
+    contents: ['Kubernetes Removed API Finder, AKS Workload Identity Manifest Checker and Kubernetes Drain Blocker Finder', 'GUIDE.md for the run order (APIs, then identity, then drain) and a CI example', 'Each skill has its own README, SKILL.md, references and synthetic examples'],
+    tested: 'The three bundled example suites, run from the unzipped pack: each dirty fixture exits 1 and each clean fixture exits 0.',
+    notTested: 'The scanners were not run against a live cluster. They read files only.',
+    topics: ['kubernetes', 'aks', 'upgrade', 'devops', 'sre', 'pdb'],
+  },
+  {
+    id: 'aks-upgrade-readiness-kit',
+    name: 'AKS Upgrade Readiness Kit: Scanners, CI Gate and Upgrade-Night Runbook',
+    url: 'https://fikriwave7.gumroad.com/l/tfikh',
+    seller: 'gumroad',
+    price: '$29',
+    summary: 'The three scanners plus a one-command runner, a GitHub Actions gate, an upgrade-night runbook and checklist, and 12 months of updates.',
+    contents: ['The three scanners and run-all.sh, which runs them in order and returns one exit code', 'A GitHub Actions workflow that fails pull requests that add an upgrade blocker', 'An upgrade-night runbook, a printable checklist, sample repos and 12 months of updates'],
+    tested: '32 offline checks covering the scanners, run-all.sh and the workflow scan step against broken and clean sample repos.',
+    notTested: 'The upgrade-night runbook commands were not run against a real AKS cluster. Check them against your CLI version first.',
+    topics: ['kubernetes', 'aks', 'upgrade', 'devops', 'sre', 'github-actions', 'pdb'],
+  },
+  {
     id: 'apify-domain-security-audit',
+
     name: 'Domain Security Audit (Apify Actor)',
     url: 'https://apify.com/brimful_cyperus/domain-security-audit',
     seller: 'apify',
@@ -100,8 +125,10 @@ export const byId = (id: string): Product => {
 };
 export const productsFor = (ids: string[]): Product[] => ids.map(byId);
 export const polarKits = (): Product[] => PRODUCTS.filter((p) => p.seller === 'polar');
+export const gumroadKits = (): Product[] => PRODUCTS.filter((p) => p.seller === 'gumroad');
 export const checkoutHint = (p: Product): string => {
   if (p.free) return 'a free sample of the paid kits';
   if (p.seller === 'apify') return 'runs on Apify';
+  if (p.seller === 'gumroad') return 'one-time purchase on Gumroad';
   return 'one-time purchase on Polar';
 };
