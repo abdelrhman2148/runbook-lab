@@ -3,7 +3,7 @@ title: "kubeconform in CI: typos that pass, and 'could not find schema'"
 description: "kubeconform exits 0 on a misspelled field unless you pass -strict, and -ignore-missing-schemas hides a misspelled kind. Both tested, plus CRD schemas and a CI job."
 pubDate: 2026-12-05
 tags: [kubernetes, kubeconform, ci, validation]
-draft: true
+draft: false
 hero:
   src: /media/kubeconform-typo-passes/cover.png
   alt: "Terminal card: kubeconform exits 0 on a Deployment with a misspelled field, and exits 1 with -strict"
@@ -13,7 +13,7 @@ products: []
 ctaNone: "No Kubernetes product in the kit list; the CI job here is a standalone workflow."
 affiliates: []
 tested:
-  date: 2026-12-04
+  date: 2026-12-05
   environment: "Linux x86_64 sandbox, no cluster, no kubectl; schemas fetched over HTTPS from GitHub"
   versions: ["kubeconform v0.8.0", "actionlint 1.7.12", "Kubernetes schemas: master and 1.24.0, 1.25.0, 1.31.0"]
   evidence: kubeconform-manifests
@@ -68,7 +68,7 @@ Summary: 1 resource found in 1 file - Valid: 1, Invalid: 0, Errors: 0, Skipped: 
 [exit 0]
 ```
 
-Valid, and nobody asked for one replica. Whether the API server complains about an unknown field depends on how the manifest gets applied, and I didn't test that. What I can say is that CI went green. The default schemas allow properties they don't list. Add `-strict` and kubeconform switches to the strict variant of the schemas:
+Valid. The manifest no longer sets `replicas` at all, and CI went green. Whether the API server complains about an unknown field depends on how the manifest gets applied, and I didn't test that. The default schemas allow properties they don't list. Add `-strict` and kubeconform switches to the strict variant of the schemas:
 
 ```text
 $ kubeconform -strict -summary typo-field.yaml
@@ -85,7 +85,7 @@ Note the URL changed from `master-standalone` to `master-standalone-strict`. Tha
   <figcaption>The same file, with and without <code>-strict</code>. The commands run for real on the test machine; the typing is animated.</figcaption>
 </figure>
 
-My default is `-strict` in CI. If it's noisy on an existing repo, read the findings before you drop the flag.
+My default is `-strict` in CI. If it's noisy on an existing repo, read the findings before you drop the flag. Bicep has a similar habit of exiting 0 with warnings, which I tested in the [Bicep optional parameters guide](/posts/bicep-optional-parameters-null-safe-conditional-resources/).
 
 ## "could not find schema for Certificate"
 
@@ -219,7 +219,7 @@ I ran the file through actionlint (it printed nothing and exited `0`), and ran t
 
 Two details in there are not decoration:
 
-- The `mkdir -p` is needed. Pointing `-cache` at a folder that doesn't exist fails, it doesn't create it: `failed opening cache folder ../work/cache: stat ../work/cache: no such file or directory`.
+- The `mkdir -p` is needed. Pointing `-cache` at a folder that doesn't exist fails instead of creating it: `failed opening cache folder ../work/cache: stat ../work/cache: no such file or directory`.
 - The cache is worth having. With the network cut off (I pointed `HTTPS_PROXY` at a dead port), a warm cache still passed. A cold run failed with `failed downloading schema ... giving up after 3 attempt(s)`. Without a cache, a GitHub hiccup fails your PR check.
 
 ## What it still can't tell you

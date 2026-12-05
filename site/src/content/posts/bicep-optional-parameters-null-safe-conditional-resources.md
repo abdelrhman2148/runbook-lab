@@ -113,7 +113,7 @@ BCP318 deserves more attention than its yellow label suggests. It's the compiler
 
 ## Gotcha: warnings don't fail your pipeline
 
-If CI only checks the exit code, that broken file passes. I tried two ways to tighten it.
+If CI only checks the exit code, that broken file passes. Kubernetes manifests have a similar trap: [kubeconform exits 0 on a misspelled field](/posts/kubeconform-could-not-find-schema-strict-crds-ci/) unless you pass `-strict`. Back to Bicep: I tried two ways to tighten it.
 
 The first is to raise a linter rule to `error` in `bicepconfig.json`:
 

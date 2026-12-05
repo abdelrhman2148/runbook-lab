@@ -15,7 +15,7 @@ id,query_idea,angle,tooling_needed,testable_on_box_today,affiliate_fit,priority,
 14,github actions cron schedule not running delayed 60 days,why schedules stop,actionlint + docs,partly,none,medium,queued,pairs with cron tool,gha-cicd-pack
 15,github actions matrix include exclude expression gotchas,static validation,actionlint,yes (static only),none,low,queued,,gha-cicd-pack
 16,helm template lint values schema json values.schema.json,schema-validate values,helm,needs helm install (no root needed),none,medium,queued,,ctaNone (no Helm product)
-17,kubeconform validate kubernetes manifests CRDs offline,CI manifest validation,kubeconform + kubectl client dry-run,yes after install,none,medium,queued,,ctaNone (no Kubernetes product)
+17,kubeconform validate kubernetes manifests CRDs offline,CI manifest validation,kubeconform + kubectl client dry-run,yes after install,none,medium,published,2026-12-05,ctaNone (no Kubernetes product)
 18,kustomize overlays patches common mistakes,build + diff outputs,kustomize,yes after install,none,low,queued,,ctaNone
 19,dockerfile multi stage hadolint common warnings,static lint + image size,hadolint (needs docker for size),lint yes; build needs docker (not installed on box),none,low,blocked-docker,,secure-defaults-free
 20,docker compose healthcheck depends_on condition service_healthy,runtime behaviour,docker,NO (no docker on box),digitalocean (Droplet),high-if-docker,blocked-docker,needs docker or owner's DO account,ctaNone
