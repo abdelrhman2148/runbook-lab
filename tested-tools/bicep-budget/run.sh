@@ -88,3 +88,39 @@ except AssertionError as e:
 PY
 { python3 work/check_count.py work/main.snapshot.json; echo "exit code: $?"; python3 work/check_count.py work/seven.snapshot.json; echo "exit code: $?"; } > $R/42-count-check.txt 2>&1
 sed -i "s#work/#snapshot-#" $R/42-count-check.txt
+
+# 8. the fix for the silent cases: constrained parameters. Same bad values, passed through a .bicepparam file
+(cd fix && bicep build-params bad.bicepparam --stdout > /dev/null 2> ../$R/60-fix-bad-params.txt; echo "exit code: $?" >> ../$R/60-fix-bad-params.txt)
+(cd fix && bicep build-params good.bicepparam --stdout > /dev/null 2> ../$R/61-fix-good-params.txt; echo "exit code: $?" >> ../$R/61-fix-good-params.txt)
+sed -i "s#.*/fix/#fix/#" $R/60-fix-bad-params.txt
+# @maxLength(4) on the thresholds array: four actual plus the forecast is the documented maximum of five
+sed "s/^param actualThresholds array = \[/@maxLength(4)\nparam actualThresholds array = [/" ok/main.bicep > work/seven.bicep
+(cd work && bicep build-params seven.bicepparam --stdout > /dev/null 2> ../$R/62-maxlength-seven.txt; echo "exit code: $?" >> ../$R/62-maxlength-seven.txt)
+cp work/seven.bicep work/main-maxlength.bicep
+sed "s#'./seven.bicep'#'./main-maxlength.bicep'#" ok/main.bicepparam > work/main-maxlength.bicepparam
+(cd work && bicep build-params main-maxlength.bicepparam --stdout > /dev/null 2> ../$R/63-maxlength-main.txt; echo "exit code: $?" >> ../$R/63-maxlength-main.txt)
+sed -i "s#.*/work/#work/#" $R/62-maxlength-seven.txt
+
+# 9. a transcript of the commands exactly as the post shows them, run in a scratch copy
+rm -rf work/t; mkdir -p work/t
+cp ok/main.bicep ok/main.bicepparam broken/literal-typos.bicep broken/bad-enums.bicep broken/rules-not-checked.bicep work/t/
+cp fix/main.bicep work/t/fixed.bicep; sed "s#'./main.bicep'#'./fixed.bicep'#" fix/bad.bicepparam > work/t/fixed-bad.bicepparam
+(
+  cd work/t
+  t() { echo "\$ $*"; eval "$@" 2>&1; echo "[exit $?]"; }
+  t bicep build main.bicep
+  t bicep lint main.bicep
+  t bicep build-params main.bicepparam --stdout '>' /dev/null
+  t bicep snapshot main.bicepparam --subscription-id $SUB --location westeurope
+  t bicep build literal-typos.bicep
+  t bicep build bad-enums.bicep
+  t bicep lint bad-enums.bicep
+  t bicep build rules-not-checked.bicep
+  t bicep build-params fixed-bad.bicepparam --stdout '>' /dev/null
+) > $R/50-transcript.txt
+sed -i "s#^.*/work/t/##" $R/50-transcript.txt
+
+# 10. the startDate check from the post: first of the month, on the .bicepparam value
+date_check() { python3 -c "import re,sys; v=re.search(r\"param startDate = '([^']*)'\", open(sys.argv[1]).read()).group(1); ok=re.fullmatch(r'\d{4}-\d{2}-01', v); print(sys.argv[1].split('/')[-1], v, 'OK' if ok else 'FAIL: not the first of a month'); sys.exit(0 if ok else 1)" "$1"; echo "exit code: $?"; }
+sed "s/2027-01-01/2027-01-15/" ok/main.bicepparam > work/mid-month.bicepparam
+{ date_check ok/main.bicepparam; date_check work/mid-month.bicepparam; } > $R/70-startdate-check.txt 2>&1

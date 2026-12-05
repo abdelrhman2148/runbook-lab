@@ -1,0 +1,23 @@
+$ bicep build main.bicep
+[exit 0]
+$ bicep lint main.bicep
+[exit 0]
+$ bicep build-params main.bicepparam --stdout > /dev/null
+[exit 0]
+$ bicep snapshot main.bicepparam --subscription-id 00000000-0000-0000-0000-000000000000 --location westeurope
+[exit 0]
+$ bicep build literal-typos.bicep
+literal-typos.bicep(15,7) : Warning BCP035: The specified "object" declaration is missing the following required properties: "threshold". If this is a resource type definition inaccuracy, report it using https://aka.ms/bicep-type-issues. [https://aka.ms/bicep/core-diagnostics#BCP035]
+literal-typos.bicep(18,9) : Warning BCP089: The property "thresholdd" is not allowed on objects of type "Notification". Did you mean "threshold"? [https://aka.ms/bicep/core-diagnostics#BCP089]
+[exit 0]
+$ bicep build bad-enums.bicep
+[exit 0]
+$ bicep lint bad-enums.bicep
+[exit 0]
+$ bicep build rules-not-checked.bicep
+[exit 0]
+$ bicep build-params fixed-bad.bicepparam --stdout > /dev/null
+fixed-bad.bicepparam(3,19) : Error BCP033: Expected a value of type "'Annually' | 'Monthly' | 'Quarterly'" but the provided value is of type "'Weekly'". [https://aka.ms/bicep/core-diagnostics#BCP033]
+fixed-bad.bicepparam(4,18) : Error BCP033: Expected a value of type "'EqualTo' | 'GreaterThan' | 'GreaterThanOrEqualTo'" but the provided value is of type "'Greater'". [https://aka.ms/bicep/core-diagnostics#BCP033]
+fixed-bad.bicepparam(5,19) : Error BCP327: The provided value (which will always be greater than or equal to 5000) is too large to assign to a target for which the maximum allowable value is 1000. [https://aka.ms/bicep/core-diagnostics#BCP327]
+[exit 1]

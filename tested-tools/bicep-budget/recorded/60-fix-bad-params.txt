@@ -1,0 +1,4 @@
+fix/bad.bicepparam(3,19) : Error BCP033: Expected a value of type "'Annually' | 'Monthly' | 'Quarterly'" but the provided value is of type "'Weekly'". [https://aka.ms/bicep/core-diagnostics#BCP033]
+fix/bad.bicepparam(4,18) : Error BCP033: Expected a value of type "'EqualTo' | 'GreaterThan' | 'GreaterThanOrEqualTo'" but the provided value is of type "'Greater'". [https://aka.ms/bicep/core-diagnostics#BCP033]
+fix/bad.bicepparam(5,19) : Error BCP327: The provided value (which will always be greater than or equal to 5000) is too large to assign to a target for which the maximum allowable value is 1000. [https://aka.ms/bicep/core-diagnostics#BCP327]
+exit code: 1
