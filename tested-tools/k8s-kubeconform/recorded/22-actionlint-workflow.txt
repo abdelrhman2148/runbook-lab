@@ -1,0 +1,2 @@
+$ actionlint ci/validate-manifests.yml
+[exit 0]

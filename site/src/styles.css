@@ -54,3 +54,9 @@ textarea{width:100%;font-family:ui-monospace,monospace;font-size:.85rem;display:
 .signup-consent{display:flex;gap:.6rem;align-items:flex-start;margin:.8rem 0}
 .signup-consent input{margin-top:.3rem;flex:none}
 .signup-consent label{display:block;margin:0;font-weight:400;font-size:.93rem}
+/* Post media: markdown images, <figure>, <video>. Everything is self-hosted (CSP: default-src 'self'). */
+article img,article video{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+article figure{margin:1.4rem 0}
+article figure.hero{margin:1rem 0 1.4rem}
+article figcaption{color:var(--muted);font-size:.88rem;margin-top:.5rem;line-height:1.5}
+article video{background:var(--code)}

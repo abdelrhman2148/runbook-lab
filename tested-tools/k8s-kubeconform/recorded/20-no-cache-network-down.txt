@@ -1,0 +1,4 @@
+$ kubeconform -strict -summary ok-deployment.yaml
+ok-deployment.yaml - Deployment web failed validation: failed downloading schema at https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json: Get "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json": GET https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json giving up after 3 attempt(s): Get "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json": proxyconnect tcp: dial tcp 127.0.0.1:9: connect: connection refused
+Summary: 1 resource found in 1 file - Valid: 0, Invalid: 0, Errors: 1, Skipped: 0
+[exit 1]

@@ -11,6 +11,8 @@ const posts = defineCollection({
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).min(1),
     draft: z.boolean().default(false),
+    // Optional hero/social image: a file under public/media/<slug>/. Used as the og:image / social card and for cross-post covers. Shown above the post only if inPage is true (default false so the answer stays on the first screen).
+    hero: z.object({ src: z.string().startsWith('/media/'), alt: z.string().min(10), width: z.number(), height: z.number(), inPage: z.boolean().default(false) }).optional(),
     // ids from src/data/products.ts: the author's own products matched to the topic (first = main match).
     products: z.array(z.string()).default([]),
     // Set (with a reason) ONLY when no product honestly fits this post.

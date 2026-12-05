@@ -13,3 +13,8 @@ python3 -m venv venv && ./venv/bin/pip -q install shellcheck-py dnspython pyspf 
 # Terraform 1.8.5, only for the "older Terraform" check in tf-cross-var-validation (needs to predate 1.9)
 mkdir -p bin185; curl -sSLo /tmp/tf185.zip "https://releases.hashicorp.com/terraform/1.8.5/terraform_1.8.5_linux_amd64.zip"
 python3 -c "import zipfile;zipfile.ZipFile('/tmp/tf185.zip').extractall('bin185')"; chmod +x bin185/terraform
+# kubeconform 0.8.0 for k8s-kubeconform (checksum pinned, same as the CI workflow in the post)
+KC=0.8.0
+curl -sSfLo /tmp/kc.tgz "https://github.com/yannh/kubeconform/releases/download/v${KC}/kubeconform-linux-amd64.tar.gz"
+echo "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883  /tmp/kc.tgz" | sha256sum -c - && tar xzf /tmp/kc.tgz -C bin kubeconform && chmod +x bin/kubeconform
+./bin/kubeconform -v

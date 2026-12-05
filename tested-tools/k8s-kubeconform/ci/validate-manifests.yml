@@ -1,0 +1,33 @@
+name: validate-manifests
+on:
+  pull_request:
+    paths: ["k8s/**"]
+permissions:
+  contents: read
+env:
+  KUBECONFORM_VERSION: v0.8.0
+  KUBECONFORM_SHA256: 9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883
+  K8S_VERSION: 1.31.0
+jobs:
+  kubeconform:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install kubeconform
+        run: |
+          curl -sSfLo kc.tgz "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz"
+          echo "${KUBECONFORM_SHA256}  kc.tgz" | sha256sum -c -
+          tar xzf kc.tgz kubeconform
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .schema-cache
+          key: kubeconform-schemas-${{ env.K8S_VERSION }}
+      - name: Validate
+        run: |
+          mkdir -p .schema-cache
+          ./kubeconform -strict -summary \
+            -kubernetes-version "${K8S_VERSION}" \
+            -cache .schema-cache \
+            -schema-location default \
+            -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+            k8s/
