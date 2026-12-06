@@ -1,0 +1,6 @@
+$ actionlint -no-color
+.github/workflows/release.yml:15:24: context "env" is not allowed here. available contexts are "github", "inputs", "matrix", "needs", "strategy", "vars". see https://docs.github.com/en/actions/learn-github-actions/contexts#context-availability for more details [expression]
+   |
+15 |       environment: ${{ env.TARGET }}
+   |                        ^~~~~~~~~~
+[exit 1]

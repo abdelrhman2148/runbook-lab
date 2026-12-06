@@ -1,0 +1,23 @@
+$ zizmor --offline --no-progress --quiet --min-severity=medium .
+warning[overprovisioned-secrets]: excessively provisioned secrets
+  --> ./.github/workflows/deploy.yml:13:24
+   |
+13 |           ALL_SECRETS: ${{ toJSON(secrets) }}
+   |                        ^^^^^^^^^^^^^^^^^^^^^^ injects the entire secrets context into the runner
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#overprovisioned-secrets
+
+warning[secrets-inherit]: secrets unconditionally inherited by called workflow
+  --> ./.github/workflows/release.yml:10:11
+   |
+10 |     uses: ./.github/workflows/deploy.yml
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this reusable workflow
+11 |     secrets: inherit
+   |     ---------------- inherits all parent secrets
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#secrets-inherit
+
+4 findings (1 ignored, 1 suppressed): 0 informational, 0 low, 2 medium, 0 high
+[exit 13]

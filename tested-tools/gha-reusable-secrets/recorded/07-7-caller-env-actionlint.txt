@@ -1,0 +1,6 @@
+$ actionlint -no-color
+.github/workflows/release.yml:11:5: when a reusable workflow is called with "uses", "environment" is not available. only following keys are allowed: "name", "uses", "with", "secrets", "needs", "if", and "permissions" in job "deploy" [syntax-check]
+   |
+11 |     environment: production
+   |     ^~~~~~~~~~~~
+[exit 1]

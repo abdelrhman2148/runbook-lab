@@ -1,0 +1,6 @@
+# actionlint 1.7.12 rejects the "$/" self-repository syntax, so keep "./" for now
+# and silence only that one audit, only for the caller file.
+rules:
+  self-repository:
+    ignore:
+      - release.yml

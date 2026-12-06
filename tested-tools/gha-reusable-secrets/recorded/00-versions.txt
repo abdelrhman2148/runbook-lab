@@ -1,0 +1,4 @@
+1.7.12
+zizmor 1.33.1
+git version 2.47.3
+Linux x86_64

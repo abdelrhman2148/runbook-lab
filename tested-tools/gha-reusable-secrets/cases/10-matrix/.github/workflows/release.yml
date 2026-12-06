@@ -1,0 +1,19 @@
+name: release
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  deploy:
+    strategy:
+      matrix:
+        environment: [staging, production]
+    concurrency:
+      group: deploy-${{ matrix.environment }}
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: ${{ matrix.environment }}
+    secrets:
+      DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}

@@ -1,0 +1,6 @@
+$ actionlint -no-color
+.github/workflows/release.yml:10:11: reusable workflow call "$/.github/workflows/deploy.yml" at "uses" is not following the format "owner/repo/path/to/workflow.yml@ref" nor "./path/to/workflow.yml". see https://docs.github.com/en/actions/learn-github-actions/reusing-workflows for more details [workflow-call]
+   |
+10 |     uses: $/.github/workflows/deploy.yml
+   |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[exit 1]

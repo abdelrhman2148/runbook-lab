@@ -1,0 +1,6 @@
+$ actionlint -no-color
+.github/workflows/deploy.yml:17:30: property "slack_webhook" is not defined in object type {actions_runner_debug: string; actions_step_debug: string; deploy_token: string; github_token: string} [expression]
+   |
+17 |           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+   |                              ^~~~~~~~~~~~~~~~~~~~~
+[exit 1]

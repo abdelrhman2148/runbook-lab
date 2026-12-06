@@ -1,0 +1,2 @@
+$ actionlint -no-color
+[exit 0]
