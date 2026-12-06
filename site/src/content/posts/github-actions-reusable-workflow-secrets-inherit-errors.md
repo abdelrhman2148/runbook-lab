@@ -3,7 +3,7 @@ title: "Reusable workflow secrets: what actionlint and zizmor catch"
 description: "actionlint catches a missing or misspelled secret in a reusable workflow call, but only in some setups. Eleven caller and callee pairs tested with actionlint and zizmor."
 pubDate: 2026-12-06
 tags: [github-actions, ci, security]
-draft: true
+draft: false
 hero:
   src: /media/reusable-workflow-secrets/cover.png
   alt: "Terminal card: actionlint exits 1 when a reusable workflow declares a required secret the caller forgot, and exits 0 when the callee has no secrets block"
@@ -12,14 +12,14 @@ hero:
 products: [gha-cicd-pack]
 affiliates: []
 tested:
-  date: 2026-12-04
+  date: 2026-12-06
   environment: "Linux x86_64 sandbox, git 2.47.3, no GitHub account, no runners, no network needed"
   versions: ["actionlint 1.7.12", "zizmor 1.33.1"]
   evidence: github-actions-reusable-secrets
   notTested: "Running any of these workflows on GitHub, so the run-time behaviour (empty secrets, required: true failing a run, environment secrets, secrets: inherit across repositories) is quoted from GitHub's docs, not observed. Remote reusable workflows were only checked statically with a made-up repository name. Nested chains (A calls B calls C) were not tested."
 ---
 
-actionlint checks secrets across a reusable workflow call, but only when three things line up: the called workflow is a local `./` file, the caller passes secrets by name, and the called workflow lists its secrets under `on.workflow_call.secrets`. Then it reports a forgotten required secret, a misspelled secret name and a secret the callee uses without declaring it. All three exit `1`.
+actionlint checks secrets across a reusable workflow call, but only when three things line up: the called workflow is a local `./` file, the caller passes secrets by name, and the called workflow lists its secrets under `on.workflow_call.secrets`. Then it reports a forgotten required secret, a misspelled secret name and a secret the callee uses without declaring it. actionlint exits `1` on each of them.
 
 Break any one of those conditions and it exits `0`. A callee with no `secrets:` block gets no secret checks at all, `secrets: inherit` passes silently, and a workflow from another repository is never opened. zizmor fills a different gap: it warns about `secrets: inherit` and `toJSON(secrets)`, but it doesn't look for missing secrets. I built eleven small caller and callee pairs and ran both tools on each one.
 
@@ -78,7 +78,7 @@ $ actionlint -no-color
 [exit 0]
 ```
 
-That's by design. The actionlint docs explain that when `on.workflow_call` has no `secrets:` key, it assumes the workflow inherits secrets from its caller, because it can't know whether some caller uses `secrets: inherit`. So nothing is checked on either side.
+That's by design. The actionlint docs explain that when `on.workflow_call` has no `secrets:` key, it assumes the workflow inherits secrets from its caller, because it can't know whether some caller uses `secrets: inherit`. So nothing is checked on either side. An exit `0` that means "not checked" rather than "fine" is the same trap as kubeconform's `-ignore-missing-schemas` flag, which turns a missing schema into a silent skip (see the [kubeconform CI guide](/posts/kubeconform-could-not-find-schema-strict-crds-ci/)).
 
 What happens on GitHub is the part you'd want CI to catch. GitHub's [secrets docs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) say an expression that references a secret that isn't set returns an empty string. Your deploy script gets `DEPLOY_TOKEN=""` and the step decides what that means. I didn't run this on GitHub, so that's the documented behaviour, not something I watched happen.
 
@@ -89,7 +89,7 @@ What happens on GitHub is the part you'd want CI to catch. GitHub's [secrets doc
   <figcaption>The same caller mistake twice: exit 1 when the callee declares its secret, exit 0 when it doesn't. Commands run for real on the test machine; the typing is animated.</figcaption>
 </figure>
 
-The fix costs four lines. Declare every secret the callee reads under `on.workflow_call.secrets`, and actionlint starts checking every caller in the repo.
+The fix is three lines. Declare every secret the callee reads under `on.workflow_call.secrets`, and actionlint starts checking every caller in the repo.
 
 ## secrets: inherit is quiet in actionlint, not in zizmor
 
@@ -126,9 +126,9 @@ No findings to report. Good job!
 [exit 0]
 ```
 
-The repository doesn't exist and both tools are fine with it. The actionlint docs say its input and secret checks only work for local reusable workflows, the ones starting with `./`. If your shared workflows live in a central repo, a missing secret only shows up when the run starts on GitHub.
+The repository doesn't exist. Both tools are fine with it. The actionlint docs say its input and secret checks only work for local reusable workflows, the ones starting with `./`. If your shared workflows live in a central repo, a missing secret only shows up when the run starts on GitHub.
 
-## Two caller-side mistakes it does catch
+## Two caller-side mistakes actionlint catches
 
 The job that calls a reusable workflow can't set `environment:`. GitHub's docs say the environment belongs on the job inside the called workflow. actionlint knows:
 
@@ -158,7 +158,7 @@ help[self-repository]: use GitHub's dedicated self-repository syntax
 [exit 12]
 ```
 
-GitHub [announced the `$/` syntax](https://github.blog/changelog/2026-07-30-reference-same-repository-actions-with-self-repository-syntax/) on 30 July 2026. It resolves to your own repository at the commit that is running, and it works for reusable workflow calls. actionlint 1.7.12 came out on 30 March 2026, and it is still the latest release as I write this. I made the change zizmor asked for:
+GitHub [announced the `$/` syntax](https://github.blog/changelog/2026-07-30-reference-same-repository-actions-with-self-repository-syntax/) on 30 July 2026. It resolves to your own repository at the commit that is running, and it works for reusable workflow calls. actionlint 1.7.12 came out on 30 March 2026, and it was still the latest release on 6 December 2026. I made the change zizmor asked for:
 
 ```text
 .github/workflows/release.yml:10:11: reusable workflow call "$/.github/workflows/deploy.yml" at "uses" is not following the format "owner/repo/path/to/workflow.yml@ref" nor "./path/to/workflow.yml". see https://docs.github.com/en/actions/learn-github-actions/reusing-workflows for more details [workflow-call]
