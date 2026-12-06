@@ -136,7 +136,7 @@ Hooks in `.git/hooks` aren't shared through the repository, so a teammate who cl
 
 ## What this doesn't replace
 
-actionlint reads the file. It can't know whether a secret exists, whether an action version is the one you want, or whether your deploy actually works. I treat it as a fast first filter and nothing more. If the same pipeline ships Kubernetes manifests, [kubeconform](/posts/kubeconform-could-not-find-schema-strict-crds-ci/) is the equivalent check for those, with two flags that can let broken YAML exit 0.
+actionlint reads the file. It can't know whether a secret exists, whether an action version is the one you want, or whether your deploy actually works. I treat it as a fast first filter and nothing more. Secrets passed to a reusable workflow are a partial exception: actionlint checks them when the called workflow is a local file that declares its secrets, and stays quiet otherwise. The [reusable workflow secrets guide](/posts/github-actions-reusable-workflow-secrets-inherit-errors/) has the eleven cases I tested. If the same pipeline ships Kubernetes manifests, [kubeconform](/posts/kubeconform-could-not-find-schema-strict-crds-ci/) is the equivalent check for those, with two flags that can let broken YAML exit 0.
 
 ## Reproduce it
 

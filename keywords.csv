@@ -11,7 +11,7 @@ id,query_idea,angle,tooling_needed,testable_on_box_today,affiliate_fit,priority,
 10,bicep bicepparam file using vs json parameters,.bicepparam how-to,bicep CLI,yes (compile only),none,medium,queued,,bicep-landing-zone-starter
 11,bicep decompile arm template to bicep limitations,what decompile gets wrong,bicep CLI,yes,none,medium,queued,,bicep-landing-zone-starter
 12,bicep linter rules bicepconfig.json fail ci,CI gating,bicep CLI,yes,none,medium,queued,extends launch post 3,bicep-landing-zone-starter;secure-defaults-free
-13,github actions workflow_call reusable workflow inputs secrets inherit,static validation with actionlint,actionlint,yes (static only),none,medium,queued,,gha-cicd-pack
+13,github actions workflow_call reusable workflow inputs secrets inherit,static validation with actionlint,actionlint,yes (static only),none,medium,published,"/posts/github-actions-reusable-workflow-secrets-inherit-errors/ (2026-12-06); actionlint 1.7.12 + zizmor 1.33.1 on 11 caller/callee pairs, static only, not run on GitHub",gha-cicd-pack
 14,github actions cron schedule not running delayed 60 days,why schedules stop,actionlint + docs,partly,none,medium,queued,pairs with cron tool,gha-cicd-pack
 15,github actions matrix include exclude expression gotchas,static validation,actionlint,yes (static only),none,low,queued,,gha-cicd-pack
 16,helm template lint values schema json values.schema.json,schema-validate values,helm,needs helm install (no root needed),none,medium,queued,,ctaNone (no Helm product)

@@ -215,7 +215,7 @@ jobs:
             k8s/
 ```
 
-I ran the file through actionlint (it printed nothing and exited `0`), and ran the Validate step locally on two good manifests: `2 resources found in 2 files - Valid: 2`. I did not run it on GitHub. If you want a second opinion on workflows in general, the [actionlint guide](/posts/github-actions-actionlint-pre-commit-script-injection/) covers that.
+I ran the file through actionlint (it printed nothing and exited `0`), and ran the Validate step locally on two good manifests: `2 resources found in 2 files - Valid: 2`. I did not run it on GitHub. If you want a second opinion on workflows in general, the [actionlint guide](/posts/github-actions-actionlint-pre-commit-script-injection/) covers that. This job needs no secrets. If you later move it into a reusable workflow that does, the [reusable workflow secrets guide](/posts/github-actions-reusable-workflow-secrets-inherit-errors/) shows which secret mistakes actionlint and zizmor miss.
 
 Two details in there are not decoration:
 
