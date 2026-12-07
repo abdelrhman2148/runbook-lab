@@ -1,0 +1,6 @@
+$ helm install r webapp --dry-run=client --set replicaCount=0
+Error: INSTALLATION FAILED: values don't meet the specifications of the schema(s) in the following chart(s):
+webapp:
+- at '/replicaCount': minimum: got 0, want 1
+
+[exit 1]

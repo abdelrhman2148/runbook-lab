@@ -1,0 +1,6 @@
+$ helm template r ../work/strict-nosub
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+cache:
+- at '': additional properties 'enabled', 'global' not allowed
+
+[exit 1]

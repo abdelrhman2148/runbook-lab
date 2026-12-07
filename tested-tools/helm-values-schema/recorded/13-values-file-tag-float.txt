@@ -1,0 +1,6 @@
+$ helm template r webapp -f ../tag-float.yaml
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+webapp:
+- at '/image/tag': got number, want string
+
+[exit 1]

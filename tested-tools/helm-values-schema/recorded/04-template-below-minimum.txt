@@ -1,0 +1,6 @@
+$ helm template r webapp --set replicaCount=0
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+webapp:
+- at '/replicaCount': minimum: got 0, want 1
+
+[exit 1]

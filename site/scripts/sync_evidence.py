@@ -19,6 +19,7 @@ SETS = {
   "dnssec-probe": ("dnssec-probe", ["run.sh", "probe.py", "test_classify.py", "recorded/*"]),
   "kubeconform-manifests": ("k8s-kubeconform", ["run.sh", "manifests/*.yaml", "ci/*.yml", "media/*", "recorded/*"]),
   "github-actions-reusable-secrets": ("gha-reusable-secrets", ["run.sh", "cases/*/.github/workflows/*.yml", "extras/zizmor.yml", "media/make-media.sh", "recorded/*"]),
+  "helm-values-schema": ("helm-values-schema", ["run.sh", "tag-float.yaml", "charts/*/Chart.yaml", "charts/*/values.yaml", "charts/*/values.schema.json", "charts/*/templates/*.yaml", "charts/*/charts/cache/Chart.yaml", "charts/*/charts/cache/values.yaml", "charts/*/charts/cache/values.schema.json", "charts/*/charts/cache/templates/*.yaml", "media/*", "recorded/*"]),
   "spf-limit": ("spf-limit", ["run.sh", "spfcount.py", "pyspf_eval.py", "zone-*.json", "recorded/*"]),
 }
 shutil.rmtree(OUT, ignore_errors=True)

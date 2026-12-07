@@ -1,0 +1,3 @@
+$ helm template r webapp | kubeconform -strict -summary -
+Summary: 2 resources found parsing stdin - Valid: 2, Invalid: 0, Errors: 0, Skipped: 0
+[exit 0]

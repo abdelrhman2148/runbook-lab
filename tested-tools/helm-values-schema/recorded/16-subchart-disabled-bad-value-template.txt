@@ -1,0 +1,23 @@
+$ helm template r webapp --set cache.enabled=false --set cache.maxMemoryMb=8
+---
+# Source: webapp/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: r-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: r-web
+  template:
+    metadata:
+      labels:
+        app: r-web
+    spec:
+      containers:
+        - name: web
+          image: "nginx:1.27"
+          ports:
+            - containerPort: 80
+[exit 0]

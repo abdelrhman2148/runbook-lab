@@ -1,0 +1,4 @@
+$ helm template r ../work/quoted | kubeconform -strict -summary -
+stdin - Deployment r-web is invalid: problem validating schema. Check JSON formatting: jsonschema validation failed with 'https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/master-standalone-strict/deployment-apps-v1.json#' - at '/spec/replicas': got string, want null or integer
+Summary: 2 resources found parsing stdin - Valid: 1, Invalid: 1, Errors: 0, Skipped: 0
+[exit 1]
