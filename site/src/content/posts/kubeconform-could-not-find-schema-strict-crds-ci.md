@@ -85,7 +85,7 @@ Note the URL changed from `master-standalone` to `master-standalone-strict`. Tha
   <figcaption>The same file, with and without <code>-strict</code>. The commands run for real on the test machine; the typing is animated.</figcaption>
 </figure>
 
-My default is `-strict` in CI. If it's noisy on an existing repo, read the findings before you drop the flag. Bicep has a similar habit of exiting 0 with warnings, which I tested in the [Bicep optional parameters guide](/posts/bicep-optional-parameters-null-safe-conditional-resources/).
+My default is `-strict` in CI. If it's noisy on an existing repo, read the findings before you drop the flag. Bicep has a similar habit of exiting 0 with warnings, which I tested in the [Bicep optional parameters guide](/posts/bicep-optional-parameters-null-safe-conditional-resources/). In the [Azure budget guide](/posts/azure-budget-alert-bicep-what-compile-checks-and-misses/) an invalid `timeGrain` built with exit 0 and no warning at all.
 
 ## "could not find schema for Certificate"
 

@@ -139,6 +139,8 @@ bicep build main.bicep --stdout 2>&1 >/dev/null | grep -q "BCP318" && exit 1
 
 I ran exactly that pipeline against the broken file and it found BCP318, so CI would have exited 1 there. The redirect order matters: `2>&1 >/dev/null` sends the diagnostics into the pipe and throws the compiled JSON away. Pick the warning codes your team considers fatal and list them explicitly, because a blanket "any warning fails" rule is easy to hit with warnings you can't fix.
 
+Some mistakes don't get a warning at all. In the [Azure budget alerts guide](/posts/azure-budget-alert-bicep-what-compile-checks-and-misses/), `timeGrain: 'Weekly'` built with exit 0 and no message, and only an `@allowed` parameter turned it into an error.
+
 ## Reproduce it
 
 Both Bicep files, the config and the script that generated every output on this page are in the evidence folder. Run `./run.sh`.
