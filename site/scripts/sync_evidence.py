@@ -9,7 +9,7 @@ SETS = {
   "tf-version-constraints": ("tf-version-constraints", ["run.sh", "compare.mjs", "tool-say.mjs", "browser_check.mjs", "oracle/main.go", "oracle/go.mod", "oracle/go.sum", "recorded/*"]),
   "tf-cross-var-validation": ("tf-cross-var-validation", ["run.sh", "a-basic/main.tf", "b-null/main.tf", "b-null-guarded/main.tf", "c-cycle/main.tf", "d-local/main.tf", "e-sensitive/main.tf", "f-two-failing/main.tf", "g-resource-ref/main.tf", "h-precondition/main.tf", "i-check/main.tf", "k-test/main.tf", "k-test/tests/*.tftest.hcl", "recorded/*"]),
   "tf-mock-tests": ("tf-mock-tests", ["run.sh", "module/main.tf", "module/tests/*.tftest.hcl", "demo/*/t.tftest.hcl", "recorded/*"]),
-  "bicep-budget": ("bicep-budget", ["run.sh", "ok/main.bicep", "ok/main.bicepparam", "rg/main.bicep", "broken/*.bicep", "recorded/*"]),
+  "bicep-budget": ("bicep-budget", ["run.sh", "ok/main.bicep", "ok/main.bicepparam", "rg/main.bicep", "broken/*.bicep", "fix/*", "recorded/*"]),
   "terraform-state-moves": ("tf-state-moves", ["run.sh", "step1/main.tf", "delete/main.tf", "rename/main.tf", "removed-default.tf", "removed-keep.tf", "recorded/*"]),
   "terraform-moved-blocks": ("tf-moved", ["run.sh", "step1/main.tf", "refactor/main.tf", "refactor/moved.tf", "refactor/modules/app/main.tf", "recorded/*"]),
   "github-actions-actionlint": ("gha-actionlint", ["run.sh", "hook-pre-commit.sh", "bad/.github/workflows/ci.yml", "good/.github/workflows/ci.yml", "custom/.github/workflows/ci.yml", "custom/.github/actionlint.yaml", "recorded/*"]),

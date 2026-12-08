@@ -1,0 +1,2 @@
+work/seven.bicepparam(6,26) : Error BCP332: The provided value (whose length will always be greater than or equal to 6) is too long to assign to a target for which the maximum allowable length is 4. [https://aka.ms/bicep/core-diagnostics#BCP332]
+exit code: 1

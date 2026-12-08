@@ -1,0 +1,4 @@
+main.bicepparam 2027-01-01 OK
+exit code: 0
+mid-month.bicepparam 2027-01-15 FAIL: not the first of a month
+exit code: 1

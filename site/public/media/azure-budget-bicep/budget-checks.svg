@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">Where a bad Azure budget value gets caught before deploy, in Bicep CLI 0.49.2</title>
+  <desc id="d">The same bad values, written two ways. Written inline in the budget resource, bicep build and bicep lint exit 0: a bad enum, a threshold of 5000, seven notifications and a start date on the 15th all pass silently, and a misspelled property name on a literal gives only a BCP089 warning with exit 0. Passed through parameters with allowed, maxValue and maxLength decorators, bicep build-params fails with errors BCP033, BCP327 and BCP332 and exit 1. The start date day, whether Azure accepts the budget and whether email arrives are not checked offline at all.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect x="1" y="1" width="898" height="518" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <g font-size="16" fill="#0f172a" text-anchor="middle">
+    <rect x="300" y="22" width="300" height="56" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="450" y="45">Bad budget values</text><text x="450" y="66" font-size="14" fill="#475569">'Weekly', 'Greater', 5000, 7 alerts</text>
+
+    <polygon points="450,104 560,144 450,184 340,144" fill="#e0f2fe" stroke="#0369a1"/>
+    <text x="450" y="140">Where is the</text><text x="450" y="159">value written?</text>
+
+    <path d="M340 144 H200 V206" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+    <text x="270" y="134" font-size="14" fill="#475569">inline in the resource</text>
+    <path d="M560 144 H700 V206" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+    <text x="630" y="134" font-size="14" fill="#475569">in a constrained param</text>
+
+    <rect x="60" y="210" width="280" height="56" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="200" y="233">bicep build / bicep lint</text><text x="200" y="253" font-size="14" fill="#475569">types from the resource provider</text>
+    <rect x="560" y="210" width="280" height="56" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="700" y="233">bicep build-params</text><text x="700" y="253" font-size="14" fill="#475569">@allowed, @maxValue, @maxLength</text>
+
+    <path d="M200 266 V296" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M700 266 V296" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+
+    <rect x="40" y="300" width="320" height="96" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+    <text x="200" y="324" fill="#b91c1c" font-weight="600">exit 0, no message</text>
+    <text x="200" y="346" font-size="14" fill="#7f1d1d">bad enum, threshold 5000,</text>
+    <text x="200" y="364" font-size="14" fill="#7f1d1d">7 notifications, startDate on the 15th</text>
+    <text x="200" y="384" font-size="13" fill="#7f1d1d">(typo'd property: BCP089 warning, exit 0)</text>
+
+    <rect x="540" y="300" width="320" height="96" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+    <text x="700" y="324" fill="#15803d" font-weight="600">exit 1, Error</text>
+    <text x="700" y="346" font-size="14" fill="#14532d">BCP033 for 'Weekly' and 'Greater'</text>
+    <text x="700" y="364" font-size="14" fill="#14532d">BCP327 for 5000 (max 1000)</text>
+    <text x="700" y="384" font-size="14" fill="#14532d">BCP332 for 6 thresholds (max 4)</text>
+
+    <rect x="140" y="426" width="620" height="70" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+    <text x="450" y="452" fill="#334155">Not checked offline either way</text>
+    <text x="450" y="476" font-size="14" fill="#475569">start date must be the 1st, Azure accepting it, emails arriving, spend stopping (budgets only notify)</text>
+  </g>
+</svg>
