@@ -1,9 +1,9 @@
 ---
 title: "Azure budget alerts in Bicep: what the compiler checks and misses"
 description: "A monthly Azure budget with email alerts in Bicep, compiled offline. Five bad values that build with exit 0, and the parameter decorators that make them fail."
-pubDate: 2026-12-07
+pubDate: 2026-12-08
 tags: [azure, bicep, cost]
-draft: true
+draft: false
 hero:
   src: /media/azure-budget-bicep/cover.png
   alt: "Terminal card: bicep build exits 0 on a budget with timeGrain 'Weekly', and build-params exits 1 with error BCP033 once the value goes through an allowed-values parameter"
@@ -12,7 +12,7 @@ hero:
 products: [bicep-landing-zone-starter, secure-defaults-free, devops-template-kits-bundle]
 affiliates: []
 tested:
-  date: 2026-12-05
+  date: 2026-12-08
   environment: "Linux x86_64 sandbox, Bicep CLI only, no Azure subscription or login"
   versions: ["Bicep CLI 0.49.2", "Microsoft.Consumption/budgets 2023-11-01 and 2026-06-01 (types only)"]
   evidence: bicep-budget
@@ -23,7 +23,7 @@ A budget in Azure is an alarm, not a brake. And the Bicep compiler is a weak gua
 
 The fix that worked on this box was to move those values into parameters with `@allowed`, `@maxValue` and `@maxLength`. The same bad values then failed `bicep build-params` with errors and exit code 1. Everything here is compile time on Bicep CLI 0.49.2, with no Azure subscription.
 
-## What Microsoft Learn says (checked 5 December 2026)
+## What Microsoft Learn says (checked 8 December 2026)
 
 I'm quoting these, not measuring them:
 
@@ -119,7 +119,7 @@ literal-typos.bicep(18,9) : Warning BCP089: The property "thresholdd" is not all
 [exit 0]
 ```
 
-Both are warnings, so the exit code is 0 and a pipeline that only checks the exit code passes the file. I covered the same habit in the [Bicep optional parameters guide](/posts/bicep-optional-parameters-null-safe-conditional-resources/), and kubeconform has its own version of it, tested in the [kubeconform strict mode guide](/posts/kubeconform-could-not-find-schema-strict-crds-ci/). My gate here was a grep: `bicep build main.bicep --stdout 2>&1 >/dev/null | grep -E "BCP(035|089)"` found both codes.
+Both are warnings, so the exit code is 0 and a pipeline that only checks the exit code passes the file. The [Bicep optional parameters guide](/posts/bicep-optional-parameters-null-safe-conditional-resources/) hit the same wall with BCP318, and kubeconform has its own version of it, tested in the [kubeconform strict mode guide](/posts/kubeconform-could-not-find-schema-strict-crds-ci/). My gate here was a grep: `bicep build main.bicep --stdout 2>&1 >/dev/null | grep -E "BCP(035|089)"` found both codes.
 
 ## What the compiler let through
 
@@ -190,7 +190,7 @@ work/seven.bicepparam(6,26) : Error BCP332: The provided value (whose length wil
 exit code: 1
 ```
 
-The three-threshold file still passed. Two caveats from the test. This only checks values that arrive through a parameter, so anything a module hard-codes inside the resource is back to exit 0. And I found no decorator for "first of the month", so `startDate` needs a check of your own. I used a regex, `\d{4}-\d{2}-01`, on the value in the parameter file:
+The three-threshold file still passed. Two caveats from the test. This only checks values that arrive through a parameter, so a value hard-coded in the resource body is back to exit 0, as in the section above. And I found no decorator for "first of the month", so `startDate` needs a check of your own. I used a regex, `\d{4}-\d{2}-01`, on the value in the parameter file:
 
 ```text
 main.bicepparam 2027-01-01 OK
