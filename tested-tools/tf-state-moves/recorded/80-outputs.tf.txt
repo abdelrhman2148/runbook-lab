@@ -1,0 +1,3 @@
+output "legacy_path" {
+  value = local_file.legacy.filename
+}

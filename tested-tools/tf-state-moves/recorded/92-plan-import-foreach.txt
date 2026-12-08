@@ -1,0 +1,29 @@
+random_id.env["prod"]: Preparing import... [id=wNfJSQ]
+random_id.env["dev"]: Preparing import... [id=S9WdfQ]
+random_id.env["dev"]: Refreshing state... [id=S9WdfQ]
+random_id.env["prod"]: Refreshing state... [id=wNfJSQ]
+
+Terraform will perform the following actions:
+
+  # random_id.env["dev"] will be imported
+    resource "random_id" "env" {
+        b64_std     = "S9WdfQ=="
+        b64_url     = "S9WdfQ"
+        byte_length = 4
+        dec         = "1272290685"
+        hex         = "4bd59d7d"
+        id          = "S9WdfQ"
+    }
+
+  # random_id.env["prod"] will be imported
+    resource "random_id" "env" {
+        b64_std     = "wNfJSQ=="
+        b64_url     = "wNfJSQ"
+        byte_length = 4
+        dec         = "3235367241"
+        hex         = "c0d7c949"
+        id          = "wNfJSQ"
+    }
+
+Plan: 2 to import, 0 to add, 0 to change, 0 to destroy.
+exit code: 0

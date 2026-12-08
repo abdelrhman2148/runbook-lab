@@ -1,0 +1,46 @@
+module.files.local_file.a: Refreshing state... [id=3f786850e387550fdab836ed7e6dc881de23001b]
+module.files.local_file.b: Refreshing state... [id=89e6c98d92887913cadf06b2adb97f26cde4849b]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.files.local_file.a will be destroyed
+  # (because local_file.a is not in configuration)
+  - resource "local_file" "a" {
+      - content              = <<-EOT
+            a
+        EOT -> null
+      - content_base64sha256 = "h0KPxSKAPTEGXnvOPPA/5HUJZjHl4Hu9eg/eYMTPJcc=" -> null
+      - content_base64sha512 = "FisLMvAkgtWsoKfJPdA86sOs1+QQpfGPP7mQ/JWK4N9vMiM7kYMer5nKWBqMTd+ci6MVrEgtttTqAcx4hKY1vg==" -> null
+      - content_md5          = "60b725f10c9c85c70d97880dfe8191b3" -> null
+      - content_sha1         = "3f786850e387550fdab836ed7e6dc881de23001b" -> null
+      - content_sha256       = "87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7" -> null
+      - content_sha512       = "162b0b32f02482d5aca0a7c93dd03ceac3acd7e410a5f18f3fb990fc958ae0df6f32233b91831eaf99ca581a8c4ddf9c8ba315ac482db6d4ea01cc7884a635be" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./out/module-a.txt" -> null
+      - id                   = "3f786850e387550fdab836ed7e6dc881de23001b" -> null
+    }
+
+  # module.files.local_file.b will be destroyed
+  # (because local_file.b is not in configuration)
+  - resource "local_file" "b" {
+      - content              = <<-EOT
+            b
+        EOT -> null
+      - content_base64sha256 = "AmOCmYm2/ZVPcrqvL8ZLwuLwHWktTecphuqAj26ZgT8=" -> null
+      - content_base64sha512 = "hopqxuHQKT10+tB/bZWVKz4B09MVPbZ3p12Ad5g/1OMNtr/Im3YIqT+yZGkjOp8aCVctaHqcXaeLID6xUQQKFQ==" -> null
+      - content_md5          = "3b5d5c3712955042212316173ccf37be" -> null
+      - content_sha1         = "89e6c98d92887913cadf06b2adb97f26cde4849b" -> null
+      - content_sha256       = "0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f" -> null
+      - content_sha512       = "868a6ac6e1d0293d74fad07f6d95952b3e01d3d3153db677a75d8077983fd4e30db6bfc89b7608a93fb26469233a9f1a09572d687a9c5da78b203eb151040a15" -> null
+      - directory_permission = "0777" -> null
+      - file_permission      = "0777" -> null
+      - filename             = "./out/module-b.txt" -> null
+      - id                   = "89e6c98d92887913cadf06b2adb97f26cde4849b" -> null
+    }
+
+Plan: 0 to add, 0 to change, 2 to destroy.

@@ -1,0 +1,7 @@
+removed {
+  from = module.files
+
+  lifecycle {
+    destroy = false
+  }
+}

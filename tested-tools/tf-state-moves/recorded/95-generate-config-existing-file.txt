@@ -1,0 +1,7 @@
+
+Error: Target generated file already exists
+
+Terraform can only write generated config into a new file. Either choose a
+different target location or move all existing configuration out of the
+target file, delete it and try again.
+exit code: 1

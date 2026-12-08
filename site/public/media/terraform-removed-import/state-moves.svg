@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 522" width="900" height="522" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <title id="t">Six ways to change what Terraform manages, and what the plan said, on Terraform 1.17.2</title>
+  <desc id="d">Deleting the resource block planned 1 to destroy. A removed block with no lifecycle block also planned 1 to destroy. A removed block with destroy = false planned 0 to destroy, and after apply the file stayed on disk and left the state. terraform state rm and terraform state mv edit state at once with no plan: after state rm, with the resource block still in the config, the next plan wanted to add the resource again; after state mv the next plan said No changes and a backup state file was written. An import block showed 1 to import in the plan, and the plan after apply said No changes.</desc>
+  <rect x="1" y="1" width="898" height="520" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <g font-size="15" fill="#0f172a">
+    <text x="40" y="50" font-weight="600">What you change</text><text x="330" y="50" font-weight="600">Reviewed in a plan first?</text><text x="560" y="50" font-weight="600">What Terraform said</text>
+    <line x1="30" y1="64" x2="870" y2="64" stroke="#cbd5e1"/>
+    <rect x="30" y="80" width="270" height="48" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="44" y="110">Delete the resource block</text>
+    <rect x="315" y="80" width="225" height="48" rx="8" fill="#e0f2fe" stroke="#0369a1"/><text x="329" y="110" font-size="14">yes, in the plan</text>
+    <rect x="555" y="80" width="315" height="48" rx="8" fill="#fef2f2" stroke="#b91c1c"/><text x="569" y="110" font-size="14" fill="#7f1d1d">Plan: 1 to destroy</text>
+    <rect x="30" y="142" width="270" height="48" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="44" y="172">removed, no lifecycle block</text>
+    <rect x="315" y="142" width="225" height="48" rx="8" fill="#e0f2fe" stroke="#0369a1"/><text x="329" y="172" font-size="14">yes, in the plan</text>
+    <rect x="555" y="142" width="315" height="48" rx="8" fill="#fef2f2" stroke="#b91c1c"/><text x="569" y="172" font-size="14" fill="#7f1d1d">Plan: 1 to destroy</text>
+    <rect x="30" y="204" width="270" height="48" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="44" y="234">removed + destroy = false</text>
+    <rect x="315" y="204" width="225" height="48" rx="8" fill="#e0f2fe" stroke="#0369a1"/><text x="329" y="234" font-size="14">yes, in the plan</text>
+    <rect x="555" y="204" width="315" height="48" rx="8" fill="#f0fdf4" stroke="#15803d"/><text x="569" y="234" font-size="14" fill="#14532d">0 to destroy; file kept, out of state</text>
+    <rect x="30" y="266" width="270" height="48" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="44" y="296">terraform state rm</text>
+    <rect x="315" y="266" width="225" height="48" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="329" y="296" font-size="14">no, state edited at once</text>
+    <rect x="555" y="266" width="315" height="48" rx="8" fill="#fef2f2" stroke="#b91c1c"/><text x="569" y="296" font-size="14" fill="#7f1d1d">next plan: 1 to add (block still there)</text>
+    <rect x="30" y="328" width="270" height="48" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="44" y="358">terraform state mv</text>
+    <rect x="315" y="328" width="225" height="48" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="329" y="358" font-size="14">no, state edited at once</text>
+    <rect x="555" y="328" width="315" height="48" rx="8" fill="#f0fdf4" stroke="#15803d"/><text x="569" y="358" font-size="14" fill="#14532d">next plan: No changes (backup written)</text>
+    <rect x="30" y="390" width="270" height="48" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="44" y="420">import block</text>
+    <rect x="315" y="390" width="225" height="48" rx="8" fill="#e0f2fe" stroke="#0369a1"/><text x="329" y="420" font-size="14">yes, in the plan</text>
+    <rect x="555" y="390" width="315" height="48" rx="8" fill="#f0fdf4" stroke="#15803d"/><text x="569" y="420" font-size="14" fill="#14532d">Plan: 1 to import; then No changes</text>
+    <text x="450" y="480" text-anchor="middle" font-size="13" fill="#475569">Each case ran on its own copy of one applied config (local_file and random_id), Terraform 1.17.2.</text>
+  </g>
+</svg>

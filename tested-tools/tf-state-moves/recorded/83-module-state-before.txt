@@ -1,0 +1,2 @@
+module.files.local_file.a
+module.files.local_file.b
