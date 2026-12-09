@@ -1,0 +1,10 @@
+$ helm lint webapp --set cache.maxMemoryMb=8
+==> Linting webapp
+[INFO] Chart.yaml: icon is recommended
+[ERROR] templates/: values don't meet the specifications of the schema(s) in the following chart(s):
+cache:
+- at '/maxMemoryMb': minimum: got 8, want 16
+
+
+Error: 1 chart(s) linted, 1 chart(s) failed
+[exit 1]

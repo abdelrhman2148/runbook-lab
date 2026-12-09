@@ -20,3 +20,8 @@ echo "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883  /tmp/kc.
 ./bin/kubeconform -v
 # zizmor 1.33.1 for gha-reusable-secrets (PyPI wheel, free)
 ./venv/bin/pip -q install zizmor==1.33.1 && ln -sf "$PWD/venv/bin/zizmor" bin/zizmor && ./bin/zizmor --version
+# helm 4.3.3 for helm-values-schema (checksum from get.helm.sh and the GitHub release notes, same value)
+HELM=4.3.3
+curl -sSfLo /tmp/helm.tgz "https://get.helm.sh/helm-v${HELM}-linux-amd64.tar.gz"
+echo "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656  /tmp/helm.tgz" | sha256sum -c - && tar xzf /tmp/helm.tgz -C /tmp linux-amd64/helm && install -m 0755 /tmp/linux-amd64/helm bin/helm
+./bin/helm version --short

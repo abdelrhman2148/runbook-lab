@@ -1,0 +1,8 @@
+$ helm template r webapp --set service.port=99999 --set replicaCount=0 --set image.tag=1234
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+webapp:
+- at '/image/tag': got number, want string
+- at '/replicaCount': minimum: got 0, want 1
+- at '/service/port': maximum: got 99,999, want 65,535
+
+[exit 1]

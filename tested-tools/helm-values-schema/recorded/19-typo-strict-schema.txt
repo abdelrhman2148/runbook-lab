@@ -1,0 +1,6 @@
+$ helm template r webapp-strict --set replicaCout=5
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+webapp-strict:
+- at '': additional properties 'replicaCout' not allowed
+
+[exit 1]

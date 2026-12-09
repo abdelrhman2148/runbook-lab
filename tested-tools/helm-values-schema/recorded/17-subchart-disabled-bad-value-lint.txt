@@ -1,0 +1,6 @@
+$ helm lint webapp --set cache.enabled=false --set cache.maxMemoryMb=8
+==> Linting webapp
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+[exit 0]

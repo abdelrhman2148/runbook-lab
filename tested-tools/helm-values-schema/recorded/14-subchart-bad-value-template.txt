@@ -1,0 +1,6 @@
+$ helm template r webapp --set cache.maxMemoryMb=8
+Error: values don't meet the specifications of the schema(s) in the following chart(s):
+cache:
+- at '/maxMemoryMb': minimum: got 8, want 16
+
+[exit 1]
