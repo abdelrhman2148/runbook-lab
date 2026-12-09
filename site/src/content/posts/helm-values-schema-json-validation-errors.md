@@ -1,9 +1,9 @@
 ---
 title: "helm values.schema.json: what lint, template and install catch"
 description: "values.schema.json fails the same way in helm lint, template and install, but skips disabled subcharts and lets typos through. Tested with Helm 4.3.3 and kubeconform."
-pubDate: 2026-12-08
+pubDate: 2026-12-09
 tags: [helm, kubernetes, kubeconform, validation]
-draft: true
+draft: false
 hero:
   src: /media/helm-values-schema/cover.png
   alt: "Terminal card: helm template exits 1 on replicaCount=0 with a schema error, and exits 0 when the key is misspelled replicaCout"
@@ -13,7 +13,7 @@ products: []
 ctaNone: "No Helm or Kubernetes product in the kit list; the commands here are standalone."
 affiliates: []
 tested:
-  date: 2026-12-07
+  date: 2026-12-09
   environment: "Linux x86_64 sandbox, no cluster, no kubectl; charts are local folders; kubeconform fetched its schemas over HTTPS"
   versions: ["Helm v4.3.3", "kubeconform v0.8.0"]
   evidence: helm-values-schema
@@ -28,7 +28,7 @@ I built one small chart with a subchart and ran every case below with Helm v4.3.
 
 The chart is called `webapp`. It renders a Deployment, and it has a local subchart called `cache` that renders a ConfigMap. The parent schema requires `replicaCount` (an integer, at least 1) and an `image` object with string `repository` and `tag`. The subchart schema limits `maxMemoryMb` to 16 through 1024. The files are in the evidence folder.
 
-I used Helm v4.3.3, the latest release on 2026-12-07 (published the day before, as a security release; the [release notes](https://github.com/helm/helm/releases/tag/v4.3.3) list the checksums). I downloaded it from get.helm.sh and checked the sha256 first.
+I used Helm v4.3.3. It came out on 2026-12-06 as a security release and was still the latest when I checked on 2026-12-09; the [release notes](https://github.com/helm/helm/releases/tag/v4.3.3) list the checksums. I downloaded it from get.helm.sh and checked the sha256 first.
 
 ```text
 v4.3.3+gcd79a89
@@ -173,7 +173,7 @@ webapp:
 [exit 1]
 ```
 
-So the same `1.30` passes on the command line and fails in a file. The schema is doing you a favour here, since a YAML float `1.30` would lose its trailing zero. Quote tags in values files.
+So the same `1.30` passes on the command line and fails in a file. The schema is doing you a favour here. With `--skip-schema-validation`, that file rendered `image: "nginx:1.3"`, trailing zero gone. Quote tags in values files.
 
 ## A subchart that is switched off is not checked
 
@@ -250,7 +250,7 @@ webapp-strict:
 [exit 1]
 ```
 
-The empty `at ''` means the root object. Note that the strict schema has to list `cache` and `global` as properties too. Without them, a default render fails on `cache`, a key that `values.yaml` itself sets. It's the same message as above, naming `cache`, and I hit it while building the copy.
+The empty `at ''` means the root object. Note that the strict schema has to list `cache` and `global` as properties too. Without them, a default render fails on `cache`, a key that `values.yaml` itself sets. I hit that while building the copy: the same `additional properties` error, naming `cache` this time.
 
 ## Strict subcharts need global and enabled
 

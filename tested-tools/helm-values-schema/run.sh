@@ -48,6 +48,7 @@ runsh 10-set-tag-1.30.txt "helm template r webapp --set image.tag=1.30 | grep im
 run 11-set-tag-1234.txt helm template r webapp --set image.tag=1234
 runsh 12-set-string-tag-1234.txt "helm template r webapp --set-string image.tag=1234 | grep image:"
 run 13-values-file-tag-float.txt helm template r webapp -f ../tag-float.yaml
+runsh 13b-values-file-tag-float-skip-schema.txt "helm template r webapp -f ../tag-float.yaml --skip-schema-validation --show-only templates/deployment.yaml | grep image:"
 
 # 3. subcharts
 run 14-subchart-bad-value-template.txt helm template r webapp --set cache.maxMemoryMb=8
