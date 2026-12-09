@@ -14,7 +14,7 @@ id,query_idea,angle,tooling_needed,testable_on_box_today,affiliate_fit,priority,
 13,github actions workflow_call reusable workflow inputs secrets inherit,static validation with actionlint,actionlint,yes (static only),none,medium,published,"/posts/github-actions-reusable-workflow-secrets-inherit-errors/ (2026-12-06); actionlint 1.7.12 + zizmor 1.33.1 on 11 caller/callee pairs, static only, not run on GitHub",gha-cicd-pack
 14,github actions cron schedule not running delayed 60 days,why schedules stop,actionlint + docs,partly,none,medium,queued,pairs with cron tool,gha-cicd-pack
 15,github actions matrix include exclude expression gotchas,static validation,actionlint,yes (static only),none,low,queued,,gha-cicd-pack
-16,helm template lint values schema json values.schema.json,schema-validate values,helm,needs helm install (no root needed),none,medium,queued,,ctaNone (no Helm product)
+16,helm template lint values schema json values.schema.json,schema-validate values,helm,needs helm install (no root needed),none,medium,published,"/posts/helm-values-schema-json-validation-errors/ (2026-12-09); Helm 4.3.3 + kubeconform 0.8.0, no cluster; disabled subchart not validated, strict subchart needs enabled/global",ctaNone (no Helm product)
 17,kubeconform validate kubernetes manifests CRDs offline,CI manifest validation,kubeconform + kubectl client dry-run,yes after install,none,medium,published,2026-12-05,ctaNone (no Kubernetes product)
 18,kustomize overlays patches common mistakes,build + diff outputs,kustomize,yes after install,none,low,queued,,ctaNone
 19,dockerfile multi stage hadolint common warnings,static lint + image size,hadolint (needs docker for size),lint yes; build needs docker (not installed on box),none,low,blocked-docker,,secure-defaults-free

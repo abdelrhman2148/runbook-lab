@@ -222,6 +222,8 @@ Two details in there are not decoration:
 - The `mkdir -p` is needed. Pointing `-cache` at a folder that doesn't exist fails instead of creating it: `failed opening cache folder ../work/cache: stat ../work/cache: no such file or directory`.
 - The cache is worth having. With the network cut off (I pointed `HTTPS_PROXY` at a dead port), a warm cache still passed. A cold run failed with `failed downloading schema ... giving up after 3 attempt(s)`. Without a cache, a GitHub hiccup fails your PR check.
 
+This job reads plain YAML files from `k8s/`. If your manifests come out of a Helm chart, pipe `helm template` into `kubeconform -strict -summary -` instead. I did that in the [Helm values.schema.json guide](/posts/helm-values-schema-json-validation-errors/), where a template that quoted `replicas` passed the chart's own schema and only kubeconform rejected the output.
+
 ## What it still can't tell you
 
 kubeconform checks shape, not meaning. My last test: a Deployment whose `selector` says `app: web` while the pod template is labelled `app: api`.

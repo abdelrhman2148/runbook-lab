@@ -198,6 +198,8 @@ mid-month.bicepparam 2027-01-15 FAIL: not the first of a month
 exit code: 1
 ```
 
+Helm charts get the same kind of gate from `values.schema.json`: a value with the wrong type or below a minimum fails `helm lint` and `helm template` with exit 1. It has the same blind spot, too. The schema sees values, not what the templates do with them. The [Helm values.schema.json guide](/posts/helm-values-schema-json-validation-errors/) has the cases I ran.
+
 ![Flowchart: bad budget values written inline in the resource pass bicep build and lint with exit 0. The same values passed through parameters with allowed, maxValue and maxLength decorators fail bicep build-params with errors BCP033, BCP327 and BCP332 and exit 1. The start date day, Azure accepting the budget and email delivery are not checked offline.](/media/azure-budget-bicep/budget-checks.svg)
 
 For a snapshot-based check instead, this Python counted notifications in the JSON that `bicep snapshot` wrote. It passed the four-notification file and failed the seven (`recorded/42-count-check.txt` in the evidence):
