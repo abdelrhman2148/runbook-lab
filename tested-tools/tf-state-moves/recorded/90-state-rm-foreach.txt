@@ -1,0 +1,3 @@
+Removed random_id.env["dev"]
+Removed random_id.env["prod"]
+Successfully removed 2 resource instance(s).

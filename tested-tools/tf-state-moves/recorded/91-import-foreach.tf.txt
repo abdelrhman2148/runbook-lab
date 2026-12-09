@@ -1,0 +1,12 @@
+locals {
+  existing_ids = {
+    dev  = "S9WdfQ"
+    prod = "wNfJSQ"
+  }
+}
+
+import {
+  for_each = local.existing_ids
+  to       = random_id.env[each.key]
+  id       = each.value
+}

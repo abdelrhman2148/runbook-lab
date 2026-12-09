@@ -1,0 +1,9 @@
+
+Error: Reference to undeclared resource
+
+  on outputs.tf line 2, in output "legacy_path":
+   2:   value = local_file.legacy.filename
+
+A managed resource "local_file" "legacy" has not been declared in the root
+module.
+exit code: 1

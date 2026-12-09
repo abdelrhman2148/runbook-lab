@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Reproduces every command shown in the post. Output is saved in ./recorded/
 # Needs only the terraform binary (hashicorp/local and hashicorp/random are downloaded on init).
+# Then read any output, for example: cat recorded/12-plan-removed-keep.txt
 set -uo pipefail
 cd "$(dirname "$0")"
 export PATH="$PWD/../bin:$PATH"
@@ -159,4 +160,111 @@ removed {
 }
 TF
 terraform plan -no-color > $R/74-plan-removed-instance-key.txt 2>&1; echo "exit code: $?" >> $R/74-plan-removed-instance-key.txt
+cd ..
+
+# --- 12. removed block while an output still references the resource -------
+fork work-removed-ref; cp delete/main.tf work-removed-ref/main.tf; cp removed-keep.tf work-removed-ref/removed.tf
+cat > work-removed-ref/outputs.tf <<'TF'
+output "legacy_path" {
+  value = local_file.legacy.filename
+}
+TF
+cp work-removed-ref/outputs.tf $R/80-outputs.tf.txt
+(cd work-removed-ref && terraform validate -no-color > $R/81-validate-dangling-ref.txt 2>&1; echo "exit code: $?" >> $R/81-validate-dangling-ref.txt
+ terraform plan -no-color > $R/82-plan-dangling-ref.txt 2>&1; echo "exit code: $?" >> $R/82-plan-dangling-ref.txt)
+
+# --- 13. removed block for a whole module -----------------------------------
+mkdir -p work-module/modules/files && cd work-module
+cat > modules/files/main.tf <<'TF'
+terraform {
+  required_providers {
+    local = { source = "hashicorp/local" }
+  }
+}
+resource "local_file" "a" {
+  filename = "${path.root}/out/module-a.txt"
+  content  = "a\n"
+}
+resource "local_file" "b" {
+  filename = "${path.root}/out/module-b.txt"
+  content  = "b\n"
+}
+TF
+cat > main.tf <<'TF'
+terraform {
+  required_providers {
+    local = { source = "hashicorp/local", version = "~> 2.5" }
+  }
+}
+module "files" {
+  source = "./modules/files"
+}
+TF
+terraform init -no-color > /dev/null && terraform apply -auto-approve -no-color > /dev/null
+terraform state list > $R/83-module-state-before.txt
+cp main.tf main.tf.with-module
+cat > main.tf <<'TF'
+terraform {
+  required_providers {
+    local = { source = "hashicorp/local", version = "~> 2.5" }
+  }
+}
+TF
+terraform plan -no-color > $R/84-plan-module-block-deleted.txt 2>&1
+cat > removed.tf <<'TF'
+removed {
+  from = module.files
+
+  lifecycle {
+    destroy = false
+  }
+}
+TF
+cp removed.tf $R/85-removed-module.tf.txt
+terraform plan -no-color > $R/86-plan-removed-module.txt 2>&1
+terraform apply -auto-approve -no-color > $R/87-apply-removed-module.txt 2>&1
+terraform state list > $R/88-module-state-after.txt; echo "lines in state list: $(terraform state list | wc -l)" >> $R/88-module-state-after.txt
+ls out > $R/89-module-files-after.txt
+cd ..
+
+# --- 14. import with for_each -------------------------------------------------
+mkdir work-import-foreach && cd work-import-foreach
+cat > main.tf <<'TF'
+terraform {
+  required_providers {
+    random = { source = "hashicorp/random", version = "~> 3.6" }
+  }
+}
+resource "random_id" "env" {
+  for_each    = toset(["dev", "prod"])
+  byte_length = 4
+}
+TF
+terraform init -no-color > /dev/null && terraform apply -auto-approve -no-color > /dev/null
+DEV=$(terraform show -json | python3 -c 'import json,sys;d=json.load(sys.stdin);print([r["values"]["b64_url"] for r in d["values"]["root_module"]["resources"] if r["index"]=="dev"][0])')
+PROD=$(terraform show -json | python3 -c 'import json,sys;d=json.load(sys.stdin);print([r["values"]["b64_url"] for r in d["values"]["root_module"]["resources"] if r["index"]=="prod"][0])')
+terraform state rm 'random_id.env["dev"]' 'random_id.env["prod"]' > $R/90-state-rm-foreach.txt 2>&1
+cat > import.tf <<IMP
+locals {
+  existing_ids = {
+    dev  = "$DEV"
+    prod = "$PROD"
+  }
+}
+
+import {
+  for_each = local.existing_ids
+  to       = random_id.env[each.key]
+  id       = each.value
+}
+IMP
+cp import.tf $R/91-import-foreach.tf.txt
+terraform plan -no-color > $R/92-plan-import-foreach.txt 2>&1; echo "exit code: $?" >> $R/92-plan-import-foreach.txt
+terraform apply -auto-approve -no-color > $R/93-apply-import-foreach.txt 2>&1
+terraform plan -no-color -detailed-exitcode > $R/94-plan-after-import-foreach.txt 2>&1; echo "exit code: $?" >> $R/94-plan-after-import-foreach.txt
+cd ..
+
+# --- 15. -generate-config-out pointed at a file that already exists ----------
+cd work-generate
+terraform plan -no-color -generate-config-out=generated.tf > $R/95-generate-config-existing-file.txt 2>&1; echo "exit code: $?" >> $R/95-generate-config-existing-file.txt
 cd ..

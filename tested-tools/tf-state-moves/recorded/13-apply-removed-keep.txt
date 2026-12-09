@@ -1,6 +1,6 @@
-local_file.old_name: Refreshing state... [id=26fc17cc51a03bccb85c1bf4ccde76e3874632e6]
-random_id.r: Refreshing state... [id=vSB8pw]
+random_id.r: Refreshing state... [id=tmqVcg]
 local_file.keep: Refreshing state... [id=0c251ef2fca485fd117c165c8a20692c0f1c7220]
+local_file.old_name: Refreshing state... [id=26fc17cc51a03bccb85c1bf4ccde76e3874632e6]
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:

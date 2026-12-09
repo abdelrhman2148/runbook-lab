@@ -1,0 +1,31 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+
+Terraform will perform the following actions:
+
+ # module.files.local_file.a will no longer be managed by Terraform, but will not be destroyed
+ # (destroy = false is set in the configuration)
+ . resource "local_file" "a" {
+        id                   = "3f786850e387550fdab836ed7e6dc881de23001b"
+        # (10 unchanged attributes hidden)
+    }
+
+ # module.files.local_file.b will no longer be managed by Terraform, but will not be destroyed
+ # (destroy = false is set in the configuration)
+ . resource "local_file" "b" {
+        id                   = "89e6c98d92887913cadf06b2adb97f26cde4849b"
+        # (10 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 0 to destroy.
+
+Warning: Some objects will no longer be managed by Terraform
+
+If you apply this plan, Terraform will discard its tracking information for
+the following objects, but it will not delete them:
+ - module.files.local_file.a
+ - module.files.local_file.b
+
+After applying this plan, Terraform will no longer manage these objects. You
+will need to import them into Terraform to manage them again.
