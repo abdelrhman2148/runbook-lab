@@ -3,7 +3,7 @@ title: "Terraform removed, import and state mv without a destroy"
 description: "Stop managing a Terraform resource or a whole module, adopt existing ones, or rename one without a destroy in the plan. removed, import and state mv, with the real plans."
 pubDate: 2026-12-09
 tags: [terraform, state, refactoring]
-draft: true
+draft: false
 hero:
   src: /media/terraform-removed-import/cover.png
   alt: "Terminal card: terraform plan with a removed block and no lifecycle block says 1 to destroy; with destroy = false it says 0 to destroy"
